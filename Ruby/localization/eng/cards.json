@@ -1,3 +1,7 @@
 {
-  
+  "RUBY-STRIKE_RUBY.title": "Strike",
+  "RUBY-STRIKE_RUBY.description": "Deal {Damage:diff()} damage.",
+
+  "RUBY-DEFEND_RUBY.title": "Defend",
+  "RUBY-DEFEND_RUBY.description": "Gain {Block:diff()} [gold]Block[/gold]."
 }

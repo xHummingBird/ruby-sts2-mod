@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://come0mgcr4fcw"
+path="res://.godot/imported/serrb#12 (rrbse_12).wav-4880ff9c1b5c27fb009d78631b934968.sample"
+
+[deps]
+
+source_file="res://Ruby/sfx/serrb#12 (rrbse_12).wav"
+dest_files=["res://.godot/imported/serrb#12 (rrbse_12).wav-4880ff9c1b5c27fb009d78631b934968.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

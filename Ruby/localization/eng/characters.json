@@ -1,3 +1,16 @@
 {
-  
+  "RUBY-RUBY.aromaPrinciple": "A faint scent of roses.",
+  "RUBY-RUBY.banter.alive.endTurnPing": "Hey! You done yet?",
+  "RUBY-RUBY.banter.dead.endTurnPing": "...",
+  "RUBY-RUBY.cardsModifierDescription": "Ruby Rose cards will now appear in rewards and shops.",
+  "RUBY-RUBY.cardsModifierTitle": "Ruby Rose Cards",
+  "RUBY-RUBY.description": "Switch between [gold]Ranged[/gold] and [gold]Scythe[/gold] attacks, exploit [gold]Track[/gold] and [gold]Critical[/gold] hits, and build [gold]Crescent Mastery[/gold] to unleash Ruby's full potential.",
+  "RUBY-RUBY.eventDeathPrevention": "Not going down yet!",
+  "RUBY-RUBY.goldMonologue": "Whoa... that's a lot of Lien!",
+  "RUBY-RUBY.possessiveAdjective": "her",
+  "RUBY-RUBY.pronounObject": "her",
+  "RUBY-RUBY.pronounPossessive": "hers",
+  "RUBY-RUBY.pronounSubject": "she",
+  "RUBY-RUBY.title": "Ruby Rose",
+  "RUBY-RUBY.titleObject": "Ruby Rose"
 }

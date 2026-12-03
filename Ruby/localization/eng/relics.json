@@ -1,3 +1,9 @@
 {
-  
+  "RUBY-CRESCENT_ROSE.description": "Gain 3 [gold]Mastery[/gold] whenever you play a [gold]Scythe[/gold] or [gold]Ranged[/gold] attacks.",
+  "RUBY-CRESCENT_ROSE.flavor": "It's also a gun.",
+  "RUBY-CRESCENT_ROSE.title": "Crescent Rose",
+
+  "RUBY-RED_CRESCENT.description": "Increase maximum [gold]Track[/gold] by 1 and increase [gold]Critical[/gold] damage by 25%.",
+  "RUBY-RED_CRESCENT.flavor": "Keep moving forward.",
+  "RUBY-RED_CRESCENT.title": "Red Crescent"
 }

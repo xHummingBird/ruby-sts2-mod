@@ -12,6 +12,7 @@ using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.Nodes.Screens.CharacterSelect;
 using Ruby.RubyCode.Extensions;
+using Ruby.RubyCode.Relics;
 
 namespace Ruby.RubyCode.Character;
 
@@ -44,7 +45,7 @@ public class Ruby : PlaceholderCharacterModel
 
     public override IReadOnlyList<RelicModel> StartingRelics =>
     [
-        ModelDb.Relic<BurningBlood>()
+        ModelDb.Relic<CrescentRose>()
     ];
 
     public override CardPoolModel CardPool =>

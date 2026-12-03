@@ -3,3 +3,5 @@ obj/
 /packages/
 riderModule.iml
 /_ReSharper.Caches/
+Directory.Build.props
+Sts2PathDiscovery.props

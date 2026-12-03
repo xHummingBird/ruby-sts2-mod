@@ -11,186 +11,102 @@ using Ruby.RubyCode.Powers;
 using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.ValueProps;
+using MegaCrit.Sts2.Core.Random;
+using MegaCrit.Sts2.Core.Commands.Builders;
 
 namespace Ruby.RubyCode.Relics;
 
 public abstract class RubyRelicBase : RubyRelic
 {
     [SavedProperty]
-    public int StoredReiryoku { get; internal set; }
+    public int StoredPetal { get; internal set; }
 
-    protected virtual int ReiryokuPerTurn => 5;
+    private const decimal CriticalDamageMultiplier = 1.5m;
+    private const int BaseCritChance = 10;
+    private const int CritChancePerStack = 10;
+    public virtual int MaxPetal => 100;
 
-    protected virtual int ReiryokuPerAttack => 3;
+    private bool _CritActivated;
+    private int _CritStacks;
 
-    protected virtual int ReiryokuPerGetsuga => 6;
-
-    protected virtual int BankaiHosTurns => 2;
-
-    protected virtual int HealPerCombatVictory => 5;
-
-    public override bool ShowCounter => true;
-
-    public override int DisplayAmount => StoredReiryoku;
 
     public override Task BeforeCombatStart()
     {
-        ReiryokuManager.Reset(Owner);
-        Creature? creature = Owner?.Creature;
-        var room = Owner.RunState.CurrentRoom;
-
-        if (room == null || !room.RoomType.IsCombatRoom())
-            return Task.CompletedTask;
-        
-        if (!LocalContext.IsMe(creature))
-            return Task.CompletedTask;
-        
-        BattleTheme.Play(
-            RunManager.Instance.NetService.NetId,
-            Owner.RunState.CurrentActIndex + 1,
-            room.RoomType);
+        //battle theme
+        CrescentMasteryManager.Reset(Owner);
 
         return Task.CompletedTask;
     }
 
-    public override async Task AfterSideTurnStart(
-        CombatSide side,
-        IReadOnlyList<Creature> participants,
-        ICombatState combatState
-    )
-    {
-        if (side != Owner.Creature.Side)
-            return;
-
-        ReiryokuManager.GainReiryoku(Owner, ReiryokuPerTurn);
-
-        await CheckBankaiReady(new BlockingPlayerChoiceContext(), null);
-    }
-
-    public override async Task AfterCardPlayed(
-        PlayerChoiceContext choiceContext,
-        CardPlay cardPlay
-    )
-    {
-        CardModel card = cardPlay.Card;
-
-        if (card.Owner != Owner)
-            return;
-
-        // Getsuga Tenshou cards are attacks too, but only grant their own amount.
-        int gain = card switch
-        {
-            IGetsugaCard => ReiryokuPerGetsuga,
-            { Type: CardType.Attack } => ReiryokuPerAttack,
-            _ => 0
-        };
-
-        if (card.Type is CardType.Attack || card is IGetsugaCard)
-            gain += Owner.Creature.GetPowerAmount<ReiatsuControlPower>();
-
-        ReiryokuManager.GainReiryoku(Owner, gain);
-
-        await CheckBankaiReady(choiceContext, card);
-    }
-    
-    public override async Task AfterDamageReceived(
-        PlayerChoiceContext choiceContext,
-        Creature target,
-        DamageResult result,
-        ValueProp props,
-        Creature? dealer,
-        CardModel? cardSource)
-    {
-        if (target != Owner.Creature ||
-            result.UnblockedDamage <= 0 ||
-            Owner.Creature.CombatState.CurrentSide != Owner.Creature.Side)
-        {
-            return;
-        }
-
-        ICombatState? combatState = Owner.Creature.CombatState;
-        if (combatState is null)
-            return;
-    
-        if (combatState.CurrentSide != Owner.Creature.Side)
-            return;
-
-        if (target.HasPower<TrueBankaiPower>() || target.HasPower<BankaiHosPower>())
-            return;
-
-        if (!target.HasPower<SpiritualBalancePower>())
-            return;
-        
-        ReiryokuManager.GainReiryoku(Owner, target.GetPowerAmount<SpiritualBalancePower>());
-        
-        await CheckBankaiReady(choiceContext, cardSource);
-    }
-    
-
     public override async Task AfterCombatVictory(CombatRoom room)
     {
+        //battle theme victory
         Creature? creature = Owner?.Creature;
-        
-        Flash();
-        await CreatureCmd.Heal(base.Owner.Creature, HealPerCombatVictory);
-
         if (Owner != null)
-            ReiryokuManager.Reset(Owner);
-        
-        if (!LocalContext.IsMe(creature))
-            return;
-        
-        
-        bool isBoss =
-            room.RoomType == RoomType.Boss;
-        
-        BattleTheme.PlayVictoryFanfare(
-            RunManager.Instance.NetService.NetId,
-            isBoss);
-
+        {
+            CrescentMasteryManager.Reset(Owner);
+        }
         return;
     }
 
-    internal void SetReiryoku(int value)
-    {
-        value = Math.Clamp(value, 0, MaxReiryoku);
+	public override async Task BeforeAttack(AttackCommand command)
+	{
 
-        if (StoredReiryoku == value)
+        if (command.Attacker == Owner.Creature)
+        {
+            Rng rng = Owner.RunState.Rng.CombatTargets;
+            bool activated = rng.NextInt(1, 101) <= BaseCritChance + CritChancePerStack * _CritStacks;
+            if (activated)
+            {
+                _CritActivated = true;
+                _CritStacks = 0;
+            }
+            else
+            {
+                _CritStacks++;
+            }
+        }
+        
+	}
+
+	public override Task AfterAttack(PlayerChoiceContext choiceContext, AttackCommand command)
+	{
+        if (command.Attacker == Owner.Creature)
+            _CritActivated = false;
+
+        return Task.CompletedTask;
+	}
+
+    public override decimal ModifyDamageMultiplicative(
+        Creature? target,
+        decimal amount,
+        ValueProp props,
+        Creature? dealer,
+        CardModel? cardSource,
+        CardPlay? cardPlay)
+    {
+
+        if (dealer != Owner.Creature)
+            return 1m;
+
+        if (!props.IsPoweredAttack())
+            return 1m;
+        
+        if (_CritActivated)
+            return CriticalDamageMultiplier;
+
+        return 1m;
+    }
+
+    internal void SetPetal(int value)
+    {
+        value = Math.Clamp(value, 0, MaxPetal);
+
+        if (StoredPetal == value)
             return;
 
-        StoredReiryoku = value;
+        StoredPetal = value;
         InvokeDisplayAmountChanged();
     }
 
-    // public async Task CheckBankaiReady(PlayerChoiceContext choiceContext, CardModel? card)
-    // {
-    //     if (!ReiryokuManager.IsFull(Owner))
-    //         return;
-
-    //     // Bankai cannot be stacked.
-    //     if (ReiryokuManager.IsInTrueBankai(Owner) || ReiryokuManager.IsInBankaiHos(Owner))
-    //         return;
-
-
-    //     ICombatState? combatState = Owner.Creature.CombatState;
-    //     if (combatState is null)
-    //         return;
-
-    //     var options = new List<CardModel>
-    //     {
-    //         combatState.CreateCard<BankaiHos>(Owner),
-    //         combatState.CreateCard<TrueBankai>(Owner)
-    //     };
-
-    //     CardModel? chosen = await CardSelectCmd.FromChooseACardScreen(choiceContext, options, Owner, canSkip: false);
-    //     if (chosen is null)
-    //         return;
-        
-    //     Flash();
-    //     CardCmd.ApplyKeyword(chosen, CardKeyword.Exhaust);
-    //     if (Owner.GetRelic<Hougyoku>() != null)
-    //         CardCmd.Upgrade(chosen);
-    //     await CardCmd.AutoPlay(choiceContext, chosen, null);
-
-    // }
 }

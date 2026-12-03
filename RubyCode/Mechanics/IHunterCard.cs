@@ -1,6 +1,6 @@
 ﻿namespace Ruby.RubyCode.Mechanics;
 
-public interface IScytheCard
+public interface IHunterCard
 {
     
 }

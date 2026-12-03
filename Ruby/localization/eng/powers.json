@@ -1,3 +1,5 @@
 {
-  
+  "RUBY-TRACK_POWER.title": "Track",
+  "RUBY-TRACK_POWER.description": "Each stack increases damage taken by 10% (max 3). Attacks add 1 stack below 3. Attacking at 3 stacks consumes all stacks, except Sniper attacks.",
+  "RUBY-TRACK_POWER.smartDescription": "Each stack increases damage taken by 10% (max 3). Attacks add 1 stack below 3. Attacking at 3 stacks consumes all stacks, except Sniper attacks."
 }

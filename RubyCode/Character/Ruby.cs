@@ -12,6 +12,8 @@ using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.Nodes.Screens.CharacterSelect;
 using Ruby.RubyCode.Extensions;
+using Ruby.RubyCode.Cards;
+using Ruby.RubyCode.Cards.Basic;
 using Ruby.RubyCode.Relics;
 
 namespace Ruby.RubyCode.Character;

@@ -5,5 +5,9 @@
 
   "RUBY-RED_CRESCENT.description": "Increase maximum [gold]Track[/gold] by 1 and increase [gold]Critical[/gold] damage by 25%.",
   "RUBY-RED_CRESCENT.flavor": "Keep moving forward.",
-  "RUBY-RED_CRESCENT.title": "Red Crescent"
+  "RUBY-RED_CRESCENT.title": "Red Crescent",
+  
+  "RUBY-CRESCENT_ROSE.title": "Crescent Rose",
+  "RUBY-CRESCENT_ROSE.description": "Attacks have a chance to deal [gold]Critical[/gold] damage. Each failed roll increases the chance.",
+  "RUBY-CRESCENT_ROSE.flavor": "Petals scatter with every shot."
 }

@@ -1,13 +1,14 @@
 using System;
 using BaseLib.Utils;
-using Ichigo.IchigoCode.Extensions;
+using Ruby.RubyCode.Extensions;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.ValueProps;
+using Ruby.RubyCode.Cards;
 
-namespace RubyCode.Cards.Basic;
+namespace Ruby.RubyCode.Cards.Basic;
 
 public class DefendRuby() : RubyCard(
     1,
@@ -19,13 +20,13 @@ public class DefendRuby() : RubyCard(
     
     protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(5, ValueProp.Move)];
 
-    protected override async Task OnPlay(CardPlayContext context, CardPlay play)
+    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-            await CommonActions.CardBlock(this, play);
-    };
-
+            await CommonActions.CardBlock(this, cardPlay);
+    }
+    
     protected override void OnUpgrade()
     {
-        DynamicVars.Block.UpgradeValueBy(3m)
+        DynamicVars.Block.UpgradeValueBy(3m);
     }
 }

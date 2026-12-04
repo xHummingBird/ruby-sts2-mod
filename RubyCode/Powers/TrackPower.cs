@@ -1,0 +1,53 @@
+using Ruby.RubyCode.Mechanics;
+using Ruby.RubyCode.Relics;
+using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Commands.Builders;
+using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Entities.Powers;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.ValueProps;
+
+namespace Ruby.RubyCode.Powers;
+
+public sealed class TrackPower : RubyPower
+{
+    private const int TrackThreshold = 3;
+
+    public override PowerType Type => PowerType.Debuff;
+
+    public override PowerStackType StackType => PowerStackType.Counter;
+
+    public override async Task AfterAttack(PlayerChoiceContext choiceContext, AttackCommand command)
+    {
+        if (command.TargetSide != Owner.Side || command.Attacker?.Side == Owner.Side)
+            return;
+
+        if (Amount < TrackThreshold)
+        {
+            await PowerCmd.ModifyAmount(choiceContext, this, 1, command.Attacker, command.CardPlay?.Card);
+            return;
+        }
+
+        if (!(command.CardPlay?.Card is ISniperCard))
+            await PowerCmd.ModifyAmount(choiceContext, this, -Amount, command.Attacker, command.CardPlay?.Card);
+    }
+
+    public override decimal ModifyDamageMultiplicative(
+        Creature? target,
+        decimal amount,
+        ValueProp props,
+        Creature? dealer,
+        CardModel? cardSource,
+        CardPlay? cardPlay)
+    {
+        if (target != Owner)
+            return 1m;
+
+        if (!props.IsPoweredAttack())
+            return 1m;
+
+        return 1m + 0.1m * Math.Min(Amount, TrackThreshold);
+    }
+}

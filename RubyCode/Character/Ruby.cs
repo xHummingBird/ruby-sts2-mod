@@ -12,6 +12,8 @@ using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.Nodes.Screens.CharacterSelect;
 using Ruby.RubyCode.Extensions;
+using Ruby.RubyCode.Cards;
+using Ruby.RubyCode.Cards.Basic;
 using Ruby.RubyCode.Relics;
 
 namespace Ruby.RubyCode.Character;
@@ -23,24 +25,20 @@ public class Ruby : PlaceholderCharacterModel
     public static readonly Color Color = new("ffffff");
 
     public override Color NameColor => Color;
-
-    public override CharacterGender Gender =>
-        CharacterGender.Feminine;
-
-    public override int StartingHp => 71;
-
-    public override IEnumerable<CardModel> StartingDeck =>
-    [
-        ModelDb.Card<StrikeIronclad>(),
-        ModelDb.Card<StrikeIronclad>(),
-        ModelDb.Card<StrikeIronclad>(),
-        ModelDb.Card<StrikeIronclad>(),
-        ModelDb.Card<StrikeIronclad>(),
-        ModelDb.Card<DefendIronclad>(),
-        ModelDb.Card<DefendIronclad>(),
-        ModelDb.Card<DefendIronclad>(),
-        ModelDb.Card<DefendIronclad>(),
-        ModelDb.Card<DefendIronclad>()
+    public override CharacterGender Gender => CharacterGender.Neutral;
+    public override int StartingHp => 70;
+    
+    public override IEnumerable<CardModel> StartingDeck => [
+        ModelDb.Card<StrikeRuby>(),
+        ModelDb.Card<StrikeRuby>(),
+        ModelDb.Card<StrikeRuby>(),
+        ModelDb.Card<StrikeRuby>(),
+        ModelDb.Card<StrikeRuby>(),
+        ModelDb.Card<DefendRuby>(),
+        ModelDb.Card<DefendRuby>(),
+        ModelDb.Card<DefendRuby>(),
+        ModelDb.Card<DefendRuby>(),
+        ModelDb.Card<DefendRuby>()
     ];
 
     public override IReadOnlyList<RelicModel> StartingRelics =>

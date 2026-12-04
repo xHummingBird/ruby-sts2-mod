@@ -249,28 +249,5 @@ public class Ruby : PlaceholderCharacterModel
             return true;
         }
     }
-    
-    [HarmonyPatch(
-        typeof(NCharacterSelectScreen),
-        "InitCharacterButtons")]
-    public static class RubyCharacterSelectDebugPatch
-    {
-        [HarmonyPrefix]
-        public static void Prefix()
-        {
-            GD.Print(
-                "===== RUBY CHARACTER SELECT DEBUG =====");
-
-            foreach (var character in ModelDb.AllCharacters)
-            {
-                GD.Print(
-                    $"Character: {character.Id} | " +
-                    $"Type: {character.GetType().FullName}");
-            }
-
-            GD.Print(
-                "=======================================");
-        }
-    }
 }
 

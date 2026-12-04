@@ -5,7 +5,7 @@ Ruby.json::JSON::-1::1796269810::0::1::::<><><>0<>0<><>::
 ::res://bin/::1796268586
 ::res://bin/ExportRelease/::1796268586
 ::res://bin/ExportRelease/net9.0/::1796268586
-::res://bin/ExportRelease/net9.0/publish/::1796297580
+::res://bin/ExportRelease/net9.0/publish/::1796298638
 Ruby.deps.json::JSON::-1::1796286322::0::1::::<><><>0<>0<><>::
 ::res://Ruby/::1796267329
 mod_image.png::CompressedTexture2D::77615639000316890::1795953340::1796262297::1::::<><><>0<>0<>4acd16219e9c6c5f90e92ae7378a8544<>res://.godot/imported/mod_image.png-fac41c5c3fe0fcf3a219cb07ec5bd203.ctex::
@@ -17,7 +17,8 @@ card.png::CompressedTexture2D::1150580443323023939::1795953339::1796262297::1:::
 defend_ruby.png::CompressedTexture2D::3795221065730897654::1796284264::1796285231::1::::<><><>0<>0<>0a9411d51c1425d7b62a37641938b2c3<>res://.godot/imported/defend_ruby.png-14627f05690f0fdf7e39bd62f3c58c9c.ctex::
 strike_ranged.png::CompressedTexture2D::9175112951744601525::1796284210::1796285231::1::::<><><>0<>0<>e1af8c0fe7dfbcf857f8f8630ab281f7<>res://.godot/imported/strike_ranged.png-06e1536920cc4316c1846e5c604ddf78.ctex::
 strike_scythe.png::CompressedTexture2D::6685141295374032441::1796284411::1796285231::1::::<><><>0<>0<>47bbf7dafe60a2612e5bbb1addfab111<>res://.godot/imported/strike_scythe.png-45692c6605fa94d9b5a25d2400ac7a97.ctex::
-::res://Ruby/images/charui/::1796286476
+::res://Ruby/images/charui/::1796300521
+big_energy.png::CompressedTexture2D::5593435909343774905::1796281830::1796300521::1::::<><><>0<>0<>63970e56c492a115b3441884163610e7<>res://.godot/imported/big_energy.png-0fc154007e7cc75ea921238771122b12.ctex::
 character_icon_ruby.png::CompressedTexture2D::5211076736446083470::1796280380::1796281430::1::::<><><>0<>0<>7fc82d9035fb2b8e3893f4dfde06ce22<>res://.godot/imported/character_icon_ruby.png-709970687b347175113edc3c02cd38e5.ctex::
 char_selection_bg_ruby.tscn::PackedScene::3301091173761967359::1796286476::0::1::::<><><>0<>0<><>::uid://wpgcoiwwqxvw::::res://Ruby/images/charui/ruby_bg.png<>uid://bnyvj515xswkd::::res://Ruby/images/charui/ruby.png
 char_select_char_name_locked.png::CompressedTexture2D::6619234329588605705::1795953339::1796262297::1::::<><><>0<>0<>456e861d2ac24155ad1d7b4faba84dc1<>res://.godot/imported/char_select_char_name_locked.png-3886b661691fa418a714e7ecae2e27ff.ctex::
@@ -39,9 +40,26 @@ crescent_rose_outline.png::CompressedTexture2D::2335153064152505070::1796282195:
 red_crescent.png::CompressedTexture2D::6637519767994989843::1796282222::1796285231::1::::<><><>0<>0<>8606a6a9ddf261519edd0361515b9b34<>res://.godot/imported/red_crescent.png-051c2c1333ea89972c001c8428a5329c.ctex::
 red_crescent_outline.png::CompressedTexture2D::9209651836965351118::1796282214::1796285231::1::::<><><>0<>0<>5a9e052404d3e069d5b53a20090d9b38<>res://.godot/imported/red_crescent_outline.png-dc1b8221ef6bc5ccece915329cb1aeff.ctex::
 relic.png::CompressedTexture2D::287026521122955517::1795953339::1796262297::1::::<><><>0<>0<>7e475501be155a64286bcfd2b713dcb5<>res://.godot/imported/relic.png-73a266c0ecc0c89e7c35e8a5886d6212.ctex::
-::res://Ruby/images/spritesheets/::1796277585
+::res://Ruby/images/spritesheets/::1796304280
+hurt.png::CompressedTexture2D::7057575327093481547::1796300043::1796300521::1::::<><><>0<>0<>7b8227d3289931c5d69c4b46bfdf33fc<>res://.godot/imported/hurt.png-4cbc55ec8fc708c595170c2c95ae0e63.ctex::
 shadow.png::CompressedTexture2D::286266231416484861::1791618616::1796277585::1::::<><><>0<>0<>7933e966a12a92ce72383dd35c509762<>res://.godot/imported/shadow.png-557dc88b66e31b35d340fcfe03390151.ctex::
 shadow_1.png::CompressedTexture2D::1280105411121807256::1787920705::1796277583::1::::<><><>0<>0<>2dab2b9a461907f665a16e063555d060<>res://.godot/imported/shadow_1.png-f9dfcfc3b969380fa5c7d1763ed0eecd.ctex::
+::res://Ruby/images/spritesheets/attack/::1796300521
+attack1_1.png::CompressedTexture2D::5644270074631448990::1796304217::1796304310::1::::<><><>0<>0<>2673a57cacf8ccc339de7ad16099f566<>res://.godot/imported/attack1_1.png-780b983b609862f5bb67d6b84c866882.ctex::
+attack1_2.png::CompressedTexture2D::9122979950392114099::1796304227::1796304310::1::::<><><>0<>0<>b42e70759dbbd056a28772508c9faa55<>res://.godot/imported/attack1_2.png-ab64a473d875c196dd3efc3a7e9e2c42.ctex::
+attack1_3.png::CompressedTexture2D::8611812729296104944::1796304233::1796304310::1::::<><><>0<>0<>a6f6c33bd7ad3aff6fb6706914e25e9b<>res://.godot/imported/attack1_3.png-f54ce47349705c1b55b129e0544aa1bc.ctex::
+attack1_4.png::CompressedTexture2D::3810147906693304527::1796304239::1796304310::1::::<><><>0<>0<>2fbda4074b5aabdc390d12dc58c13101<>res://.godot/imported/attack1_4.png-bcb49565fc3765a4a7d18b3981b03421.ctex::
+attack1_5.png::CompressedTexture2D::192682050901313683::1796304246::1796304310::1::::<><><>0<>0<>88281d922742382f92266679ae252ea6<>res://.godot/imported/attack1_5.png-0609113e98ecb8b537449427c52e1bda.ctex::
+attack1_6.png::CompressedTexture2D::1379381593612560850::1796304253::1796304310::1::::<><><>0<>0<>b22235fe1c49a2a2b01822f4a6ab4ff0<>res://.godot/imported/attack1_6.png-38fdd4d7618c01303639327a1295c0a0.ctex::
+attack2_1.png::CompressedTexture2D::3890837721776740300::1796300353::1796300521::1::::<><><>0<>0<>662c0c001cd3e5b7c7a3b5508c2d9fcd<>res://.godot/imported/attack2_1.png-8b17b382c27c2b1535c0415c5e975cd8.ctex::
+attack2_2.png::CompressedTexture2D::435936490375098326::1796300359::1796300521::1::::<><><>0<>0<>22ca8de329735edbb36942783b5e2037<>res://.godot/imported/attack2_2.png-3291e5b31bd056e9f565b7f7518f058e.ctex::
+attack2_3.png::CompressedTexture2D::4188253165692874182::1796300363::1796300521::1::::<><><>0<>0<>e198748115d43877f6bf5f0c282178ed<>res://.godot/imported/attack2_3.png-287bf5fd92bab7d347221ef1c7fab77d.ctex::
+attack2_4.png::CompressedTexture2D::6587555048305254905::1796300369::1796300521::1::::<><><>0<>0<>54ea741cc5b8c6c4ac875617adfc1941<>res://.godot/imported/attack2_4.png-a724c26e7b4c7ec0c976dd3f47382412.ctex::
+attack2_5.png::CompressedTexture2D::4205524759201290571::1796300374::1796300521::1::::<><><>0<>0<>577e85761516746facff3cc7d17ce2e1<>res://.godot/imported/attack2_5.png-60dbb9bfac5201aeb0f1582cf54446ce.ctex::
+attack2_6.png::CompressedTexture2D::3873364770339280242::1796300379::1796300521::1::::<><><>0<>0<>c945c4392c593f6db4fc100c69603936<>res://.godot/imported/attack2_6.png-791b6842fc7fa5011e2eda20c5bb638a.ctex::
+attack2_7.png::CompressedTexture2D::675661457811592562::1796300385::1796300521::1::::<><><>0<>0<>877a0e66cf9c03de0c7d43095f80498a<>res://.godot/imported/attack2_7.png-b5c796f6f4995662e4931b937d365883.ctex::
+attack2_8.png::CompressedTexture2D::7791903178316552456::1796300389::1796300521::1::::<><><>0<>0<>c94f83524e96a3a395a7e0150f114e46<>res://.godot/imported/attack2_8.png-4ad4d19cb38a938e9420747d81684e39.ctex::
+attack2_9.png::CompressedTexture2D::7814161510484367383::1796300395::1796300521::1::::<><><>0<>0<>fdeaf68e2536e661451486e926aefc06<>res://.godot/imported/attack2_9.png-e213a2c1424075bd8265b3b85fdeca95.ctex::
 ::res://Ruby/images/spritesheets/idle/::1796277367
 rrb000_00.png::CompressedTexture2D::9123635564002235752::1796277288::1796277367::1::::<><><>0<>0<>28b853e80a00c6dd01c14536ef1f8794<>res://.godot/imported/rrb000_00.png-905e0b371253bb5ea836fc3c9fae6708.ctex::
 rrb000_01.png::CompressedTexture2D::6528537545109757825::1796277307::1796277367::1::::<><><>0<>0<>0132bb18ee07519c2f91f36d0f202214<>res://.godot/imported/rrb000_01.png-e017b92dccfde10515a87b250e70f038.ctex::
@@ -53,6 +71,18 @@ rrb000_06.png::CompressedTexture2D::5745952170818877225::1796277346::1796277367:
 rrb000_07.png::CompressedTexture2D::7295881552287553887::1796277352::1796277367::1::::<><><>0<>0<>e252beea560e58f0cce19f2c8ab5dade<>res://.godot/imported/rrb000_07.png-ea2cb4bcd6c90c71debf99fb73baea90.ctex::
 rrb000_08.png::CompressedTexture2D::6538412692085346862::1796277360::1796277367::1::::<><><>0<>0<>4d4c6bb53c70c3b04938d5fc3adadd06<>res://.godot/imported/rrb000_08.png-c8762c713a2b75083a86a9b7b975c815.ctex::
 rrb000_09.png::CompressedTexture2D::5001859088013446215::1796277366::1796277367::1::::<><><>0<>0<>c709d2174d52fcd2612db998890e04e3<>res://.godot/imported/rrb000_09.png-22610355a500fddaf0588883fd08c073.ctex::
+::res://Ruby/images/spritesheets/retreat/::1796300521
+retreat_1.png::CompressedTexture2D::2062086029905159494::1796300247::1796300521::1::::<><><>0<>0<>d412587eb909665b26a4c485d6296824<>res://.godot/imported/retreat_1.png-015775c94a242a334569c2f3c1c95562.ctex::
+retreat_2.png::CompressedTexture2D::6986790140245129994::1796300254::1796300521::1::::<><><>0<>0<>bc792e76ed3c0171d91f1cf8b9cfa3c9<>res://.godot/imported/retreat_2.png-3f74118523d614519825e6b316afa607.ctex::
+::res://Ruby/images/spritesheets/vfx/::1796304285
+::res://Ruby/images/spritesheets/vfx/slash/::1796304307
+slash (1).png::CompressedTexture2D::7306729703569355912::1796264161::1796304311::1::::<><><>0<>0<>fd550434dae3972e0566453077e167e2<>res://.godot/imported/slash (1).png-58062fc925dc8b68e989de08afe29f4c.ctex::
+slash (2).png::CompressedTexture2D::3044811211093407527::1796264246::1796304311::1::::<><><>0<>0<>3d723cb4d5810a9ba025e3a41662bdac<>res://.godot/imported/slash (2).png-440b64665148ab519234661e0b895039.ctex::
+slash (3).png::CompressedTexture2D::8990245174961758070::1796267051::1796304311::1::::<><><>0<>0<>8271ff096d514c4336aca2e5fff0de8e<>res://.godot/imported/slash (3).png-d82ff72fe1c43a5abcb6ccb5c3530286.ctex::
+slash (4).png::CompressedTexture2D::5278309571310339250::1796267187::1796304311::1::::<><><>0<>0<>940c1c3b87415e7405955973abd3542a<>res://.godot/imported/slash (4).png-454dd54c14b6341edf753f1edb7e0bb3.ctex::
+slash (5).png::CompressedTexture2D::7608950337586241970::1796267239::1796304311::1::::<><><>0<>0<>98db89b118a8d88d4ecbf76b10874503<>res://.godot/imported/slash (5).png-30b5a6990a06ebba4abefb8ea26af781.ctex::
+slash (6).png::CompressedTexture2D::308400256764998862::1796267254::1796304311::1::::<><><>0<>0<>c0cce19ba8e95ff4b51b80f249b073ba<>res://.godot/imported/slash (6).png-d1749d6a47f20be578d88a13476613e1.ctex::
+slash (7).png::CompressedTexture2D::8766688317767206844::1796267310::1796304311::1::::<><><>0<>0<>61a233fa1e44a809016cba9a9c0af443<>res://.godot/imported/slash (7).png-db8ab6a0431cb4480efe87ce5606db80.ctex::
 ::res://Ruby/localization/::1795953339
 ::res://Ruby/localization/eng/::1796297523
 ancients.json::JSON::-1::1796268572::0::1::::<><><>0<>0<><>::
@@ -62,8 +92,8 @@ characters.json::JSON::-1::1796286274::0::1::::<><><>0<>0<><>::
 powers.json::JSON::-1::1796297516::0::1::::<><><>0<>0<><>::
 relics.json::JSON::-1::1796297523::0::1::::<><><>0<>0<><>::
 static_hover_tips.json::JSON::-1::1795953340::0::1::::<><><>0<>0<><>::
-::res://Ruby/scenes/::1796277778
-ruby.tscn::PackedScene::2210695673443471130::1796277778::0::1::::<><><>0<>0<><>::uid://d28s7ee23n0sy::::res://Ruby/images/spritesheets/idle/rrb000_00.png<>uid://sidfcmbukl65::::res://Ruby/images/spritesheets/shadow_1.png<>uid://c0aqca3basfq4::::res://Ruby/images/spritesheets/idle/rrb000_01.png<>uid://bmafar6m8vvgw::::res://Ruby/images/spritesheets/idle/rrb000_02.png<>uid://bdfl8dwwow45l::::res://Ruby/images/spritesheets/idle/rrb000_03.png<>uid://bkavjag44trco::::res://Ruby/images/spritesheets/idle/rrb000_04.png<>uid://cxumyfb72k08c::::res://Ruby/images/spritesheets/idle/rrb000_05.png<>uid://cn4m80vn7j786::::res://Ruby/images/spritesheets/idle/rrb000_06.png<>uid://db7gdrlew1yh8::::res://Ruby/images/spritesheets/idle/rrb000_07.png<>uid://c0fix4ifj8bdm::::res://Ruby/images/spritesheets/idle/rrb000_08.png<>uid://cdi65g8vlg5xb::::res://Ruby/images/spritesheets/idle/rrb000_09.png<>uid://ecw07bijf5pp::::res://Ruby/images/spritesheets/shadow.png
+::res://Ruby/scenes/::1796300584
+ruby.tscn::PackedScene::2210695673443471130::1796300584::0::1::::<><><>0<>0<><>::uid://d28s7ee23n0sy::::res://Ruby/images/spritesheets/idle/rrb000_00.png<>uid://sidfcmbukl65::::res://Ruby/images/spritesheets/shadow_1.png<>uid://c0aqca3basfq4::::res://Ruby/images/spritesheets/idle/rrb000_01.png<>uid://bmafar6m8vvgw::::res://Ruby/images/spritesheets/idle/rrb000_02.png<>uid://bdfl8dwwow45l::::res://Ruby/images/spritesheets/idle/rrb000_03.png<>uid://bkavjag44trco::::res://Ruby/images/spritesheets/idle/rrb000_04.png<>uid://cxumyfb72k08c::::res://Ruby/images/spritesheets/idle/rrb000_05.png<>uid://cn4m80vn7j786::::res://Ruby/images/spritesheets/idle/rrb000_06.png<>uid://db7gdrlew1yh8::::res://Ruby/images/spritesheets/idle/rrb000_07.png<>uid://c0fix4ifj8bdm::::res://Ruby/images/spritesheets/idle/rrb000_08.png<>uid://cdi65g8vlg5xb::::res://Ruby/images/spritesheets/idle/rrb000_09.png<>uid://ecw07bijf5pp::::res://Ruby/images/spritesheets/shadow.png
 ::res://Ruby/sfx/::1796267321
 serrb#1 (rrbse_01).wav::AudioStreamWAV::8978812404122389495::1796265259::1796267321::1::::<><><>0<>0<>d1458eaec3aa06496bc941a4af7d82d7<>res://.godot/imported/serrb#1 (rrbse_01).wav-fc004829ca875f07ceb6a62549b3106f.sample::
 serrb#2 (rrbse_02).wav::AudioStreamWAV::8706155259322973158::1796265259::1796267321::1::::<><><>0<>0<>e2b4e975ad11b1f07d6da1727b733457<>res://.godot/imported/serrb#2 (rrbse_02).wav-2f90ea175066cb869386abf4dbff9105.sample::
@@ -108,8 +138,8 @@ StrikeScythe.cs::CSharpScript::2968351261391143275::1796285029::0::1::::<><><>0<
 ::res://RubyCode/Cards/Common/::1796284990
 ::res://RubyCode/Cards/Rare/::1796284998
 ::res://RubyCode/Cards/Uncommon/::1796284995
-::res://RubyCode/Character/::1796281983
-Ruby.cs::CSharpScript::5384236209112391615::1796281983::0::1::::<><><>0<>0<><>::
+::res://RubyCode/Character/::1796297973
+Ruby.cs::CSharpScript::5384236209112391615::1796297973::0::1::::<><><>0<>0<><>::
 RubyCardPool.cs::CSharpScript::8198543094016914349::1795953359::0::1::::<><><>0<>0<><>::
 RubyPotionPool.cs::CSharpScript::2753188463851538372::1795953359::0::1::::<><><>0<>0<><>::
 RubyRelicPool.cs::CSharpScript::2832027765817580648::1795953340::0::1::::<><><>0<>0<><>::
@@ -125,8 +155,8 @@ RubyPotion.cs::CSharpScript::1657533180202270488::1795953340::0::1::::<><><>0<>0
 ::res://RubyCode/Powers/::1796285231
 CrescentMasteryPower.cs::CSharpScript::6424423743739015959::1796284912::0::1::::<><><>0<>0<><>::
 RubyPower.cs::CSharpScript::3320930506930736655::1795953340::0::1::::<><><>0<>0<><>::
-::res://RubyCode/Relics/::1796297522
-CrescentRose.cs::CSharpScript::8419068565391995561::1796293985::0::1::::<><><>0<>0<><>::
-RedCrescent.cs::CSharpScript::1554921144646670943::1796297522::0::1::::<><><>0<>0<><>::
-RubyRelic.cs::CSharpScript::5573614783149731596::1795953359::0::1::::<><><>0<>0<><>::
-RubyRelicBase.cs::CSharpScript::708846812873918680::1796293907::0::1::::<><><>0<>0<><>::
+::res://RubyCode/Relics/::1796298629
+CrescentRose.cs::CSharpScript::-1::1796293985::0::1::::<><><>0<>0<><>::
+RedCrescent.cs::CSharpScript::-1::1796297522::0::1::::<><><>0<>0<><>::
+RubyRelic.cs::CSharpScript::5573614783149731596::1796298629::0::1::::<><><>0<>0<><>::
+RubyRelicBase.cs::CSharpScript::-1::1796293907::0::1::::<><><>0<>0<><>::

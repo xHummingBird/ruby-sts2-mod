@@ -37,14 +37,8 @@ public class DustRound() : RubyCard(
 
     public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        if (cardPlay.Card != this)
+        if (cardPlay.Card != this || EnhancedOnPlay)
             return;
-
-        if (EnhancedOnPlay)
-        {
-            await OnEnhancedPlay(choiceContext, cardPlay);
-            return;
-        }
 
         await PowerCmd.Apply<SniperPower>(choiceContext, Owner.Creature, 1m, Owner.Creature, cardPlay.Card);
     }

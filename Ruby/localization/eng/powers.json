@@ -1,5 +1,9 @@
 {
   "RUBY-TRACK_POWER.title": "Track",
   "RUBY-TRACK_POWER.description": "Each stack increases damage taken by 10% (max 3). Attacks add 1 stack below 3. Attacking at 3 stacks consumes all stacks, except Sniper attacks.",
-  "RUBY-TRACK_POWER.smartDescription": "Each stack increases damage taken by 10% (max 3). Attacks add 1 stack below 3. Attacking at 3 stacks consumes all stacks, except Sniper attacks."
+  "RUBY-TRACK_POWER.smartDescription": "Each stack increases damage taken by 10% (max 3). Attacks add 1 stack below 3. Attacking at 3 stacks consumes all stacks, except Sniper attacks.",
+
+  "RUBY-SNIPER_POWER.title": "Sniper",
+  "RUBY-SNIPER_POWER.description": "Rotates between [gold]Normal[/gold] and [gold]Enhanced[/gold]: each [gold]Sniper[/gold] attack switches it. Playing a non-Sniper attack resets it to [gold]Normal[/gold].",
+  "RUBY-SNIPER_POWER.smartDescription": "Rotates between [gold]Normal[/gold] and [gold]Enhanced[/gold]: each [gold]Sniper[/gold] attack switches it. Playing a non-Sniper attack resets it to [gold]Normal[/gold]."
 }

@@ -9,5 +9,13 @@
 
   "RUBY-HUNTER_POWER.title": "Hunter",
   "RUBY-HUNTER_POWER.description": "Your next attack this turn is [gold]Enhanced[/gold]. Playing a [gold]Hunter[/gold] card consumes it. Any attack consumes it.",
-  "RUBY-HUNTER_POWER.smartDescription": "Your next attack this turn is [gold]Enhanced[/gold]. Playing a [gold]Hunter[/gold] card consumes it. Any attack consumes it."
+  "RUBY-HUNTER_POWER.smartDescription": "Your next attack this turn is [gold]Enhanced[/gold]. Playing a [gold]Hunter[/gold] card consumes it. Any attack consumes it.",
+
+  "RUBY-CRITICAL_MASTERY_POWER.description": "Increase [gold]Critical[/gold] damage multiplier by [blue]25%[/blue].",
+  "RUBY-CRITICAL_MASTERY_POWER.smartDescription": "Increase [gold]Critical[/gold] damage multiplier by [blue]{Amount}%[/blue].",
+  "RUBY-CRITICAL_MASTERY_POWER.title": "Critical Mastery",
+
+  "RUBY-CRESCENT_MASTERY_POWER.description": "Increase your [gold]Mastery[/gold] level by [blue]1[/gold] for each [gold]Crescent Mastery[/gold] you currently have.",
+  "RUBY-CRESCENT_MASTERY_POWER.smartDescription": "Your current [gold]Mastery[/gold] level is [blue]{Amount}[/blue].",
+  "RUBY-CRESCENT_MASTERY_POWER.title": "Crescent Mastery"
 }

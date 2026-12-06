@@ -13,6 +13,9 @@ using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.ValueProps;
 using MegaCrit.Sts2.Core.Random;
 using MegaCrit.Sts2.Core.Commands.Builders;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using Ruby.RubyCode.Cards.Basic;
+using Ruby.RubyCode.Cards.Uncommon;
 
 namespace Ruby.RubyCode.Relics;
 
@@ -20,24 +23,75 @@ public abstract class RubyRelicBase : RubyRelic
 {
     [SavedProperty]
     public int StoredMastery { get; internal set; }
-    
+
     protected int MasteryPerAttack = 3;
     protected int MasteryPerCrit = 3;
+
+    protected virtual int MasteryPerLevel => 20;
+
+    public virtual int MaxMastery => 100;
+
+    public int CrescentMasteryLevel =>
+        Math.Clamp(
+            StoredMastery / MasteryPerLevel,
+            0,
+            MaxMastery / MasteryPerLevel);
+
+    public override bool ShowCounter =>
+        CombatManager.Instance.IsInProgress;
+
+    public override int DisplayAmount => StoredMastery;
+
+    protected override IEnumerable<DynamicVar> CanonicalVars =>
+    [
+        new DynamicVar("MasteryPerLevel", MasteryPerLevel),
+        new DynamicVar("MaxMastery", MaxMastery),
+        new DynamicVar("MasteryPerAttack", MasteryPerAttack),
+        new DynamicVar("MasteryPerCrit", MasteryPerCrit)
+    ];
 
     private const decimal CriticalDamageMultiplier = 1.5m;
     private const int BaseCritChance = 10;
     private const int CritChancePerStack = 10;
-    public virtual int MaxMastery => 100;
 
     private bool _CritActivated;
     private int _CritStacks;
+    private int _BonusCritical;
+    
+    public int CurrentCritChance =>
+        Math.Clamp(
+            BaseCritChance +
+            Owner.Creature.GetPowerAmount<CriticalMasteryPower>() +
+            CritChancePerStack * _CritStacks +
+            _BonusCritical,
+            0,
+            100);
+    
 
-
-    public override Task BeforeCombatStart()
+    public void AddCritical(int amount)
     {
-        //battle theme
+        if (amount <= 0)
+            return;
+
+        _BonusCritical += amount;
+    }
+
+    public void ResetCritical()
+    {
+        _CritStacks = 0;
+    }
+
+
+    public override async Task BeforeCombatStart()
+    {
         CrescentMasteryManager.Reset(Owner);
-        return Task.CompletedTask;
+
+        SetMastery(0);
+
+        _CritActivated = false;
+        _CritStacks = 0;
+
+        await SyncCrescentMasteryPower(null);
     }
 
     public override async Task AfterCombatVictory(CombatRoom room)
@@ -50,29 +104,59 @@ public abstract class RubyRelicBase : RubyRelic
         }
         return;
     }
+    
+    public override async Task AfterSideTurnStart(
+        CombatSide side,
+        IReadOnlyList<Creature> participants,
+        ICombatState combatState)
+    {
+        if (side != Owner.Creature.Side)
+            return;
 
-	public override async Task BeforeAttack(AttackCommand command)
-	{
-
-        if (command.Attacker == Owner.Creature)
+        if (!Owner.Creature.HasPower<HunterPower>() && Owner.Creature.GetPowerAmount<CrescentMasteryPower>() < 5)
         {
-            Rng rng = Owner.RunState.Rng.CombatTargets;
-            bool activated = rng.NextInt(1, 101) <= BaseCritChance + CritChancePerStack * _CritStacks;
-            if (activated)
-            {
-                _CritActivated = true;
-                _CritStacks = 0;
-            }
-            else
-            {
-                _CritStacks++;
-            }
+            await PowerCmd.Apply<HunterPower>(
+                new ThrowingPlayerChoiceContext(),
+                Owner.Creature,
+                1,
+                Owner.Creature,
+                null,
+                true);
         }
-        
-	}
+
+        await SyncCrescentMasteryPower(null);
+    }
+
+
+    public override Task BeforeAttack(AttackCommand command)
+    {
+        if (command.Attacker != Owner.Creature)
+            return Task.CompletedTask;
+
+        Rng rng = Owner.RunState.Rng.CombatTargets;
+
+        bool activated =
+            rng.NextInt(1, 101) <= CurrentCritChance;
+
+        _CritActivated = activated;
+
+        if (activated)
+        {
+            ResetCritical();
+        }
+        else
+        {
+            _CritStacks++;
+        }
+
+        return Task.CompletedTask;
+    }
 
 	public override Task AfterAttack(PlayerChoiceContext choiceContext, AttackCommand command)
 	{
+        if (_CritActivated = true)
+            GainMastery(MasteryPerCrit);
+        
         if (command.Attacker == Owner.Creature)
             _CritActivated = false;
 
@@ -87,17 +171,43 @@ public abstract class RubyRelicBase : RubyRelic
         CardModel? cardSource,
         CardPlay? cardPlay)
     {
-
+        var critMultiplier = CriticalDamageMultiplier;
+        
         if (dealer != Owner.Creature)
             return 1m;
 
         if (!props.IsPoweredAttack())
             return 1m;
         
+        if (cardSource is LunarEdge && (dealer.HasPower<HunterPower>() || dealer.GetPowerAmount<CrescentMasteryPower>() >= 5))
+            critMultiplier += 0.25m;
+        
+        if (dealer.GetPowerAmount<CrescentMasteryPower>() >= 4)
+            critMultiplier += 0.25m;
+        
+        // if (cardSource is Subito && dealer.HasPower<HunterPower>())
+        //     _CritActivated = true;
+        
         if (_CritActivated)
-            return CriticalDamageMultiplier;
+            return critMultiplier;
 
         return 1m;
+    }
+
+    public void GainMastery(int amount)
+    {
+        if (amount <= 0)
+            return;
+
+        SetMastery(StoredMastery + amount);
+    }
+
+    public void LoseMastery(int amount)
+    {
+        if (amount <= 0)
+            return;
+
+        SetMastery(StoredMastery - amount);
     }
 
     internal void SetMastery(int value)
@@ -108,7 +218,95 @@ public abstract class RubyRelicBase : RubyRelic
             return;
 
         StoredMastery = value;
+
         InvokeDisplayAmountChanged();
     }
 
+    private async Task SyncCrescentMasteryPower(
+        PlayerChoiceContext? choiceContext)
+    {
+        Creature creature = Owner.Creature;
+
+        int currentLevel =
+            creature.GetPowerAmount<CrescentMasteryPower>();
+
+        int targetLevel = CrescentMasteryLevel;
+
+        if (targetLevel > currentLevel)
+        {
+            await PowerCmd.Apply<CrescentMasteryPower>(
+                choiceContext ?? new ThrowingPlayerChoiceContext(),
+                creature,
+                targetLevel - currentLevel,
+                creature,
+                null);
+        }
+    }
+    
+    public override async Task AfterCardPlayed(
+        PlayerChoiceContext choiceContext,
+        CardPlay cardPlay)
+    {
+        CardModel card = cardPlay.Card;
+
+        if (card.Owner != Owner)
+            return;
+
+        if (card.Type != CardType.Attack)
+            return;
+
+        bool isHunterCard = card is IHunterCard;
+        bool isSniperCard = card is ISniperCard;
+
+        bool hasHunter = Owner.Creature.HasPower<HunterPower>();
+        bool hasSniper = Owner.Creature.HasPower<SniperPower>();
+
+        bool alwaysEnhanced =
+            Owner.Creature.GetPowerAmount<CrescentMasteryPower>() >= 5;
+
+        bool hunterEnhanced = hasHunter || alwaysEnhanced;
+        bool sniperEnhanced = hasSniper || alwaysEnhanced;
+
+        int masteryGain = 0;
+
+        // Playing Hunter/Sniper cards.
+        if (isHunterCard)
+            masteryGain += MasteryPerAttack;
+
+        if (isSniperCard)
+            masteryGain += MasteryPerAttack;
+
+        // Activating matching enhancements.
+        if (isHunterCard && hunterEnhanced)
+            masteryGain += MasteryPerAttack;
+
+        if (isSniperCard && sniperEnhanced)
+            masteryGain += MasteryPerAttack;
+
+        if (masteryGain > 0)
+        {
+            GainMastery(masteryGain);
+        }
+        
+        await SyncCrescentMasteryPower(choiceContext);
+        // Every Attack consumes both enhancements.
+        if (hasHunter)
+        {
+            var hunter = Owner.Creature.GetPower<HunterPower>();
+
+            if (hunter != null)
+                await PowerCmd.Remove(hunter);
+        }
+
+        if (hasSniper)
+        {
+            var sniper = Owner.Creature.GetPower<SniperPower>();
+
+            if (sniper != null)
+                await PowerCmd.Remove(sniper);
+        }
+        
+        else if (!hasSniper && isSniperCard && !alwaysEnhanced)
+            await PowerCmd.Apply<SniperPower>(choiceContext, Owner.Creature, 1, Owner.Creature, cardPlay.Card, true);
+    }
 }

@@ -4,6 +4,7 @@ using BaseLib.Utils;
 using Ruby.RubyCode.Character;
 using Ruby.RubyCode.Extensions;
 using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Localization;
 
 namespace Ruby.RubyCode.Cards;
 
@@ -23,4 +24,18 @@ public abstract class RubyCard(int cost, CardType type, CardRarity rarity, Targe
     //Uses card_portraits/card_name.png as image path. These should be smaller images.
     public override string PortraitPath => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".CardImagePath();
     public override string BetaPortraitPath => $"beta/{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".CardImagePath();
+    
+    protected override void AddExtraArgsToDescription(
+        LocString description)
+    {
+        base.AddExtraArgsToDescription(description);
+
+        description.Add(
+            "HunterIcon",
+            "[img]res://Ruby/images/charui/hunter_icon.png[/img]");
+        
+        description.Add(
+            "SniperIcon",
+            "[img]res://Ruby/images/charui/sniper_icon.png[/img]");
+    }
 }

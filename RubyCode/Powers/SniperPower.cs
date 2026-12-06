@@ -18,27 +18,6 @@ public class SniperPower : RubyPower
 {
     public override PowerType Type => PowerType.Buff;
 
-    public override PowerStackType StackType => PowerStackType.Counter;
-
-    public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
-    {
-        if (Amount < 1 || cardPlay.Card.Owner != Owner.Player)
-            return;
-
-        if (cardPlay.Card is ISniperCard sniperCard)
-        {
-            if (!sniperCard.EnhancedOnPlay)
-                return;
-
-            await sniperCard.OnEnhancedPlay(choiceContext, cardPlay);
-            await PowerCmd.Remove(this);
-            return;
-        }
-
-        if (cardPlay.Card.Type != CardType.Attack)
-            return;
-
-        await PowerCmd.Remove(this);
-    }
+    public override PowerStackType StackType => PowerStackType.Single;
 }
     

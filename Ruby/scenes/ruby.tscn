@@ -1,4 +1,4 @@
-[gd_scene load_steps=71 format=3 uid="uid://6q43m8hcmfv3"]
+[gd_scene load_steps=72 format=3 uid="uid://6q43m8hcmfv3"]
 
 [ext_resource type="Texture2D" uid="uid://d28s7ee23n0sy" path="res://Ruby/images/spritesheets/idle/rrb000_00.png" id="1_572bq"]
 [ext_resource type="Texture2D" uid="uid://sidfcmbukl65" path="res://Ruby/images/spritesheets/shadow_1.png" id="1_b1d48"]
@@ -46,6 +46,7 @@
 [ext_resource type="Texture2D" uid="uid://c44ai3xum8jo7" path="res://Ruby/images/spritesheets/attack_gun-1/gun_2.png" id="44_kkjd3"]
 [ext_resource type="Texture2D" uid="uid://de50hi665kmrd" path="res://Ruby/images/spritesheets/attack_gun-1/gun_3.png" id="45_oj6ch"]
 [ext_resource type="Texture2D" uid="uid://bko3rqgt43haq" path="res://Ruby/images/spritesheets/attack_gun-1/gun_4.png" id="46_tgjgv"]
+[ext_resource type="AudioStream" uid="uid://dhv28m30nad3w" path="res://Ruby/sfx/gun_1.wav" id="47_kkjd3"]
 [ext_resource type="Texture2D" uid="uid://beot7ie8cgfxh" path="res://Ruby/images/spritesheets/attack_gun-1/gun_5.png" id="47_tl7de"]
 [ext_resource type="Texture2D" uid="uid://373pewilnshp" path="res://Ruby/images/spritesheets/attack_gun-1/gun_6.png" id="48_ge2qt"]
 [ext_resource type="Texture2D" uid="uid://b8imf0op5rdm5" path="res://Ruby/images/spritesheets/attack_gun-1/gun_7.png" id="49_faary"]
@@ -2033,6 +2034,21 @@ tracks/20/keys = {
 "times": PackedFloat32Array()
 }
 tracks/20/use_blend = true
+tracks/21/type = "audio"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("AudioStreamPlayer2D")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("47_kkjd3")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/21/use_blend = true
 
 [sub_resource type="Animation" id="Animation_xgrot"]
 resource_name = "gun_shoot"

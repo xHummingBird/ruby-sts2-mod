@@ -5,7 +5,5 @@ namespace Ruby.RubyCode.Mechanics;
 
 public interface IHunterCard
 {
-    bool EnhancedOnFirstHunterAttack { get; set; }
-
-    Task OnEnhancedPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay) => Task.CompletedTask;
+    
 }

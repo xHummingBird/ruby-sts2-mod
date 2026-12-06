@@ -29,11 +29,11 @@ public class Ruby : PlaceholderCharacterModel
     public override int StartingHp => 70;
     
     public override IEnumerable<CardModel> StartingDeck => [
-        ModelDb.Card<StrikeRuby>(),
-        ModelDb.Card<StrikeRuby>(),
-        ModelDb.Card<StrikeRuby>(),
-        ModelDb.Card<StrikeRuby>(),
-        ModelDb.Card<StrikeRuby>(),
+        ModelDb.Card<StrikeGun>(),
+        ModelDb.Card<StrikeGun>(),
+        ModelDb.Card<StrikeScythe>(),
+        ModelDb.Card<StrikeScythe>(),
+        ModelDb.Card<LunarEdge>(),
         ModelDb.Card<DustRound>(),
         ModelDb.Card<DefendRuby>(),
         ModelDb.Card<DefendRuby>(),

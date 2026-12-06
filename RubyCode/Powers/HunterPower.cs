@@ -20,40 +20,7 @@ public class HunterPower : RubyPower
 {
     public override PowerType Type => PowerType.Buff;
 
-    public override PowerStackType StackType => PowerStackType.Counter;
-
-    private bool _EnhancedAttack;
-
-    public override Task BeforeSideTurnStart(PlayerChoiceContext choiceContext, CombatSide side, IReadOnlyList<Creature> participants, ICombatState combatState)
-    {
-        if (side == Owner.Side)
-        {
-            _EnhancedAttack = true;
-        }
-        return Task.CompletedTask;
-    }
-
-    public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
-    {
-        if (cardPlay.Card is IHunterCard hunterCard)
-        {
-            if (!_EnhancedAttack)
-                return;
-
-            await hunterCard.OnEnhancedPlay(choiceContext, cardPlay);
-            await PowerCmd.Remove(this);
-            return;
-        }
-    }
-
-    public override async Task AfterAttack(PlayerChoiceContext choiceContext, AttackCommand command)
-    {
-        if (command.Attacker == Owner)
-        {
-            _EnhancedAttack = false;
-            await PowerCmd.Remove(this);
-        }
-    }
+    public override PowerStackType StackType => PowerStackType.Single;
 }
     
 

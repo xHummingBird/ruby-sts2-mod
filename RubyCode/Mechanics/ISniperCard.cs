@@ -5,7 +5,5 @@ namespace Ruby.RubyCode.Mechanics;
 
 public interface ISniperCard
 {
-    bool EnhancedOnPlay { get; set; }
-
-    Task OnEnhancedPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay) => Task.CompletedTask;
+    
 }

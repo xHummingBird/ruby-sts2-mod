@@ -42,4 +42,6 @@ public static class CrescentMasteryManager
     {
         SetMastery(player, 0);
     }
+    
+    
 }

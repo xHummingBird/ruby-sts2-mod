@@ -34,6 +34,7 @@ public class Ruby : PlaceholderCharacterModel
         ModelDb.Card<StrikeRuby>(),
         ModelDb.Card<StrikeRuby>(),
         ModelDb.Card<StrikeRuby>(),
+        ModelDb.Card<DustRound>(),
         ModelDb.Card<DefendRuby>(),
         ModelDb.Card<DefendRuby>(),
         ModelDb.Card<DefendRuby>(),

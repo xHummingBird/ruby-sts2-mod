@@ -13,33 +13,33 @@ public static class CrescentMasteryManager
             .FirstOrDefault();
     }
 
-    public static int GetPetal(Player player)
+    public static int GetMastery(Player player)
     {
-        return FindRubyRelic(player)?.StoredPetal ?? 0;
+        return FindRubyRelic(player)?.StoredMastery ?? 0;
     }
 
-    public static void SetPetal(Player player, int value)
+    public static void SetMastery(Player player, int value)
     {
-        FindRubyRelic(player)?.SetPetal(value);
+        FindRubyRelic(player)?.SetMastery(value);
     }
 
-    public static void GainPetal(Player player, int amount)
+    public static void GainMastery(Player player, int amount)
     {
         if (amount <= 0)
             return;
 
-        SetPetal(player, GetPetal(player) + amount);
+        SetMastery(player, GetMastery(player) + amount);
     }
 
     public static bool IsFull(Player player)
     {
         RubyRelicBase? relic = FindRubyRelic(player);
 
-        return relic != null && relic.StoredPetal >= relic.MaxPetal;
+        return relic != null && relic.StoredMastery >= relic.MaxMastery;
     }
 
     public static void Reset(Player player)
     {
-        SetPetal(player, 0);
+        SetMastery(player, 0);
     }
 }

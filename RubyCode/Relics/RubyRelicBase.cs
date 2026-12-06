@@ -19,12 +19,15 @@ namespace Ruby.RubyCode.Relics;
 public abstract class RubyRelicBase : RubyRelic
 {
     [SavedProperty]
-    public int StoredPetal { get; internal set; }
+    public int StoredMastery { get; internal set; }
+    
+    protected int MasteryPerAttack = 3;
+    protected int MasteryPerCrit = 3;
 
     private const decimal CriticalDamageMultiplier = 1.5m;
     private const int BaseCritChance = 10;
     private const int CritChancePerStack = 10;
-    public virtual int MaxPetal => 100;
+    public virtual int MaxMastery => 100;
 
     private bool _CritActivated;
     private int _CritStacks;
@@ -34,7 +37,6 @@ public abstract class RubyRelicBase : RubyRelic
     {
         //battle theme
         CrescentMasteryManager.Reset(Owner);
-
         return Task.CompletedTask;
     }
 
@@ -98,14 +100,14 @@ public abstract class RubyRelicBase : RubyRelic
         return 1m;
     }
 
-    internal void SetPetal(int value)
+    internal void SetMastery(int value)
     {
-        value = Math.Clamp(value, 0, MaxPetal);
+        value = Math.Clamp(value, 0, MaxMastery);
 
-        if (StoredPetal == value)
+        if (StoredMastery == value)
             return;
 
-        StoredPetal = value;
+        StoredMastery = value;
         InvokeDisplayAmountChanged();
     }
 

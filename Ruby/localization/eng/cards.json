@@ -6,5 +6,14 @@
   "RUBY-DEFEND_RUBY.description": "Gain {Block:diff()} [gold]Block[/gold].",
 
   "RUBY-DUST_ROUND.title": "Dust Round",
-  "RUBY-DUST_ROUND.description": "Deal {Damage:diff()} damage. If you have [gold]Sniper[/gold], apply [gold]Track[/gold] to the target."
+  "RUBY-DUST_ROUND.description": "Deal {Damage:diff()} damage. If you have [gold]Sniper[/gold], apply [gold]Track[/gold] to the target.",
+
+  "RUBY-LUNAR_EDGE.description": "",
+  "RUBY-LUNAR_EDGE.title": "Lunar Edge",
+  
+  "RUBY-STRIKE_GUN.description": "Deal {CalculatedDamage:diff()} damage. \n{SniperIcon}: Deal 2 additional damage.",
+  "RUBY-STRIKE_GUN.title": "Strike - Gun",
+
+  "RUBY-STRIKE_SCYTHE.description": "Deal {CalculatedDamage:diff()} damage. \n{HunterIcon}: Deal 2 additional damage.",
+  "RUBY-STRIKE_SCYTHE.title": "Strike - Scythe"
 }

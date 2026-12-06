@@ -152,16 +152,18 @@ public abstract class RubyRelicBase : RubyRelic
         return Task.CompletedTask;
     }
 
-	public override Task AfterAttack(PlayerChoiceContext choiceContext, AttackCommand command)
-	{
-        if (_CritActivated = true)
+    public override Task AfterAttack(PlayerChoiceContext choiceContext, AttackCommand command)
+    {
+        if (command.Attacker != Owner.Creature)
+            return Task.CompletedTask;
+
+        if (_CritActivated)
             GainMastery(MasteryPerCrit);
-        
-        if (command.Attacker == Owner.Creature)
-            _CritActivated = false;
+
+        _CritActivated = false;
 
         return Task.CompletedTask;
-	}
+    }
 
     public override decimal ModifyDamageMultiplicative(
         Creature? target,

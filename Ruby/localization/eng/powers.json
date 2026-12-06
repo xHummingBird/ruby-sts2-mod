@@ -8,8 +8,8 @@
   "RUBY-SNIPER_POWER.smartDescription": "Rotates between [gold]Normal[/gold] and [gold]Enhanced[/gold]: each [gold]Sniper[/gold] attack switches it. Playing a non-Sniper attack resets it to [gold]Normal[/gold].",
 
   "RUBY-HUNTER_POWER.title": "Hunter",
-  "RUBY-HUNTER_POWER.description": "Your next attack this turn is [gold]Enhanced[/gold]. Playing a [gold]Hunter[/gold] card consumes it. Any attack consumes it.",
-  "RUBY-HUNTER_POWER.smartDescription": "Your next attack this turn is [gold]Enhanced[/gold]. Playing a [gold]Hunter[/gold] card consumes it. Any attack consumes it.",
+  "RUBY-HUNTER_POWER.description": "Hunter attacks are [gold]Enhanced this turn is [gold]Enhanced[/gold].",
+  "RUBY-HUNTER_POWER.smartDescription": "Your next attack this turn is [gold]Enhanced[/gold].",
 
   "RUBY-CRITICAL_MASTERY_POWER.description": "Increase [gold]Critical[/gold] damage multiplier by [blue]25%[/blue].",
   "RUBY-CRITICAL_MASTERY_POWER.smartDescription": "Increase [gold]Critical[/gold] damage multiplier by [blue]{Amount}%[/blue].",

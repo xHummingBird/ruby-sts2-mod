@@ -17,7 +17,18 @@ public class StrikeGun() : RubyCard(
     
     protected override HashSet<CardTag> CanonicalTags => [CardTag.Strike];
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(5, ValueProp.Move)];
+    protected override IEnumerable<DynamicVar> CanonicalVars =>
+    [
+        new CalculationBaseVar(5m),
+        new ExtraDamageVar(2m),
+
+        new CalculatedDamageVar(ValueProp.Move)
+            .WithMultiplier((card, _) =>
+                card is RubyCard rubyCard &&
+                RubyEnhancementManager.IsEnhanced(rubyCard)
+                    ? 1m
+                    : 0m)
+    ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {

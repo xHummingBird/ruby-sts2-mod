@@ -25,9 +25,12 @@
 
   "RUBY-INTIMIDATION.title": "Intimidation",
   "RUBY-INTIMIDATION.description": "All enemies lose [gold]Strength[/gold] equal to your [gold]Crescent Mastery[/gold] level.",
+  
+  "RUBY-QUICK_RELOAD.title": "Quick Reload",
+  "RUBY-QUICK_RELOAD.description": "Gain [blue]1[/blue] [gold]Energy[/gold]. Gain another [blue]1[/blue] [gold]Energy[/gold] if this is the first card of the turn.",
 
   "RUBY-WEAPON_ADDICT.title": "Weapon Addict",
-  "RUBY-WEAPON_ADDICT.description": "Gain {Mastery:diff()} [gold]Crescent Mastery[/gold].",
+  "RUBY-WEAPON_ADDICT.description": "Gain {Mastery:diff()} [gold]Crescent Mastery[/gold]. Exhaust.",
 
   "RUBY-DUST_CRYSTAL.title": "Dust Crystal",
   "RUBY-DUST_CRYSTAL.description": "Gain [gold]Strength[/gold] and [gold]Dexterity[/gold] equal to your [gold]Crescent Mastery[/gold] level."

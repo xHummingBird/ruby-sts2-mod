@@ -17,8 +17,6 @@ public class LunarEdge() : RubyCard(
     TargetType.AnyEnemy), IHunterCard
 {
 protected override bool ShouldGlowGoldInternal => RubyEnhancementManager.IsEnhanced(this);
-    
-protected override HashSet<CardTag> CanonicalTags => [CardTag.Strike];
 
 protected override IEnumerable<DynamicVar> CanonicalVars =>
 [

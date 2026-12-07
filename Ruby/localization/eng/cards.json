@@ -20,6 +20,9 @@
   "RUBY-CONCENTRATION.title": "Concentration",
   "RUBY-CONCENTRATION.description": "Gain {Block:diff()} [gold]Block[/gold]. Gain {CritRate:diff()} [gold]Critical[/gold].",
 
-  "RUBY-GO_TEAM_RWBY.title": "Go Team RWBY!!!",
-  "RUBY-GO_TEAM_RWBY.description": "Upgrade all upgradable attack cards in your hand. [gold]Upgraded[/gold]: Upgrade all upgradable cards in your hand."
+  "RUBY-GO_TEAM_RW_B_Y.title": "Go Team RWBY!!!",
+  "RUBY-GO_TEAM_RW_B_Y.description": "Upgrade all upgradable attack cards in your hand. [gold]Upgraded[/gold]: Upgrade all upgradable cards in your hand.",
+
+  "RUBY-INTIMIDATION.title": "Intimidation",
+  "RUBY-INTIMIDATION.description": "All enemies lose [gold]Strength[/gold] equal to your [gold]Crescent Mastery[/gold] level."
 }

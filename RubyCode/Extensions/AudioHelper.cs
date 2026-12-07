@@ -78,6 +78,15 @@ public static class AudioHelper
         "phrase (12).wav",
     };
 
+    private static readonly string[] gunAttackSfx =
+    {
+        "gun_attack (1).wav",
+        "gun_attack (2).wav",
+        "gun_attack (3).wav",
+        "gun_attack (4).wav",
+        "gun_attack (5).wav"     
+    };
+
     private static readonly string[] damagedSfx =
     {
         "hit_low (1).wav",
@@ -123,6 +132,11 @@ public static class AudioHelper
     public static void PlayRandomAttack()
     {
         PlayRandom(attackSfx);
+    }
+    
+    public static void PlayRandomGunAttack()
+    {
+        PlayRandom(gunAttackSfx);
     }
 
     public static void PlayRandomGun()

@@ -1,5 +1,6 @@
 using System;
 using BaseLib.Utils;
+using Godot;
 using Ruby.RubyCode.Extensions;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -17,33 +18,51 @@ public class DustRound() : RubyCard(
     1,
     CardType.Attack,
     CardRarity.Basic,
-    TargetType.AnyEnemy
-), ISniperCard
+    TargetType.AnyEnemy), ISniperCard
 {
-    public bool EnhancedOnPlay { get; set; }
+    protected override bool ShouldGlowGoldInternal => RubyEnhancementManager.IsEnhanced(this);
 
-    protected override HashSet<CardTag> CanonicalTags => [CardTag.Strike];
+    protected override IEnumerable<DynamicVar> CanonicalVars =>
+    [
+        new DamageVar(7m, ValueProp.Move)
+    ];
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(7, ValueProp.Move)];
-
-    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        ArgumentNullException.ThrowIfNull(cardPlay.Target, "cardPlay.Target");
-        EnhancedOnPlay = Owner.Creature.HasPower<SniperPower>();
-        await CommonActions.CardAttack(this, cardPlay)
-            .WithHitFx(null)
+        var ownerCreature = Owner?.Creature;
+
+        if (ownerCreature != null && Owner?.Character is Character.Ruby ruby)
+        {
+            AudioHelper.PlayRandomGun();
+            ruby.PlayAnimation(ownerCreature, "gun_prepare");
+            await Task.Delay(200);
+            SfxCmd.Play("res://Ruby/sfx/gun_2.wav", 0.7f);
+            await Task.Delay(67);
+            ruby.PlayAnimation(ownerCreature, "gun_shoot");
+            SfxCmd.Play("res://Ruby/sfx/gun_2.wav", 0.7f);
+            await ruby.PlayProjectile(ownerCreature, play.Target, "gun_projectile", new Vector2(150, 0), 150, 0.1F);
+            SfxCmd.Play("res://Ruby/sfx/gun_1.wav", 0.7f);
+            ruby.PlayVfxOnTarget(
+                play.Target!,
+                "res://Ruby/scenes/vfx.tscn",
+                "gun_hit"
+            );
+            await CommonActions.CardAttack(this, play)
+                .WithHitFx(null, "res://Ruby/sfx/from_killia/fire_impact (2).wav")
+                .Execute(choiceContext);
+            await Task.Delay(100);
+            ruby.PlayAnimation(ownerCreature, "gun_end");
+            await Task.Delay(333);
+        }
+        else await CommonActions.CardAttack(this, play)
+            .WithHitFx(null, "res://Ruby/sfx/from_killia/fire_impact (2).wav")
             .Execute(choiceContext);
-    }
 
-    public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
-    {
-        if (cardPlay.Card != this || EnhancedOnPlay)
-            return;
-    }
-
-    public Task OnEnhancedPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
-    {
-        return PowerCmd.Apply<TrackPower>(choiceContext, cardPlay.Target!, 1m, Owner.Creature, cardPlay.Card);
+        if (RubyEnhancementManager.IsEnhanced(this))
+        {
+            if (!play.Target.HasPower<TrackPower>())
+                await PowerCmd.Apply<TrackPower>(choiceContext, play.Target, 1, ownerCreature, this, false);
+        }
     }
 
     protected override void OnUpgrade()

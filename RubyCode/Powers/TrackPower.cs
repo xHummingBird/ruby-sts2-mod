@@ -25,10 +25,13 @@ public sealed class TrackPower : RubyPower
             return;
 
         if (Amount < TrackThreshold)
+        {
+            await PowerCmd.ModifyAmount(choiceContext, this, 1, command.Attacker, command.CardPlay?.Card);
             return;
+        }
 
-        if (!(command.CardPlay?.Card is ISniperCard))
-            await PowerCmd.ModifyAmount(choiceContext, this, -Amount, command.Attacker, command.CardPlay?.Card);
+        if (Amount >= TrackThreshold && !(command.CardPlay?.Card is ISniperCard))
+            await PowerCmd.Remove(this);
     }
 
     public override decimal ModifyDamageMultiplicative(

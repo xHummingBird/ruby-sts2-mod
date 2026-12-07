@@ -1,0 +1,42 @@
+[gd_scene load_steps=2 format=3 uid="uid://b1vhksy5ei00b"]
+
+[ext_resource type="Texture2D" uid="uid://dln8iydx2vidp" path="res://Ruby/images/charui/mastery_ui.png" id="1_5254f"]
+
+[node name="MasteryDisplay" type="Control"]
+layout_mode = 3
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 26.0
+offset_top = -157.0
+offset_right = 116.0
+offset_bottom = -85.0
+grow_vertical = 0
+scale = Vector2(1.5, 1.5)
+mouse_filter = 1
+
+[node name="Overlay" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.80700004
+anchor_bottom = 1.0
+offset_right = 0.03665924
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_5254f")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.148
+anchor_top = 0.16700001
+anchor_right = 0.65900004
+anchor_bottom = 0.83300006
+offset_left = 0.013335228
+offset_top = -0.023991585
+offset_right = 0.023334503
+offset_bottom = 0.024002075
+bbcode_enabled = true

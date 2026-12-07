@@ -16,6 +16,7 @@ using MegaCrit.Sts2.Core.Commands.Builders;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using Ruby.RubyCode.Cards.Basic;
 using Ruby.RubyCode.Cards.Uncommon;
+using Ruby.RubyCode.Extensions;
 
 namespace Ruby.RubyCode.Relics;
 
@@ -23,6 +24,9 @@ public abstract class RubyRelicBase : RubyRelic
 {
     [SavedProperty]
     public int StoredMastery { get; internal set; }
+    
+    public event Action? MasteryChanged;
+    public event Action? CriticalChanged;
 
     protected int MasteryPerAttack = 3;
     protected int MasteryPerCrit = 3;
@@ -74,11 +78,15 @@ public abstract class RubyRelicBase : RubyRelic
             return;
 
         _BonusCritical += amount;
+
+        CriticalChanged?.Invoke();
     }
 
     public void ResetCritical()
     {
         _CritStacks = 0;
+
+        CriticalChanged?.Invoke();
     }
 
 
@@ -92,6 +100,20 @@ public abstract class RubyRelicBase : RubyRelic
         _CritStacks = 0;
 
         await SyncCrescentMasteryPower(null);
+        
+        Creature? creature = Owner?.Creature;
+        var room = Owner.RunState.CurrentRoom;
+
+        if (room == null || !room.RoomType.IsCombatRoom())
+            return;
+        
+        if (!LocalContext.IsMe(creature))
+            return;
+        
+        BattleTheme.Play(
+            RunManager.Instance.NetService.NetId,
+            Owner.RunState.CurrentActIndex + 1,
+            room.RoomType);
     }
 
     public override async Task AfterCombatVictory(CombatRoom room)
@@ -102,7 +124,17 @@ public abstract class RubyRelicBase : RubyRelic
         {
             CrescentMasteryManager.Reset(Owner);
         }
-        return;
+        
+        if (!LocalContext.IsMe(creature))
+            return;
+        
+        
+        bool isBoss =
+            room.RoomType == RoomType.Boss;
+        
+        BattleTheme.PlayVictoryFanfare(
+            RunManager.Instance.NetService.NetId,
+            isBoss);
     }
     
     public override async Task AfterSideTurnStart(
@@ -148,21 +180,26 @@ public abstract class RubyRelicBase : RubyRelic
         {
             _CritStacks++;
         }
+        CriticalChanged?.Invoke();
 
         return Task.CompletedTask;
     }
 
-    public override Task AfterAttack(PlayerChoiceContext choiceContext, AttackCommand command)
+    public override async Task AfterAttack(
+        PlayerChoiceContext choiceContext,
+        AttackCommand command)
     {
         if (command.Attacker != Owner.Creature)
-            return Task.CompletedTask;
+            return;
 
         if (_CritActivated)
+        {
             GainMastery(MasteryPerCrit);
 
-        _CritActivated = false;
+            await SyncCrescentMasteryPower(choiceContext);
+        }
 
-        return Task.CompletedTask;
+        _CritActivated = false;
     }
 
     public override decimal ModifyDamageMultiplicative(
@@ -187,7 +224,7 @@ public abstract class RubyRelicBase : RubyRelic
         if (dealer.GetPowerAmount<CrescentMasteryPower>() >= 4)
             critMultiplier += 0.25m;
 
-        if (dealer.GetRelic<PennysSword>() != null)
+        if (dealer.Player.GetRelic<PennysSword>() != null)
             critMultiplier += 0.25m;
         
         // if (cardSource is Subito && dealer.HasPower<HunterPower>())
@@ -225,6 +262,8 @@ public abstract class RubyRelicBase : RubyRelic
         StoredMastery = value;
 
         InvokeDisplayAmountChanged();
+        
+        MasteryChanged?.Invoke();
     }
 
     private async Task SyncCrescentMasteryPower(
@@ -258,7 +297,10 @@ public abstract class RubyRelicBase : RubyRelic
             return;
 
         if (card.Type != CardType.Attack)
+        {
+            await SyncCrescentMasteryPower(choiceContext);
             return;
+        }
 
         bool isHunterCard = card is IHunterCard;
         bool isSniperCard = card is ISniperCard;

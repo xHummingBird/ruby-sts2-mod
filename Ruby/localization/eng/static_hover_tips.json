@@ -1,3 +1,6 @@
 {
-  
+  "RUBY_CRESCENT_MASTERY.title": "Crescent Mastery",
+  "RUBY_CRESCENT_MASTERY.description": "Increase your [gold]Mastery[/gold] level by [blue]1[/blue] for each [gold]Crescent Mastery[/gold] you currently have.",
+  "RUBY_CRITICAL.title": "Critical",
+  "RUBY_CRITICAL.description": "Attacks have a chance to be a [gold]Critical[/gold] hit, dealing increased damage."
 }

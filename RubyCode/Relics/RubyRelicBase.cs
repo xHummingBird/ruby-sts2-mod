@@ -83,6 +83,16 @@ public abstract class RubyRelicBase : RubyRelic
         CriticalChanged?.Invoke();
     }
 
+    public void AddCriticalStack(int amount)
+    {
+        if (amount <= 0)
+            return;
+
+        _CritStacks += amount;
+
+        CriticalChanged?.Invoke();
+    }
+
     public void AddCriticalDamage(decimal amount)
     {
         if (amount <= 0)

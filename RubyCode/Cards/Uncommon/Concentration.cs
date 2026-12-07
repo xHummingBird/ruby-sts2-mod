@@ -22,7 +22,7 @@ public class Concentration() : RubyCard(
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new BlockVar(9, ValueProp.Move),
-        new DynamicVar("CritRate", 20)
+        new DynamicVar("CritRate", 2)
     ];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
@@ -32,12 +32,12 @@ public class Concentration() : RubyCard(
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await CommonActions.CardBlock(this, cardPlay);
-        CritManager.AddCritical(Owner, DynamicVars["CritRate"].IntValue);
+        CritManager.AddCriticalStack(Owner, DynamicVars["CritRate"].IntValue);
     }
 
     protected override void OnUpgrade()
     {
         DynamicVars.Block.UpgradeValueBy(3m);
-        DynamicVars["CritRate"].UpgradeValueBy(10m);
+        DynamicVars["CritRate"].UpgradeValueBy(1m);
     }
 }

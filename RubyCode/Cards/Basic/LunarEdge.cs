@@ -7,6 +7,8 @@ using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.ValueProps;
 using Ruby.RubyCode.Extensions;
 using Ruby.RubyCode.Mechanics;
+using MegaCrit.Sts2.Core.HoverTips;
+using Ruby.RubyCode.Powers;
 
 namespace Ruby.RubyCode.Cards.Basic;
 

@@ -14,6 +14,9 @@
   "RUBY-STRIKE_GUN.description": "[gold]Sniper[/gold]\nDeal {CalculatedDamage:diff()} damage. \n{SniperIcon}: Deal 2 additional damage.",
   "RUBY-STRIKE_GUN.title": "Strike - Gun",
 
-  "RUBY-STRIKE_SCYTHE.description": "[gold]Hunter[/gold]Deal {CalculatedDamage:diff()} damage. \n{HunterIcon}: Deal 2 additional damage.",
-  "RUBY-STRIKE_SCYTHE.title": "Strike - Scythe"
+  "RUBY-STRIKE_SCYTHE.description": "Deal {CalculatedDamage:diff()} damage. \n{HunterIcon}: Deal 2 additional damage.",
+  "RUBY-STRIKE_SCYTHE.title": "Strike - Scythe",
+
+  "RUBY-CONCENTRATION.title": "Concentration",
+  "RUBY-CONCENTRATION.description": "Gain {Block:diff()} [gold]Block[/gold]. Gain {CritRate:diff()} [gold]Critical[/gold]."
 }

@@ -24,5 +24,8 @@
   "RUBY-GO_TEAM_RW_B_Y.description": "Upgrade all upgradable attack cards in your hand. [gold]Upgraded[/gold]: Upgrade all upgradable cards in your hand.",
 
   "RUBY-INTIMIDATION.title": "Intimidation",
-  "RUBY-INTIMIDATION.description": "All enemies lose [gold]Strength[/gold] equal to your [gold]Crescent Mastery[/gold] level."
+  "RUBY-INTIMIDATION.description": "All enemies lose [gold]Strength[/gold] equal to your [gold]Crescent Mastery[/gold] level.",
+
+  "RUBY-WEAPON_ADDICT.title": "Weapon Addict",
+  "RUBY-WEAPON_ADDICT.description": "Gain {Mastery:diff()} [gold]Crescent Mastery[/gold]."
 }

@@ -1,4 +1,4 @@
-using MegaCrit.Sts2.Core.Combat;
+﻿using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -61,6 +61,7 @@ public abstract class RubyRelicBase : RubyRelic
     private bool _CritActivated;
     private int _CritStacks;
     private int _BonusCritical;
+    private decimal _BonusCriticalDamage;
     
     public int CurrentCritChance =>
         Math.Clamp(
@@ -80,6 +81,14 @@ public abstract class RubyRelicBase : RubyRelic
         _BonusCritical += amount;
 
         CriticalChanged?.Invoke();
+    }
+
+    public void AddCriticalDamage(decimal amount)
+    {
+        if (amount <= 0)
+            return;
+
+        _BonusCriticalDamage += amount;
     }
 
     public void ResetCritical()
@@ -210,7 +219,7 @@ public abstract class RubyRelicBase : RubyRelic
         CardModel? cardSource,
         CardPlay? cardPlay)
     {
-        var critMultiplier = CriticalDamageMultiplier;
+        var critMultiplier = CriticalDamageMultiplier + _BonusCriticalDamage;
         
         if (dealer != Owner.Creature)
             return 1m;

@@ -27,5 +27,8 @@
   "RUBY-INTIMIDATION.description": "All enemies lose [gold]Strength[/gold] equal to your [gold]Crescent Mastery[/gold] level.",
 
   "RUBY-WEAPON_ADDICT.title": "Weapon Addict",
-  "RUBY-WEAPON_ADDICT.description": "Gain {Mastery:diff()} [gold]Crescent Mastery[/gold]."
+  "RUBY-WEAPON_ADDICT.description": "Gain {Mastery:diff()} [gold]Crescent Mastery[/gold].",
+
+  "RUBY-DUST_CRYSTAL.title": "Dust Crystal",
+  "RUBY-DUST_CRYSTAL.description": "Gain [gold]Strength[/gold] and [gold]Dexterity[/gold] equal to your [gold]Crescent Mastery[/gold] level."
 }

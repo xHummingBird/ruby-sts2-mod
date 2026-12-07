@@ -22,6 +22,11 @@ public class WeaponAddict() : RubyCard(
         new DynamicVar("Mastery", 20)
     ];
 
+    public override IEnumerable<CardKeyword> CanonicalKeywords => 
+    [
+        CardKeyword.Exhaust
+    ];
+
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
         HoverTipFactory.FromPower<CrescentMasteryPower>()

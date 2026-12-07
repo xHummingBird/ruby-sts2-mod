@@ -33,7 +33,6 @@ public class DustCrystal() : RubyCard(
         int currentLevel = Owner.Creature.GetPowerAmount<CrescentMasteryPower>();
         await PowerCmd.Apply<StrengthPower>(choiceContext, Owner.Creature, currentLevel, Owner.Creature, this);
         await PowerCmd.Apply<DexterityPower>(choiceContext, Owner.Creature, currentLevel, Owner.Creature, this);
-
 	}
     protected override void OnUpgrade()
     {

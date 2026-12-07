@@ -18,44 +18,44 @@ public class LunarEdge() : RubyCard(
     CardRarity.Basic,
     TargetType.AnyEnemy), IHunterCard
 {
-protected override bool ShouldGlowGoldInternal => RubyEnhancementManager.IsEnhanced(this);
-    
-protected override HashSet<CardTag> CanonicalTags => [CardTag.Strike];
-
-protected override IEnumerable<DynamicVar> CanonicalVars =>
-[
-    new DamageVar(7m, ValueProp.Move)
-];
-
-protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
-{
-    var ownerCreature = Owner?.Creature;
-    CenterCardCinematic.Start(RunManager.Instance.NetService.NetId);
-    if (ownerCreature != null && Owner?.Character is Character.Ruby ruby)
-    {
-        AudioHelper.PlayRandomSlash();
-        await ruby.DashTo(ownerCreature, play.Target!, distance: 250f, durationSeconds: 0.2F, overrideAnim: "attack_2");
-        SfxCmd.Play("res://Ruby/sfx/scythe_swing.wav", 0.7f);
-        await Task.Delay(50);
-        ruby.PlayVfxOnTarget(
-            play.Target!,
-            "res://Ruby/scenes/vfx.tscn",
-            "scythe_hit"
-        );
-        await CommonActions.CardAttack(this, play)
-            .WithHitFx(null, "res://Ruby/sfx/scythe_hit.wav")
-            .Execute(choiceContext);
-        await ruby.Retreat(ownerCreature, duration: 0.2F);
-    }
-    else  await CommonActions.CardAttack(this, play)
-        .WithHitFx(null, "res://Ruby/sfx/slash_1.wav")
-        .Execute(choiceContext);
-    CenterCardCinematic.End(RunManager.Instance.NetService.NetId);
+    protected override bool ShouldGlowGoldInternal => RubyEnhancementManager.IsEnhanced(this);
         
-}
-
-protected override void OnUpgrade()
-{
-    DynamicVars.CalculationBase.UpgradeValueBy(3m);
-}
+    protected override HashSet<CardTag> CanonicalTags => [CardTag.Strike];
+    
+    protected override IEnumerable<DynamicVar> CanonicalVars =>
+    [
+        new DamageVar(7m, ValueProp.Move)
+    ];
+    
+    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
+    {
+        var ownerCreature = Owner?.Creature;
+        CenterCardCinematic.Start(RunManager.Instance.NetService.NetId);
+        if (ownerCreature != null && Owner?.Character is Character.Ruby ruby)
+        {
+            AudioHelper.PlayRandomSlash();
+            await ruby.DashTo(ownerCreature, play.Target!, distance: 250f, durationSeconds: 0.2F, overrideAnim: "attack_2");
+            SfxCmd.Play("res://Ruby/sfx/scythe_swing.wav", 0.7f);
+            await Task.Delay(50);
+            ruby.PlayVfxOnTarget(
+                play.Target!,
+                "res://Ruby/scenes/vfx.tscn",
+                "scythe_hit"
+            );
+            await CommonActions.CardAttack(this, play)
+                .WithHitFx(null, "res://Ruby/sfx/scythe_hit.wav")
+                .Execute(choiceContext);
+            await ruby.Retreat(ownerCreature, duration: 0.2F);
+        }
+        else  await CommonActions.CardAttack(this, play)
+            .WithHitFx(null, "res://Ruby/sfx/slash_1.wav")
+            .Execute(choiceContext);
+        CenterCardCinematic.End(RunManager.Instance.NetService.NetId);
+            
+    }
+    
+    protected override void OnUpgrade()
+    {
+        DynamicVars.CalculationBase.UpgradeValueBy(3m);
+    }
 }

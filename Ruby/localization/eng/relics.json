@@ -7,7 +7,23 @@
   "RUBY-RED_CRESCENT.flavor": "Keep moving forward.",
   "RUBY-RED_CRESCENT.title": "Red Crescent",
   
-  "RUBY-CRESCENT_ROSE.title": "Crescent Rose",
-  "RUBY-CRESCENT_ROSE.description": "Attacks have a chance to deal [gold]Critical[/gold] damage. Each failed roll increases the chance.",
-  "RUBY-CRESCENT_ROSE.flavor": "Petals scatter with every shot."
+  "RUBY-HUNTRESS_LICENSE.description": "At the start of combat, apply 1 [gold]Track[/gold] to a random enemy.",
+  "RUBY-HUNTRESS_LICENSE.flavor": "A license to fight for those who cannot fight for themselves.",
+  "RUBY-HUNTRESS_LICENSE.title": "Huntress License",
+
+  "RUBY-SUNDERED_ROSE.description": "At the start of combat, add a random [gold]Sniper[/gold] card to your hand. It costs 0 this turn.",
+  "RUBY-SUNDERED_ROSE.flavor": "A reminder of what was lost, and what remains.",
+  "RUBY-SUNDERED_ROSE.title": "Sundered Rose",
+
+  "RUBY-RELIC_OF_CHOICE.description": "At the start of combat, choose 1 of 3 random cards to add to your hand.",
+  "RUBY-RELIC_OF_CHOICE.flavor": "The power to choose, and the burden of what follows.",
+  "RUBY-RELIC_OF_CHOICE.title": "Relic of Choice",
+
+  "RUBY-RELIC_OF_CREATION.description": "At the start of your turn, add a random [gold]Hunter[/gold] card to your hand. It costs 0 this turn.",
+  "RUBY-RELIC_OF_CREATION.flavor": "The power to create something from nothing.",
+  "RUBY-RELIC_OF_CREATION.title": "Relic of Creation",
+
+  "RUBY-PENNYS_SWORD.description": "Increase [gold]Critical[/gold] damage multiplier by 25%.",
+  "RUBY-PENNYS_SWORD.flavor": "A piece of her will always remain.",
+  "RUBY-PENNYS_SWORD.title": "Penny's Sword"
 }

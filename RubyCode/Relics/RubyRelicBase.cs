@@ -186,6 +186,9 @@ public abstract class RubyRelicBase : RubyRelic
         
         if (dealer.GetPowerAmount<CrescentMasteryPower>() >= 4)
             critMultiplier += 0.25m;
+
+        if (dealer.GetRelic<PennysSword>() != null)
+            critMultiplier += 0.25m;
         
         // if (cardSource is Subito && dealer.HasPower<HunterPower>())
         //     _CritActivated = true;

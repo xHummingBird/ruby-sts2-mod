@@ -18,5 +18,8 @@
   "RUBY-STRIKE_SCYTHE.title": "Strike - Scythe",
 
   "RUBY-CONCENTRATION.title": "Concentration",
-  "RUBY-CONCENTRATION.description": "Gain {Block:diff()} [gold]Block[/gold]. Gain {CritRate:diff()} [gold]Critical[/gold]."
+  "RUBY-CONCENTRATION.description": "Gain {Block:diff()} [gold]Block[/gold]. Gain {CritRate:diff()} [gold]Critical[/gold].",
+
+  "RUBY-GO_TEAM_RWBY.title": "Go Team RWBY!!!",
+  "RUBY-GO_TEAM_RWBY.description": "Upgrade all upgradable attack cards in your hand. [gold]Upgraded[/gold]: Upgrade all upgradable cards in your hand."
 }

@@ -6,7 +6,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 
 namespace Ruby.RubyCode.Powers;
 
-public class DuskfallPower : RubyPower
+public class CriticalPower : RubyPower
 {
     public override PowerType Type => PowerType.Buff;
 

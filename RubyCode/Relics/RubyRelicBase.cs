@@ -318,9 +318,9 @@ public abstract class RubyRelicBase : RubyRelic
         if (dealer.Player.GetRelic<PennysSword>() != null)
             critMultiplier += 0.25m;
 
-        if (dealer.GetPowerAmount<RedDivide>() > 0)
+        if (dealer.GetPowerAmount<RedDividePower>() > 0)
         {
-            var bonusMultiplier = dealer.GetPowerAmount<RedDivide>()/100m;
+            var bonusMultiplier = dealer.GetPowerAmount<RedDividePower>()/100m;
             critMultiplier += bonusMultiplier;
         }
     

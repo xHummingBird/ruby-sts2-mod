@@ -17,9 +17,9 @@ public class TeamPlayerPower : RubyPower
         Flash();
 
         await CreatureCmd.GainBlock(
-            choiceContext,
             Owner,
             Amount,
-            ValueProp.Unpowered);
+            ValueProp.Unpowered,
+            null);
     }
 }

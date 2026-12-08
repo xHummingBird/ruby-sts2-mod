@@ -69,5 +69,14 @@
   "RUBY-ENHANCED_PHYSIQUE.description": "Whenever you land a [gold]Critical[/gold] hit, gain {EnhancedPhysiquePower:diff()} [gold]Strength[/gold].",
 
   "RUBY-BULLS_EYE.title": "Bull's Eye",
-  "RUBY-BULLS_EYE.description": "Whenever you land a [gold]Critical[/gold] hit, gain 1 {energyPrefix:energyIcons(1)}."
+  "RUBY-BULLS_EYE.description": "Whenever you land a [gold]Critical[/gold] hit, gain 1 {energyPrefix:energyIcons(1)}.",
+
+  "RUBY-CRESCENDO.title": "Crescendo",
+  "RUBY-CRESCENDO.description": "Increase the maximum number of [gold]Track[/gold] stacks by 1.",
+
+  "RUBY-BALLISTIC_RECOIL.title": "Ballistic Recoil",
+  "RUBY-BALLISTIC_RECOIL.description": "Your next Attack has 100% [gold]Critical Chance[/gold].",
+
+  "RUBY-HYPER_BALLISTIC.title": "Hyperballistic",
+  "RUBY-HYPER_BALLISTIC.description": "[gold]Sniper[/gold] cards gain [gold]Retain[/gold].\n[gold]Enhanced[/gold] [gold]Sniper[/gold] Attacks grant 3 additional [gold]Mastery[/gold]."
 }

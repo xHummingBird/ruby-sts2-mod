@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 
@@ -15,6 +16,6 @@ public class BullsEyePower : RubyPower
     {
         Flash();
 
-        await PlayerCmd.GainEnergy(Amount, Owner);
+        await PlayerCmd.GainEnergy(Amount, Owner.Player);
     }
 }

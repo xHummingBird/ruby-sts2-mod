@@ -45,5 +45,26 @@
 
   "RUBY-BULLS_EYE_POWER.title": "Bull's Eye",
   "RUBY-BULLS_EYE_POWER.description": "Whenever you land a [gold]Critical[/gold] hit, gain 1 {energyPrefix:energyIcons(1)}.",
-  "RUBY-BULLS_EYE_POWER.smartDescription": "Whenever you land a [gold]Critical[/gold] hit, gain {Amount} {energyPrefix:energyIcons(1)}."
+  "RUBY-BULLS_EYE_POWER.smartDescription": "Whenever you land a [gold]Critical[/gold] hit, gain {Amount} {energyPrefix:energyIcons(1)}.",
+
+  "RUBY-CRITICAL_POWER.title": "100% Critical Rate",
+  "RUBY-CRITICAL_POWER.description": "Guarantees [gold]Critical[/gold] hits for your next Attack.",
+  "RUBY-CRITICAL_POWER.smartDescription": "Guarantees [gold]Critical[/gold] hits for your next {Amount} {Amount:plural:Attack|Attacks}.",
+  
+  "RUBY-CRESCENDO_POWER.title": "Crescendo",
+  "RUBY-CRESCENDO_POWER.description": "Increase maximum [gold]Track[/gold] stacks.",
+  "RUBY-CRESCENDO_POWER.smartDescription": "Maximum [gold]Track[/gold] stacks are increased by {Amount}.",
+
+  "RUBY-CHARGED_BLOSSOM_POWER.title": "Charged Blossom",
+  "RUBY-CHARGED_BLOSSOM_POWER.description": "Your Attacks are [gold]Enhanced[/gold] this turn.",
+  "RUBY-CHARGED_BLOSSOM_POWER.smartDescription": "Your Attacks are [gold]Enhanced[/gold] this turn.",
+
+  "RUBY-KILLER_INSTINCT_POWER.title": "Killer Instinct",
+  "RUBY-KILLER_INSTINCT_POWER.description": "Doubles the effectiveness of [gold]Track[/gold].",
+  "RUBY-KILLER_INSTINCT_POWER.smartDescription": "Double the effectiveness of [gold]Track[/gold] for {Amount} {Amount:plural:turn|turns}.",
+
+  "RUBY-HYPER_BALLISTIC_POWER.title": "Hyperballistic",
+  "RUBY-HYPER_BALLISTIC_POWER.description": "[gold]Sniper[/gold] cards gain [gold]Retain[/gold].\n[gold]Enhanced[/gold] [gold]Sniper[/gold] Attacks grant 3 additional [gold]Mastery[/gold].",
+  "RUBY-HYPER_BALLISTIC_POWER.smartDescription": "[gold]Sniper[/gold] cards gain [gold]Retain[/gold].\n[gold]Enhanced[/gold] [gold]Sniper[/gold] Attacks grant {Amount} additional [gold]Mastery[/gold]."
+
 }

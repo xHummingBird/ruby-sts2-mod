@@ -7,7 +7,7 @@ using Ruby.RubyCode.Mechanics;
 
 namespace Ruby.RubyCode.Powers;
 
-public sealed class RedDividePower : RubyPower
+public class RedDividePower : RubyPower
 {
     public override PowerType Type => PowerType.Buff;
 

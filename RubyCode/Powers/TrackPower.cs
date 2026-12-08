@@ -47,11 +47,22 @@ public sealed class TrackPower : RubyPower
         if (target != Owner)
             return 1m;
 
-        var finalThreshold = TrackThreshold + Owner.GetPowerAmount<CrescendoPower>();
-
         if (!props.IsPoweredAttack())
             return 1m;
 
-        return 1m + 0.1m * Math.Min(Amount, finalThreshold);
+        var finalThreshold =
+            TrackThreshold +
+            Owner.GetPowerAmount<CrescendoPower>();
+
+        decimal trackBonus =
+            0.1m * Math.Min(Amount, finalThreshold);
+
+        // Killer Instinct doubles Track's damage bonus.
+        if (dealer?.HasPower<KillerInstinctPower>() == true)
+        {
+            trackBonus *= 2m;
+        }
+
+        return 1m + trackBonus;
     }
 }

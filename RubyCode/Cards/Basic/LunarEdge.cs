@@ -18,16 +18,18 @@ public class LunarEdge() : RubyCard(
     CardRarity.Basic,
     TargetType.AnyEnemy), IHunterCard
 {
-    protected override bool ShouldGlowGoldInternal => RubyEnhancementManager.IsEnhanced(this);
-        
-    protected override HashSet<CardTag> CanonicalTags => [CardTag.Strike];
-    
-    protected override IEnumerable<DynamicVar> CanonicalVars =>
-    [
-        new DamageVar(7m, ValueProp.Move)
-    ];
-    
-    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
+protected override bool ShouldGlowGoldInternal => RubyEnhancementManager.IsEnhanced(this);
+
+protected override IEnumerable<DynamicVar> CanonicalVars =>
+[
+    new DamageVar(7m, ValueProp.Move)
+];
+
+protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
+{
+    var ownerCreature = Owner?.Creature;
+    CenterCardCinematic.Start(RunManager.Instance.NetService.NetId);
+    if (ownerCreature != null && Owner?.Character is Character.Ruby ruby)
     {
         var ownerCreature = Owner?.Creature;
         CenterCardCinematic.Start(RunManager.Instance.NetService.NetId);

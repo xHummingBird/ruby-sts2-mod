@@ -40,7 +40,6 @@ public class DustRound() : RubyCard(
             SfxCmd.Play("res://Ruby/sfx/gun_2.wav", 0.7f);
             await Task.Delay(67);
             ruby.PlayAnimation(ownerCreature, "gun_shoot");
-            SfxCmd.Play("res://Ruby/sfx/gun_2.wav", 0.7f);
             await ruby.PlayProjectile(ownerCreature, play.Target, "gun_projectile", new Vector2(150, 0), 150, 0.1F);
             SfxCmd.Play("res://Ruby/sfx/gun_1.wav", 0.7f);
             ruby.PlayVfxOnTarget(

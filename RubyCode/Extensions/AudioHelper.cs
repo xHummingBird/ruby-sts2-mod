@@ -124,6 +124,11 @@ public static class AudioHelper
     {
         PlayRandom(attackSfx);
     }
+    
+    public static void PlayRandomGunAttack()
+    {
+        PlayRandom(gunAttackSfx);
+    }
 
     public static void PlayRandomGun()
     {

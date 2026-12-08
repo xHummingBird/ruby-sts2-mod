@@ -18,12 +18,28 @@ public static class CritManager
         return FindRubyRelic(player)?.CurrentCritChance ?? 0;
     }
 
+    public static void AddCriticalStack(Player player, int amount)
+    {
+        if (amount <= 0)
+            return;
+
+        FindRubyRelic(player)?.AddCriticalStack(amount);
+    }
+
     public static void AddCritical(Player player, int amount)
     {
         if (amount <= 0)
             return;
 
         FindRubyRelic(player)?.AddCritical(amount);
+    }
+
+    public static void AddCriticalDamage(Player player, decimal amount)
+    {
+        if (amount <= 0)
+            return;
+
+        FindRubyRelic(player)?.AddCriticalDamage(amount);
     }
 
     public static void ResetCritical(Player player)

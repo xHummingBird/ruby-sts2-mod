@@ -24,13 +24,15 @@ public sealed class TrackPower : RubyPower
         if (command.TargetSide != Owner.Side || command.Attacker?.Side == Owner.Side)
             return;
 
-        if (Amount < TrackThreshold)
+        var finalThreshold = TrackThreshold + Owner.GetPowerAmount<CrescendoPower>();
+
+        if (Amount < finalThreshold)
         {
             await PowerCmd.ModifyAmount(choiceContext, this, 1, command.Attacker, command.CardPlay?.Card);
             return;
         }
 
-        if (Amount >= TrackThreshold && !(command.CardPlay?.Card is ISniperCard))
+        if (Amount >= finalThreshold && !(command.CardPlay?.Card is ISniperCard))
             await PowerCmd.Remove(this);
     }
 
@@ -45,9 +47,11 @@ public sealed class TrackPower : RubyPower
         if (target != Owner)
             return 1m;
 
+        var finalThreshold = TrackThreshold + Owner.GetPowerAmount<CrescendoPower>();
+
         if (!props.IsPoweredAttack())
             return 1m;
 
-        return 1m + 0.1m * Math.Min(Amount, TrackThreshold);
+        return 1m + 0.1m * Math.Min(Amount, finalThreshold);
     }
 }

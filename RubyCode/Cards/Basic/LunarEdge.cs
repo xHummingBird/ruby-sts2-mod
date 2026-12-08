@@ -25,6 +25,11 @@ protected override IEnumerable<DynamicVar> CanonicalVars =>
     new DamageVar(7m, ValueProp.Move)
 ];
 
+protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+    [
+        HoverTipFactory.FromPower<HunterPower>()
+    ];
+
 protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
 {
     var ownerCreature = Owner?.Creature;

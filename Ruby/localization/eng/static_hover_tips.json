@@ -1,6 +1,7 @@
 {
   "RUBY_CRESCENT_MASTERY.title": "Crescent Mastery",
-  "RUBY_CRESCENT_MASTERY.description": "Increase your [gold]Mastery[/gold] level by [blue]1[/blue] for each [gold]Crescent Mastery[/gold] you currently have.",
+  "RUBY_CRESCENT_MASTERY.description": "Gain [gold]Crescent Mastery[/gold] by playing [gold]Hunter[/gold] or [gold]Sniper[/gold] Attacks, triggering their [gold]Enhancements[/gold], and landing [gold]Critical[/gold] hits.\nEvery 20 [gold]Crescent Mastery[/gold] grants 1 [gold]Mastery Level[/gold].\n[gold]Level 1:[/gold] Cards deal 1 additional damage and grant 1 additional [gold]Block[/gold].\n[gold]Level 2:[/gold] [gold]Enhanced[/gold] Attacks deal 2 additional damage.\n[gold]Level 3:[/gold] Increase maximum [gold]Track[/gold] by 1.\n[gold]Level 4:[/gold] Increase [gold]Critical[/gold] damage multiplier by 25%.\n[gold]Level 5:[/gold] All [gold]Hunter[/gold] and [gold]Sniper[/gold] Attacks are [gold]Enhanced[/gold].",
+
   "RUBY_CRITICAL.title": "Critical",
-  "RUBY_CRITICAL.description": "Attacks have a chance to be a [gold]Critical[/gold] hit, dealing increased damage."
+  "RUBY_CRITICAL.description": "[gold]Critical[/gold] hits deal 50% more damage.\nEach failed [gold]Critical[/gold] increases [gold]Critical Chance[/gold] by 10%. A successful [gold]Critical[/gold] resets it to 10%."
 }

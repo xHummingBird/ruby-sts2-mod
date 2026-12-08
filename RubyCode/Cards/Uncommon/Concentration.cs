@@ -16,10 +16,6 @@ public class Concentration() : RubyCard(
     TargetType.Self
 )
 {
-    protected override bool ShouldGlowGoldInternal => RubyEnhancementManager.IsEnhanced(this);
-    
-    protected override HashSet<CardTag> CanonicalTags => [CardTag.Strike];
-
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new BlockVar(9, ValueProp.Move),
         new DynamicVar("CritRate", 2)

@@ -1,21 +1,49 @@
 {
   "RUBY-TRACK_POWER.title": "Track",
-  "RUBY-TRACK_POWER.description": "Each stack increases damage taken by 10% (max 3). Attacks add 1 stack below 3. Attacking at 3 stacks consumes all stacks, except Sniper attacks.",
-  "RUBY-TRACK_POWER.smartDescription": "Each stack increases damage taken by 10% (max 3). Attacks add 1 stack below 3. Attacking at 3 stacks consumes all stacks, except Sniper attacks.",
+  "RUBY-TRACK_POWER.description": "Increases damage taken by 10% per stack, up to 3 stacks.\nAttacks increase [gold]Track[/gold] by 1 until maximum stacks. At maximum stacks, the next non-[gold]Sniper[/gold] Attack consumes all [gold]Track[/gold].",
+  "RUBY-TRACK_POWER.smartDescription": "Takes {Amount}0% more damage.\nAttacks increase [gold]Track[/gold] by 1 until maximum stacks. At maximum stacks, the next non-[gold]Sniper[/gold] Attack consumes all [gold]Track[/gold].",
 
   "RUBY-SNIPER_POWER.title": "Sniper",
-  "RUBY-SNIPER_POWER.description": "Rotates between [gold]Normal[/gold] and [gold]Enhanced[/gold]: each [gold]Sniper[/gold] attack switches it. Playing a non-Sniper attack resets it to [gold]Normal[/gold].",
-  "RUBY-SNIPER_POWER.smartDescription": "Rotates between [gold]Normal[/gold] and [gold]Enhanced[/gold]: each [gold]Sniper[/gold] attack switches it. Playing a non-Sniper attack resets it to [gold]Normal[/gold].",
+  "RUBY-SNIPER_POWER.description": "Playing an unenhanced [gold]Sniper[/gold] Attack makes the next one [gold]Enhanced[/gold]. Playing an [gold]Enhanced[/gold] Sniper Attack or a non-[gold]Sniper[/gold] Attack resets the sequence. This card does not remove [gold]Track[/gold].",
+  "RUBY-SNIPER_POWER.smartDescription": "Your next [gold]Sniper[/gold] Attack is [gold]Enhanced[/gold].",
 
   "RUBY-HUNTER_POWER.title": "Hunter",
-  "RUBY-HUNTER_POWER.description": "Hunter attacks are [gold]Enhanced this turn is [gold]Enhanced[/gold].",
-  "RUBY-HUNTER_POWER.smartDescription": "Your next attack this turn is [gold]Enhanced[/gold].",
+  "RUBY-HUNTER_POWER.description": "This Attack is [gold]Enhanced[/gold] if it is the first Attack you play this turn.",
+  "RUBY-HUNTER_POWER.smartDescription": "Your next [gold]Hunter[/gold] Attack is [gold]Enhanced[/gold].",
 
-  "RUBY-CRITICAL_MASTERY_POWER.description": "Increase [gold]Critical[/gold] damage multiplier by [blue]25%[/blue].",
-  "RUBY-CRITICAL_MASTERY_POWER.smartDescription": "Increase damage by [blue]{Amount}%[/blue] during [gold]Critical[/gold] hits.",
+  "RUBY-CRITICAL_MASTERY_POWER.description": "Increase base [gold]Critical[/gold] chance by [blue]10%[/blue].",
+  "RUBY-CRITICAL_MASTERY_POWER.smartDescription": "Increase base [gold]Critical[/gold] chance by [blue]{Amount}%[/blue].",
   "RUBY-CRITICAL_MASTERY_POWER.title": "Critical Mastery",
 
-  "RUBY-CRESCENT_MASTERY_POWER.description": "Increase your [gold]Mastery[/gold] level by [blue]1[/blue] for each [gold]Crescent Mastery[/gold] you currently have.",
+  "RUBY-CRESCENT_MASTERY_POWER.description": "Increase your [gold]Mastery[/gold] level by [blue]1[/blue] for every 20 [gold]Crescent Mastery[/gold] you currently have.",
   "RUBY-CRESCENT_MASTERY_POWER.smartDescription": "Your current [gold]Mastery[/gold] level is [blue]{Amount}[/blue].",
-  "RUBY-CRESCENT_MASTERY_POWER.title": "Crescent Mastery"
+  "RUBY-CRESCENT_MASTERY_POWER.title": "Crescent Mastery",
+
+  "RUBY-RED_DIVIDE_POWER.title": "Red Divide",
+  "RUBY-RED_DIVIDE_POWER.description": "Increase [gold]Critical[/gold] damage multiplier by [blue]25%[/blue].",
+  "RUBY-RED_DIVIDE_POWER.smartDescription": "Increase [gold]Critical[/gold] damage multiplier by [blue]{Amount}%[/blue].",
+
+  "RUBY-CRITICAL_NEXT_TURN_POWER.title": "100% Critical Chance",
+  "RUBY-CRITICAL_NEXT_TURN_POWER.description": "Next turn, all your Attacks have 100% [gold]Critical Chance[/gold].",
+  "RUBY-CRITICAL_NEXT_TURN_POWER.smartDescription": "Next turn, all your Attacks have 100% [gold]Critical Chance[/gold].",
+
+  "RUBY-DUSKFALL_POWER.title": "Duskfall",
+  "RUBY-DUSKFALL_POWER.description": "All your Attacks have 100% [gold]Critical Chance[/gold] this turn.",
+  "RUBY-DUSKFALL_POWER.smartDescription": "All your Attacks have 100% [gold]Critical Chance[/gold] this turn.",
+
+  "RUBY-TEAM_PLAYER_POWER.title": "Team Player",
+  "RUBY-TEAM_PLAYER_POWER.description": "Whenever you play an [gold]Enhanced[/gold] Attack, gain [gold]Block[/gold].",
+  "RUBY-TEAM_PLAYER_POWER.smartDescription": "Whenever you play an [gold]Enhanced[/gold] Attack, gain {Amount} [gold]Block[/gold].",
+
+  "RUBY-DUST_TO_DUST_POWER.title": "Dust to Dust",
+  "RUBY-DUST_TO_DUST_POWER.description": "Whenever you play an [gold]Enhanced[/gold] Attack, deal 6 damage to ALL enemies.",
+  "RUBY-DUST_TO_DUST_POWER.smartDescription": "Whenever you play an [gold]Enhanced[/gold] Attack, deal {Amount} damage to ALL enemies.",
+
+  "RUBY-ENHANCED_PHYSIQUE_POWER.title": "Enhanced Physique",
+  "RUBY-ENHANCED_PHYSIQUE_POWER.description": "Whenever you land a [gold]Critical[/gold] hit, gain [gold]Strength[/gold].",
+  "RUBY-ENHANCED_PHYSIQUE_POWER.smartDescription": "Whenever you land a [gold]Critical[/gold] hit, gain {Amount} [gold]Strength[/gold].",
+
+  "RUBY-BULLS_EYE_POWER.title": "Bull's Eye",
+  "RUBY-BULLS_EYE_POWER.description": "Whenever you land a [gold]Critical[/gold] hit, gain 1 {energyPrefix:energyIcons(1)}.",
+  "RUBY-BULLS_EYE_POWER.smartDescription": "Whenever you land a [gold]Critical[/gold] hit, gain {Amount} {energyPrefix:energyIcons(1)}."
 }

@@ -20,6 +20,11 @@ public class StrikeGun() : RubyCard(
     
     protected override HashSet<CardTag> CanonicalTags => [CardTag.Strike];
 
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+    [
+        HoverTipFactory.FromPower<SniperPower>()
+    ];
+
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         new CalculationBaseVar(5m),

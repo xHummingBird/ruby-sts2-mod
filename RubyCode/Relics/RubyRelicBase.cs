@@ -28,6 +28,9 @@ public abstract class RubyRelicBase : RubyRelic
     public event Action? MasteryChanged;
     public event Action? CriticalChanged;
 
+    public event Func<PlayerChoiceContext, Task>? CriticalHit;
+    public event Func<PlayerChoiceContext, Task>? EnhancedAttackPlayed;
+
     protected int MasteryPerAttack = 3;
     protected int MasteryPerCrit = 3;
 
@@ -62,7 +65,37 @@ public abstract class RubyRelicBase : RubyRelic
     private int _CritStacks;
     private int _BonusCritical;
     private decimal _BonusCriticalDamage;
+
+    // =========================================================================
+    // COMBAT STATISTICS
+    // =========================================================================
+
+    public int CriticalHitsThisTurn { get; private set; }
+    public int CriticalHitsThisCombat { get; private set; }
+
+    public int EnhancementsThisTurn { get; private set; }
+    public int EnhancementsThisCombat { get; private set; }
+
+    public bool HasCritThisTurn => CriticalHitsThisTurn > 0;
+    public bool HasCritThisCombat => CriticalHitsThisCombat > 0;
+
+    public bool HasEnhancedThisTurn => EnhancementsThisTurn > 0;
+    public bool HasEnhancedThisCombat => EnhancementsThisCombat > 0;
     
+
+    private static async Task InvokeAsync(
+        Func<PlayerChoiceContext, Task>? handlers,
+        PlayerChoiceContext choiceContext)
+    {
+        if (handlers == null)
+            return;
+
+        foreach (Func<PlayerChoiceContext, Task> handler
+            in handlers.GetInvocationList())
+        {
+            await handler(choiceContext);
+        }
+    }
     public int CurrentCritChance =>
         Math.Clamp(
             BaseCritChance +
@@ -118,6 +151,12 @@ public abstract class RubyRelicBase : RubyRelic
         _CritActivated = false;
         _CritStacks = 0;
 
+        CriticalHitsThisTurn = 0;
+        CriticalHitsThisCombat = 0;
+
+        EnhancementsThisTurn = 0;
+        EnhancementsThisCombat = 0;
+
         await SyncCrescentMasteryPower(null);
         
         Creature? creature = Owner?.Creature;
@@ -164,6 +203,9 @@ public abstract class RubyRelicBase : RubyRelic
         if (side != Owner.Creature.Side)
             return;
 
+        CriticalHitsThisTurn = 0;
+        EnhancementsThisTurn = 0;
+
         if (!Owner.Creature.HasPower<HunterPower>() && Owner.Creature.GetPowerAmount<CrescentMasteryPower>() < 5)
         {
             await PowerCmd.Apply<HunterPower>(
@@ -186,36 +228,66 @@ public abstract class RubyRelicBase : RubyRelic
 
         Rng rng = Owner.RunState.Rng.CombatTargets;
 
-        bool activated =
+        _CritActivated =
+            Owner.Creature.HasPower<CriticalPower>() ||
+            Owner.Creature.HasPower<DuskfallPower>() ||
             rng.NextInt(1, 101) <= CurrentCritChance;
-
-        _CritActivated = activated;
-
-        if (activated)
-        {
-            ResetCritical();
-        }
-        else
-        {
-            _CritStacks++;
-        }
-        CriticalChanged?.Invoke();
 
         return Task.CompletedTask;
     }
 
-    public override async Task AfterAttack(
-        PlayerChoiceContext choiceContext,
-        AttackCommand command)
+    public override async Task AfterAttack(PlayerChoiceContext choiceContext, AttackCommand command)
     {
         if (command.Attacker != Owner.Creature)
             return;
 
         if (_CritActivated)
         {
+            CriticalHitsThisTurn++;
+            CriticalHitsThisCombat++;
+
+            ResetCritical();
+
             GainMastery(MasteryPerCrit);
 
             await SyncCrescentMasteryPower(choiceContext);
+
+            // =============================================================
+            // CRITICAL TRIGGERS
+            // =============================================================
+
+            var enhancedPhysique =
+                Owner.Creature.GetPower<EnhancedPhysiquePower>();
+
+            if (enhancedPhysique != null)
+            {
+                await enhancedPhysique.OnCriticalHit(
+                    choiceContext);
+            }
+
+            var bullsEye =
+                Owner.Creature.GetPower<BullsEyePower>();
+
+            if (bullsEye != null)
+            {
+                await bullsEye.OnCriticalHit(
+                    choiceContext);
+            }
+        }
+        else
+        {
+            _CritStacks++;
+
+            CriticalChanged?.Invoke();
+        }
+
+        var criticalPower =
+            Owner.Creature.GetPower<CriticalPower>();
+
+        if (criticalPower != null &&
+            !Owner.Creature.HasPower<DuskfallPower>())
+        {
+            await PowerCmd.Decrement(criticalPower);
         }
 
         _CritActivated = false;
@@ -245,10 +317,16 @@ public abstract class RubyRelicBase : RubyRelic
 
         if (dealer.Player.GetRelic<PennysSword>() != null)
             critMultiplier += 0.25m;
-        
+
+        if (dealer.GetPowerAmount<RedDivide>() > 0)
+        {
+            var bonusMultiplier = dealer.GetPowerAmount<RedDivide>()/100m;
+            critMultiplier += bonusMultiplier;
+        }
+    
         // if (cardSource is Subito && dealer.HasPower<HunterPower>())
         //     _CritActivated = true;
-        
+
         if (_CritActivated)
             return critMultiplier;
 
@@ -324,14 +402,28 @@ public abstract class RubyRelicBase : RubyRelic
         bool isHunterCard = card is IHunterCard;
         bool isSniperCard = card is ISniperCard;
 
-        bool hasHunter = Owner.Creature.HasPower<HunterPower>();
-        bool hasSniper = Owner.Creature.HasPower<SniperPower>();
+        bool hasHunter =
+            Owner.Creature.HasPower<HunterPower>();
+
+        bool hasSniper =
+            Owner.Creature.HasPower<SniperPower>();
+
+        bool hasChargedBlossom =
+            Owner.Creature.HasPower<ChargedBlossomPower>();
 
         bool alwaysEnhanced =
             Owner.Creature.GetPowerAmount<CrescentMasteryPower>() >= 5;
 
-        bool hunterEnhanced = hasHunter || alwaysEnhanced;
-        bool sniperEnhanced = hasSniper || alwaysEnhanced;
+        bool hunterEnhanced =
+            isHunterCard &&
+            (hasHunter || hasChargedBlossom || alwaysEnhanced);
+
+        bool sniperEnhanced =
+            isSniperCard &&
+            (hasSniper || hasChargedBlossom || alwaysEnhanced);
+
+        bool wasEnhanced =
+            hunterEnhanced || sniperEnhanced;
 
         int masteryGain = 0;
 
@@ -347,7 +439,28 @@ public abstract class RubyRelicBase : RubyRelic
             masteryGain += MasteryPerAttack;
 
         if (isSniperCard && sniperEnhanced)
+        {  
+            var bonusMastery = Owner.Creature.GetPowerAmount<HyperBallisticPower>();
             masteryGain += MasteryPerAttack;
+            masteryGain += bonusMastery;
+        }
+
+        if (wasEnhanced)
+        {
+            EnhancementsThisTurn++;
+            EnhancementsThisCombat++;
+
+            var teamPlayer = Owner.Creature.GetPower<TeamPlayerPower>();
+
+            if (teamPlayer != null)
+                await teamPlayer.OnEnhancedAttackPlayed(choiceContext);
+
+            var dustToDust = Owner.Creature.GetPower<DustToDustPower>();
+
+            if (dustToDust != null)
+                await dustToDust.OnEnhancedAttackPlayed(choiceContext);
+        }
+
 
         if (masteryGain > 0)
         {

@@ -11,27 +11,63 @@
   "RUBY-STRIKE_GUN.description": "[gold]Sniper[/gold]\nDeal {CalculatedDamage:diff()} damage. \n{SniperIcon}: Deal 2 additional damage.",
   "RUBY-STRIKE_GUN.title": "Strike - Gun",
 
-  "RUBY-STRIKE_SCYTHE.description": "Deal {CalculatedDamage:diff()} damage. \n{HunterIcon}: Deal 2 additional damage.",
-  "RUBY-STRIKE_SCYTHE.title": "Strike - Scythe",
-
   "RUBY-CONCENTRATION.title": "Concentration",
-  "RUBY-CONCENTRATION.description": "Gain {Block:diff()} [gold]Block[/gold]. Gain {CritRate:diff()} [gold]Critical[/gold].",
+  "RUBY-CONCENTRATION.description": "Gain {Block:diff()} [gold]Block[/gold]. \nIncrease [gold]Critical Chance[/gold] by {CritRate:diff()}0%.",
 
-  "RUBY-GO_TEAM_RW_B_Y.title": "Go Team RWBY!!!",
-  "RUBY-GO_TEAM_RW_B_Y.description": "Upgrade all upgradable attack cards in your hand. [gold]Upgraded[/gold]: Upgrade all upgradable cards in your hand.",
+  "RUBY-GO_TEAM_RWBY.title": "Go Team RWBY!!!",
+  "RUBY-GO_TEAM_RWBY.description": "Upgrade all {IfUpgraded:show:Cards|Attacks} in your hand.",
 
   "RUBY-INTIMIDATION.title": "Intimidation",
-  "RUBY-INTIMIDATION.description": "All enemies lose [gold]Strength[/gold] equal to your [gold]Crescent Mastery[/gold] level.",
+  "RUBY-INTIMIDATION.description": "This turn, all enemies lose [gold]Strength[/gold] equal to your [gold]Crescent Mastery[/gold] level.",
   
   "RUBY-QUICK_RELOAD.title": "Quick Reload",
-  "RUBY-QUICK_RELOAD.description": "Gain [blue]1[/blue] [gold]Energy[/gold]. Gain another [blue]1[/blue] [gold]Energy[/gold] if this is the first card of the turn.",
+  "RUBY-QUICK_RELOAD.description": "Gain {energyPrefix:energyIcons(1)}. Gain an additional {energyPrefix:energyIcons(1)} if this is the first card you play this turn.",
 
   "RUBY-WEAPON_ADDICT.title": "Weapon Addict",
-  "RUBY-WEAPON_ADDICT.description": "Gain {Mastery:diff()} [gold]Crescent Mastery[/gold]. Exhaust.",
+  "RUBY-WEAPON_ADDICT.description": "Gain {Mastery:diff()} [gold]Crescent Mastery[/gold].",
 
   "RUBY-DUST_CRYSTAL.title": "Dust Crystal",
-  "RUBY-DUST_CRYSTAL.description": "Gain [gold]Strength[/gold] and [gold]Dexterity[/gold] equal to your [gold]Crescent Mastery[/gold] level."
+  "RUBY-DUST_CRYSTAL.description": "Gain [gold]Strength[/gold] and [gold]Dexterity[/gold] equal to your [gold]Crescent Mastery[/gold] level.",
 
   "RUBY-STRIKE_SCYTHE.description": "[gold]Hunter[/gold]\nDeal {CalculatedDamage:diff()} damage. \n{HunterIcon}: Deal 2 additional damage.",
-  "RUBY-STRIKE_SCYTHE.title": "Strike - Scythe"
+  "RUBY-STRIKE_SCYTHE.title": "Strike - Scythe",
+
+  "RUBY-KILLER_INSTINCT.title": "Killer Instinct",
+  "RUBY-KILLER_INSTINCT.description": "Double the damage bonus from [gold]Track[/gold] for {KillerInstinctPower:diff()} {KillerInstinctPower:plural:turn|turns}.",
+
+  "RUBY-CHARGED_BLOSSOM.title": "Charged Blossom",
+  "RUBY-CHARGED_BLOSSOM.description": "All Attacks in your hand are free to play this turn. \nAll [gold]Hunter[/gold] and [gold]Sniper[/gold] cards you play this turn are [gold]Enhanced[/gold].",
+
+  "RUBY-BLOOD_MOON.title": "Blood Moon",
+  "RUBY-BLOOD_MOON.description": "Add a random [gold]Hunter[/gold] or [gold]Sniper[/gold] card to your hand. It is free to play this turn.",
+
+  "RUBY-BATTLE_SENSE.title": "Battle Sense",
+  "RUBY-BATTLE_SENSE.description": "Gain {Block:diff()} [gold]Block[/gold].\nYour next [gold]Hunter[/gold] Attack is [gold]Enhanced[/gold].",
+
+  "RUBY-DUSKFALL.title": "Duskfall",
+  "RUBY-DUSKFALL.description": "Next turn, all your Attacks have 100% [gold]Critical Chance[/gold].",
+
+  "RUBY-HUNTERS_EYE.title": "Hunter's Eye",
+  "RUBY-HUNTERS_EYE.description": "Apply 1 [gold]Track[/gold] to ALL enemies.",
+
+  "RUBY-RECOVERY.title": "Recovery",
+  "RUBY-RECOVERY.description": "Gain {Block:diff()} [gold]Block[/gold].\nIf you played a [gold]Sniper[/gold] card this turn, gain {Block:diff()} [gold]Block[/gold] next turn.",
+
+  "RUBY-QUICK_WITTED.title": "Quick-witted",
+  "RUBY-QUICK_WITTED.description": "Gain {Block:diff()} [gold]Block[/gold].\nApply 1 [gold]Track[/gold] to an enemy.",
+
+  "RUBY-DECISIVE_LEADERSHIP.title": "Decisive Leadership",
+  "RUBY-DECISIVE_LEADERSHIP.description": "Gain {Block:diff()} [gold]Block[/gold].\nDraw {Cards:diff()} {Cards:plural:card|cards}.",
+
+  "RUBY-TEAM_PLAYER.title": "Team Player",
+  "RUBY-TEAM_PLAYER.description": "Whenever you play an [gold]Enhanced[/gold] Attack, gain {TeamPlayerPower:diff()} [gold]Block[/gold].",
+  
+  "RUBY-DUST_TO_DUST.title": "Dust to Dust",
+  "RUBY-DUST_TO_DUST.description": "Whenever you play an [gold]Enhanced[/gold] Attack, deal {DustToDustPower:diff()} damage to ALL enemies.",
+
+  "RUBY-ENHANCED_PHYSIQUE.title": "Enhanced Physique",
+  "RUBY-ENHANCED_PHYSIQUE.description": "Whenever you land a [gold]Critical[/gold] hit, gain {EnhancedPhysiquePower:diff()} [gold]Strength[/gold].",
+
+  "RUBY-BULLS_EYE.title": "Bull's Eye",
+  "RUBY-BULLS_EYE.description": "Whenever you land a [gold]Critical[/gold] hit, gain 1 {energyPrefix:energyIcons(1)}."
 }

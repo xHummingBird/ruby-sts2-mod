@@ -28,6 +28,12 @@ public class DustRound() : RubyCard(
         new DamageVar(7m, ValueProp.Move)
     ];
 
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+    [
+        HoverTipFactory.FromPower<TrackPower>(),
+        HoverTipFactory.FromPower<SniperPower>()
+    ];
+
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
         var ownerCreature = Owner?.Creature;

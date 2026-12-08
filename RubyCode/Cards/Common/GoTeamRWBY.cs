@@ -11,7 +11,7 @@ using Ruby.RubyCode.Powers;
 
 namespace Ruby.RubyCode.Cards.Common;
 
-public class GoTeamRWBY() : RubyCard(
+public class GoTeamRwby() : RubyCard(
     1,
     CardType.Skill,
     CardRarity.Common,

@@ -20,7 +20,7 @@ public class QuickReload() : RubyCard(
     0,
     CardType.Skill,
     CardRarity.Common,
-    TargetType.AllEnemies
+    TargetType.Self
 )
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new EnergyVar(1)];

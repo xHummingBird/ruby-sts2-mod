@@ -11,7 +11,7 @@ namespace Ruby.RubyCode.Relics;
 
 public class RelicOfCreation : RubyRelic
 {
-    public override RelicRarity Rarity => RelicRarity.Rare;
+    public override RelicRarity Rarity => RelicRarity.Uncommon;
 
     public override async Task AfterSideTurnStart(
         CombatSide side,
@@ -19,7 +19,8 @@ public class RelicOfCreation : RubyRelic
         ICombatState combatState)
     {
         if (side != Owner.Creature.Side ||
-            !participants.Contains(Owner.Creature))
+            !participants.Contains(Owner.Creature) ||
+            Owner.PlayerCombatState.TurnNumber != 1)
         {
             return;
         }

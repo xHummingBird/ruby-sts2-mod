@@ -61,7 +61,6 @@
 
     <ItemGroup>
         <Folder Include="RubyCode\Cards\Common\" />
-        <Folder Include="RubyCode\Cards\Rare\" />
         <Folder Include="Ruby\images\card_portraits\big\"/>
         <Folder Include="Ruby\images\powers\big\"/>
         <Folder Include="Ruby\images\relics\big\"/>

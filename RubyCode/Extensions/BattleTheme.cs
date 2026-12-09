@@ -16,7 +16,12 @@ public static class BattleTheme
     private const string MusicBus =
         "bus:/master/music";
 
-    private const float MusicVolume = -10f;
+    // ============================================================
+    // VOLUME
+    // ============================================================
+
+    private const float EnglishMusicVolume = -10f;
+    private const float JapaneseMusicVolume = -10f;
     private const float FanfareVolume = -10f;
 
     private static bool _vanillaMusicMuted;
@@ -24,79 +29,155 @@ public static class BattleTheme
 
     private static AudioStreamPlayer? _battlePlayer;
     private static AudioStreamPlayer? _fanfarePlayer;
+
+    private static float _currentBattleVolume =
+        EnglishMusicVolume;
+
     public static bool IsBattleThemeActive =>
         _vanillaMusicMuted;
+
+    // ============================================================
+    // VICTORY
+    // ============================================================
 
     private const string VictoryFanfare =
         "res://Ruby/music/53. Winner.mp3";
 
     private const string VictoryFanfareShort =
         "res://Ruby/music/53. Winner.mp3";
-    
-    // ============================================================
-    // NORMAL
-    // ============================================================
-
-    private static readonly string[] Act1Normal =
-    [
-        "res://Ruby/music/2-01. This Will Be the Day (feat. Casey Lee Williams).mp3"
-    ];
-
-    private static readonly string[] Act2Normal =
-    [
-        "res://Ruby/music/01. Quest.mp3",
-        "res://Ruby/music/04. Title.mp3",
-        "res://Ruby/music/07. Co-Op Raid -  PvP Battle.mp3",
-    ];
-
-    private static readonly string[] Act3Normal =
-    [
-        "res://Ruby/music/01. Quest.mp3",
-        "res://Ruby/music/04. Title.mp3",
-        "res://Ruby/music/100. Unknown (Arena Battle).mp3",
-        "res://Ruby/music/106. REalize (Witch Battle 2).mp3",
-    ];
 
     // ============================================================
-    // ELITE
+    // ENGLISH OST
     // ============================================================
 
-    private static readonly string[] Act1Elite =
+    private static readonly string[] EngAct1Normal =
     [
-        "res://Ruby/music/07. Co-Op Raid -  PvP Battle.mp3"
+        "res://Ruby/music/eng/2-01. This Will Be the Day (feat. Casey Lee Williams).mp3",
+        "res://Ruby/music/eng/1-02. Touch the Sky.mp3"
     ];
 
-    private static readonly string[] Act2Elite =
+    private static readonly string[] EngAct2Normal =
     [
-        "res://Ruby/music/100. Unknown (Arena Battle).mp3",
+        "res://Ruby/music/eng/2-01. This Will Be the Day (feat. Casey Lee Williams).mp3",
+        "res://Ruby/music/eng/1-02. Touch the Sky.mp3",
+        "res://Ruby/music/eng/05. Trapdoor.mp3"
     ];
 
-    private static readonly string[] Act3Elite =
+    private static readonly string[] EngAct3Normal =
     [
-        "res://Ruby/music/07. Co-Op Raid -  PvP Battle.mp3",
-        "res://Ruby/music/106. REalize (Witch Battle 2).mp3",
-        "res://Ruby/music/02. Boss Battle.mp3",
+        "res://Ruby/music/eng/1-02. Touch the Sky.mp3",
+        "res://Ruby/music/eng/05. Trapdoor.mp3",
+        "res://Ruby/music/eng/03. Chatterbox.mp3"
+    ];
+
+    private static readonly string[] EngAct1Elite =
+    [
+        "res://Ruby/music/eng/2-01. This Will Be the Day (feat. Casey Lee Williams).mp3"
+    ];
+
+    private static readonly string[] EngAct2Elite =
+    [
+        "res://Ruby/music/eng/2-01. This Will Be the Day (feat. Casey Lee Williams).mp3",
+        "res://Ruby/music/eng/03. Chatterbox.mp3"
+    ];
+
+    private static readonly string[] EngAct3Elite =
+    [
+        "res://Ruby/music/eng/2-09. Red Like Roses, Pt. II (feat. Casey Lee Williams & Sandy Casey).mp3",
+        "res://Ruby/music/eng/2-02. Red Like Roses (Red Trailer) [feat. Casey Lee Williams].mp3"
+    ];
+
+    private static readonly string[] EngAct1Boss =
+    [
+        "res://Ruby/music/eng/2-02. Red Like Roses (Red Trailer) [feat. Casey Lee Williams].mp3"
+    ];
+
+    private static readonly string[] EngAct2Boss =
+    [
+        "res://Ruby/music/eng/2-09. Red Like Roses, Pt. II (feat. Casey Lee Williams & Sandy Casey).mp3"
+    ];
+
+    private static readonly string[] EngAct3Boss =
+    [
+        "res://Ruby/music/eng/07. Guide My Way (Red Like Roses - Part III).mp3"
     ];
 
     // ============================================================
-    // BOSS
+    // JAPANESE OST
     // ============================================================
 
-    private static readonly string[] Act1Boss =
+    private static readonly string[] JpAct1Normal =
     [
-        "res://Ruby/music/07. Co-Op Raid -  PvP Battle.mp3",
-        "res://Ruby/music/106. REalize (Witch Battle 2).mp3"
+        "res://Ruby/music/jp/1-02. Ties in the Battlefield.mp3",
+        "res://Ruby/music/jp/1-04. Signal for Battle.mp3"
     ];
 
-    private static readonly string[] Act2Boss =
+    private static readonly string[] JpAct2Normal =
     [
-        "res://Ruby/music/02. Boss Battle.mp3",
+        "res://Ruby/music/jp/1-02. Ties in the Battlefield.mp3",
+        "res://Ruby/music/jp/1-04. Signal for Battle.mp3",
+        "res://Ruby/music/jp/01. Capabilities Unseen.mp3"
     ];
 
-    private static readonly string[] Act3Boss =
+    private static readonly string[] JpAct3Normal =
     [
-        "res://Ruby/music/90. Holy Light (Quincy Battle).mp3",
+        "res://Ruby/music/jp/01. Capabilities Unseen.mp3",
+        "res://Ruby/music/jp/1-10. Dangerous Lesson.mp3",
+        "res://Ruby/music/jp/1-16. Pressure.mp3"
     ];
+
+    private static readonly string[] JpAct1Elite =
+    [
+        "res://Ruby/music/jp/1-10. Dangerous Lesson.mp3"
+    ];
+
+    private static readonly string[] JpAct2Elite =
+    [
+        "res://Ruby/music/jp/1-16. Pressure.mp3"
+    ];
+
+    private static readonly string[] JpAct3Elite =
+    [
+        "res://Ruby/music/jp/1-03. Struggle with Fear.mp3"
+    ];
+
+    private static readonly string[] JpAct1Boss =
+    [
+        "res://Ruby/music/jp/1-03. Struggle with Fear.mp3"
+    ];
+
+    private static readonly string[] JpAct2Boss =
+    [
+        "res://Ruby/music/jp/02. The Reflection.mp3"
+    ];
+
+    private static readonly string[] JpAct3Boss =
+    [
+        "res://Ruby/music/jp/04. REALM.mp3"
+    ];
+
+
+    // ============================================================
+    // OST LANGUAGE
+    // ============================================================
+
+    private static string GetOstFolder()
+    {
+        return RubyConfig.Ost switch
+        {
+            OstLanguage.Japanese => "jp",
+            _ => "eng"
+        };
+    }
+
+    private static float GetBattleMusicVolume()
+    {
+        return RubyConfig.Ost switch
+        {
+            OstLanguage.Japanese => JapaneseMusicVolume,
+            _ => EnglishMusicVolume
+        };
+    }
 
     // ============================================================
     // VANILLA MUSIC CONTROL
@@ -110,13 +191,13 @@ public static class BattleTheme
             return;
 
         var proxy = AccessTools.Field(
-                typeof(NRunMusicController),
-                "_proxy")
+            typeof(NRunMusicController),
+            "_proxy")
             .GetValue(controller) as Node;
 
         proxy?.Call("stop_music");
     }
-    
+
     public static void ResumeVanillaMusic()
     {
         var controller = NRunMusicController.Instance;
@@ -125,14 +206,14 @@ public static class BattleTheme
             return;
 
         var proxy = AccessTools.Field(
-                typeof(NRunMusicController),
-                "_proxy")
+            typeof(NRunMusicController),
+            "_proxy")
             .GetValue(controller) as Node;
 
         string? currentTrack =
             AccessTools.Field(
-                    typeof(NRunMusicController),
-                    "_currentTrack")
+                typeof(NRunMusicController),
+                "_currentTrack")
                 .GetValue(controller) as string;
 
         proxy?.Call("stop_music");
@@ -154,33 +235,25 @@ public static class BattleTheme
     {
         if (!_vanillaMusicMuted)
             return;
-    
+
         if (FmodAudio.BusExists(MusicBus))
         {
-            /*
-             * Use the current saved BGM setting rather than restoring
-             * a stale value captured before the user adjusted it.
-             */
             float currentBgmVolume =
                 SaveManager.Instance?
                     .SettingsSave?
                     .VolumeBgm
                 ?? _savedMusicBusVolume;
-    
+
             FmodAudio.SetBusVolume(
                 MusicBus,
                 currentBgmVolume);
-    
-            GD.Print(
-                $"Restored STS2 music bus to " +
-                $"{currentBgmVolume}");
         }
-    
+
         _vanillaMusicMuted = false;
     }
 
     // ============================================================
-    // VOLUME
+    // VOLUME SCALING
     // ============================================================
 
     private static float ScaleDbByBgmSetting(
@@ -208,7 +281,7 @@ public static class BattleTheme
     {
         SetPlayerVolume(
             _battlePlayer,
-            MusicVolume);
+            _currentBattleVolume);
 
         SetPlayerVolume(
             _fanfarePlayer,
@@ -240,24 +313,20 @@ public static class BattleTheme
     {
         if (!RubyConfig.EnableCustomBattleMusic)
             return;
-        
+
         if (!IsLocalPlayer(netId))
             return;
 
         StopBattleMusic();
         StopFanfare();
 
-        //MuteVanillaMusic();
         StopVanillaMusicOnly();
 
         string[] pool =
             GetPool(actIndex, roomType);
 
-        // if (pool.Length == 0)
-        // {
-        //     RestoreVanillaMusic();
-        //     return;
-        // }
+        if (pool.Length == 0)
+            return;
 
         string path =
             pool[Random.Shared.Next(pool.Length)];
@@ -270,18 +339,16 @@ public static class BattleTheme
             GD.PrintErr(
                 $"Failed to load Ruby battle music: {path}");
 
-            //RestoreVanillaMusic();
             return;
         }
 
-        /*
-         * All current battle tracks are MP3 files.
-         * Enabling Loop prevents the finished-player lifecycle issue.
-         */
         if (stream is AudioStreamMP3 mp3)
         {
             mp3.Loop = true;
         }
+
+        _currentBattleVolume =
+            GetBattleMusicVolume();
 
         var player =
             new AudioStreamPlayer
@@ -291,20 +358,16 @@ public static class BattleTheme
                 Bus = "Master",
                 VolumeDb =
                     ScaleDbByBgmSetting(
-                        MusicVolume)
+                        _currentBattleVolume)
             };
 
         _battlePlayer = player;
 
-        /*
-         * This normally will not fire because the MP3 loops.
-         * It is kept as protection for unsupported stream types.
-         */
         player.Finished += () =>
         {
             if (ReferenceEquals(
-                    _battlePlayer,
-                    player))
+                _battlePlayer,
+                player))
             {
                 _battlePlayer = null;
             }
@@ -324,7 +387,6 @@ public static class BattleTheme
         {
             _battlePlayer = null;
             player.QueueFree();
-            //RestoreVanillaMusic();
             return;
         }
 
@@ -332,13 +394,13 @@ public static class BattleTheme
         player.Play();
 
         GD.Print(
-            $"Playing looping Ruby music: {path}");
+            $"Playing Ruby {GetOstFolder()} music: {path} " +
+            $"at {_currentBattleVolume} dB");
     }
 
     private static void StopBattleMusic()
     {
-        StopPlayer(
-            ref _battlePlayer);
+        StopPlayer(ref _battlePlayer);
     }
 
     // ============================================================
@@ -351,17 +413,13 @@ public static class BattleTheme
     {
         if (!RubyConfig.EnableCustomVictoryMusic)
             return;
-        
+
         if (!IsLocalPlayer(netId))
             return;
 
         StopBattleMusic();
         StopFanfare();
 
-        /*
-         * Keep vanilla music muted through the victory sequence.
-         */
-        //MuteVanillaMusic();
         StopVanillaMusicOnly();
 
         string path =
@@ -391,8 +449,8 @@ public static class BattleTheme
         player.Finished += () =>
         {
             if (ReferenceEquals(
-                    _fanfarePlayer,
-                    player))
+                _fanfarePlayer,
+                player))
             {
                 _fanfarePlayer = null;
             }
@@ -424,10 +482,9 @@ public static class BattleTheme
 
     private static void StopFanfare()
     {
-        StopPlayer(
-            ref _fanfarePlayer);
+        StopPlayer(ref _fanfarePlayer);
     }
-    
+
     // ============================================================
     // CLEANUP
     // ============================================================
@@ -437,11 +494,9 @@ public static class BattleTheme
         StopBattleMusic();
         StopFanfare();
 
-        //RestoreVanillaMusic();
         ResumeVanillaMusic();
 
-        GD.Print(
-            "Stopped all Ruby music");
+        GD.Print("Stopped all Ruby music");
     }
 
     private static void StopPlayer(
@@ -450,10 +505,6 @@ public static class BattleTheme
         AudioStreamPlayer? player =
             playerField;
 
-        /*
-         * Clear the static field before touching the node.
-         * This prevents deferred callbacks from handling it twice.
-         */
         playerField = null;
 
         if (player == null)
@@ -474,31 +525,46 @@ public static class BattleTheme
         int actIndex,
         RoomType roomType)
     {
+        bool japanese =
+            RubyConfig.Ost == OstLanguage.Japanese;
+
         if (roomType == RoomType.Boss)
         {
-            return actIndex switch
+            return (japanese, actIndex) switch
             {
-                1 => Act1Boss,
-                2 => Act2Boss,
-                _ => Act3Boss
+                (false, 1) => EngAct1Boss,
+                (false, 2) => EngAct2Boss,
+                (false, _) => EngAct3Boss,
+
+                (true, 1) => JpAct1Boss,
+                (true, 2) => JpAct2Boss,
+                (true, _) => JpAct3Boss
             };
         }
 
         if (roomType == RoomType.Elite)
         {
-            return actIndex switch
+            return (japanese, actIndex) switch
             {
-                1 => Act1Elite,
-                2 => Act2Elite,
-                _ => Act3Elite
+                (false, 1) => EngAct1Elite,
+                (false, 2) => EngAct2Elite,
+                (false, _) => EngAct3Elite,
+
+                (true, 1) => JpAct1Elite,
+                (true, 2) => JpAct2Elite,
+                (true, _) => JpAct3Elite
             };
         }
 
-        return actIndex switch
+        return (japanese, actIndex) switch
         {
-            1 => Act1Normal,
-            2 => Act2Normal,
-            _ => Act3Normal
+            (false, 1) => EngAct1Normal,
+            (false, 2) => EngAct2Normal,
+            (false, _) => EngAct3Normal,
+
+            (true, 1) => JpAct1Normal,
+            (true, 2) => JpAct2Normal,
+            (true, _) => JpAct3Normal
         };
     }
 
@@ -508,7 +574,7 @@ public static class BattleTheme
         return RunManager.Instance != null
             && RunManager.Instance.NetService != null
             && netId ==
-               RunManager.Instance.NetService.NetId;
+                RunManager.Instance.NetService.NetId;
     }
 }
 
@@ -554,24 +620,8 @@ public static class RestoreMusicOnMainMenuPatch
 public static class KeepBgmMutedPatch
 {
     [HarmonyPostfix]
-    public static void Postfix(
-        float __0)
+    public static void Postfix(float __0)
     {
-        /*
-         * Update the volume of every currently playing Ruby track.
-         */
         BattleTheme.RefreshCustomMusicVolumes();
-
-        /*
-         * If Ruby has muted vanilla music, the game's slider has just
-         * made that bus audible again. Immediately force it back to zero.
-         *
-         * IsBattleThemeActive only becomes true from BattleTheme.Play(),
-         * so this does not affect other characters.
-         */
-        if (!BattleTheme.IsBattleThemeActive)
-            return;
-
-        // BattleTheme.ForceMuteMusicBus();
     }
 }

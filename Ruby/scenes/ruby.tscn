@@ -1,4 +1,4 @@
-[gd_scene load_steps=97 format=3 uid="uid://6q43m8hcmfv3"]
+[gd_scene load_steps=165 format=3 uid="uid://6q43m8hcmfv3"]
 
 [ext_resource type="Texture2D" uid="uid://d28s7ee23n0sy" path="res://Ruby/images/spritesheets/idle/rrb000_00.png" id="1_572bq"]
 [ext_resource type="Texture2D" uid="uid://sidfcmbukl65" path="res://Ruby/images/spritesheets/shadow_1.png" id="1_b1d48"]
@@ -9,9 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://cxumyfb72k08c" path="res://Ruby/images/spritesheets/idle/rrb000_05.png" id="6_qehti"]
 [ext_resource type="Texture2D" uid="uid://cn4m80vn7j786" path="res://Ruby/images/spritesheets/idle/rrb000_06.png" id="7_ve3b2"]
 [ext_resource type="Texture2D" uid="uid://db7gdrlew1yh8" path="res://Ruby/images/spritesheets/idle/rrb000_07.png" id="8_wq8jl"]
-[ext_resource type="AudioStream" uid="uid://dhdf0q1j2vcko" path="res://Ruby/sfx/scythe_swing.wav" id="9_le1an"]
 [ext_resource type="Texture2D" uid="uid://c0fix4ifj8bdm" path="res://Ruby/images/spritesheets/idle/rrb000_08.png" id="9_q4n1v"]
-[ext_resource type="AudioStream" uid="uid://dkaytlst73nbd" path="res://Ruby/sfx/scythe_hit.wav" id="10_agu1o"]
 [ext_resource type="Texture2D" uid="uid://cdi65g8vlg5xb" path="res://Ruby/images/spritesheets/idle/rrb000_09.png" id="10_hjv2k"]
 [ext_resource type="Texture2D" uid="uid://ecw07bijf5pp" path="res://Ruby/images/spritesheets/shadow.png" id="12_ajbe7"]
 [ext_resource type="Texture2D" uid="uid://cmoekk3n7lwnu" path="res://Ruby/images/spritesheets/attack/attack1_1.png" id="13_1lso0"]
@@ -75,12 +73,79 @@
 [ext_resource type="Texture2D" uid="uid://c4si0oo2hpuvx" path="res://Ruby/images/spritesheets/victory/victory_14.png" id="74_tgdr2"]
 [ext_resource type="Texture2D" uid="uid://dweopgm4ro51v" path="res://Ruby/images/spritesheets/victory/victory_15.png" id="75_q7741"]
 [ext_resource type="Texture2D" uid="uid://c45nmaky5y8ly" path="res://Ruby/images/spritesheets/victory/victory_16.png" id="76_7geb7"]
+[ext_resource type="Texture2D" uid="uid://baaroh5rx33a5" path="res://Ruby/images/spritesheets/red_reaper/red_reaper_1.png" id="77_ph6vt"]
 [ext_resource type="Texture2D" uid="uid://dc115us5ekw6f" path="res://Ruby/images/spritesheets/victory/victory_17.png" id="77_pytu1"]
+[ext_resource type="Texture2D" uid="uid://bbvaxem5k8fcm" path="res://Ruby/images/spritesheets/red_reaper/red_reaper_2.png" id="78_4kdww"]
 [ext_resource type="Texture2D" uid="uid://4m5ixrui4cig" path="res://Ruby/images/spritesheets/retreat/retreat_1.png" id="78_wfixe"]
 [ext_resource type="Texture2D" uid="uid://c6spobh0u2yfi" path="res://Ruby/images/spritesheets/retreat/retreat_2.png" id="79_b50ty"]
 [ext_resource type="Texture2D" uid="uid://c0ye5uelfqcpc" path="res://Ruby/images/spritesheets/block/block_1.png" id="79_hccs2"]
+[ext_resource type="Texture2D" uid="uid://djfmfwnydruo2" path="res://Ruby/images/spritesheets/red_reaper/red_reaper_3.png" id="79_y4ymx"]
+[ext_resource type="Texture2D" uid="uid://coegdor7ab8dt" path="res://Ruby/images/spritesheets/red_reaper/red_reaper_4.png" id="80_aonuf"]
 [ext_resource type="Texture2D" uid="uid://geo27ei83c74" path="res://Ruby/images/spritesheets/block/block_2.png" id="80_bcmyl"]
+[ext_resource type="Texture2D" uid="uid://cmudyma2ps5cq" path="res://Ruby/images/spritesheets/red_reaper/red_reaper_5.png" id="81_g7ve5"]
 [ext_resource type="Texture2D" uid="uid://dr7jmbh7r47em" path="res://Ruby/images/spritesheets/block/block_3.png" id="81_lt122"]
+[ext_resource type="Texture2D" uid="uid://7je86cwm5k45" path="res://Ruby/images/spritesheets/red_reaper/red_reaper_6.png" id="82_c2bbx"]
+[ext_resource type="Texture2D" uid="uid://c18rxq6y676nh" path="res://Ruby/images/spritesheets/red_reaper/red_reaper_7.png" id="83_w17bm"]
+[ext_resource type="Texture2D" uid="uid://c66uh2jubehcc" path="res://Ruby/images/spritesheets/red_reaper/red_reaper_8.png" id="84_vvyno"]
+[ext_resource type="Texture2D" uid="uid://cfgu5nqu84k1j" path="res://Ruby/images/spritesheets/red_reaper/red_reaper_9.png" id="85_sb6gg"]
+[ext_resource type="Texture2D" uid="uid://dw4u7ghp2gwq4" path="res://Ruby/images/spritesheets/red_reaper/red_reaper_10.png" id="86_x66iw"]
+[ext_resource type="Texture2D" uid="uid://b16a2wfj5g6kx" path="res://Ruby/images/spritesheets/red_reaper/red_reaper_11.png" id="87_xmhcj"]
+[ext_resource type="Texture2D" uid="uid://chu5a6j8d0uds" path="res://Ruby/images/spritesheets/red_reaper/red_reaper_12.png" id="88_p5113"]
+[ext_resource type="Texture2D" uid="uid://dkdrkagschfue" path="res://Ruby/images/spritesheets/red_reaper/red_reaper_13.png" id="89_xamak"]
+[ext_resource type="Texture2D" uid="uid://bm1c32hs63dio" path="res://Ruby/images/spritesheets/vfx/smoke/smoke_3.png" id="90_1cbqw"]
+[ext_resource type="Texture2D" uid="uid://bngdk2wbkjsg2" path="res://Ruby/images/spritesheets/vfx/smoke/smoke_4.png" id="91_4sr5y"]
+[ext_resource type="Texture2D" uid="uid://dt7yu2vn2x5a8" path="res://Ruby/images/spritesheets/vfx/smoke/smoke_5.png" id="92_wi4yu"]
+[ext_resource type="Texture2D" uid="uid://dbnvw7ljyt2xt" path="res://Ruby/images/spritesheets/vfx/smoke/smoke_6.png" id="93_x2q72"]
+[ext_resource type="Texture2D" uid="uid://d2hv33jnalwik" path="res://Ruby/images/spritesheets/vfx/smoke/smoke_7.png" id="94_qq7ji"]
+[ext_resource type="Texture2D" uid="uid://cbhpr38wj5lni" path="res://Ruby/images/spritesheets/vfx/red_reaper/red_reaper_1.png" id="95_xamak"]
+[ext_resource type="Texture2D" uid="uid://b6fjvilkydya2" path="res://Ruby/images/spritesheets/vfx/red_reaper/red_reaper_2.png" id="96_1cbqw"]
+[ext_resource type="Texture2D" uid="uid://dsts52bkpk4yd" path="res://Ruby/images/spritesheets/vfx/red_reaper/red_reaper_3.png" id="97_4sr5y"]
+[ext_resource type="Texture2D" uid="uid://bv2vxs7pe1m5j" path="res://Ruby/images/spritesheets/vfx/red_reaper/red_reaper_4.png" id="98_wi4yu"]
+[ext_resource type="Texture2D" uid="uid://by3am2mksiypw" path="res://Ruby/images/spritesheets/block/hit.png" id="99_4n5jn"]
+[ext_resource type="Texture2D" uid="uid://dujyq2p81g066" path="res://Ruby/images/spritesheets/vfx/red_reaper/red_reaper_5.png" id="99_x2q72"]
+[ext_resource type="Texture2D" uid="uid://b2qcthrr3r6ul" path="res://Ruby/images/spritesheets/vfx/red_reaper/red_reaper_6.png" id="100_qq7ji"]
+[ext_resource type="Texture2D" uid="uid://7tb2xo5kt0r4" path="res://Ruby/images/spritesheets/vfx/red_reaper/red_reaper_7.png" id="101_4ayrt"]
+[ext_resource type="Texture2D" uid="uid://bhu0mbjq8xak4" path="res://Ruby/images/spritesheets/vfx/red_reaper/red_reaper_8.png" id="102_7iuvc"]
+[ext_resource type="Texture2D" uid="uid://y8jpvqd6lc3e" path="res://Ruby/images/spritesheets/vfx/red_reaper/red_reaper_9.png" id="103_fjf7k"]
+[ext_resource type="Texture2D" uid="uid://de8sxipjfwu82" path="res://Ruby/images/spritesheets/vfx/red_reaper/red_reaper_10.png" id="104_4n5jn"]
+[ext_resource type="Texture2D" uid="uid://cupwyt05bno3y" path="res://Ruby/images/spritesheets/vfx/red_reaper/red_reaper_11.png" id="105_co3fx"]
+[ext_resource type="Texture2D" uid="uid://djtnxy7nerns8" path="res://Ruby/images/spritesheets/vfx/red_reaper/red_reaper_12.png" id="106_bbtql"]
+[ext_resource type="Texture2D" uid="uid://cggltpdldo0k3" path="res://Ruby/images/spritesheets/petal_dance/petal_dance_1.png" id="111_t51o2"]
+[ext_resource type="Texture2D" uid="uid://c4isq1yuhc0et" path="res://Ruby/images/spritesheets/petal_dance/petal_dance_2.png" id="112_ry3wa"]
+[ext_resource type="Texture2D" uid="uid://ctvjvjkdq058e" path="res://Ruby/images/spritesheets/petal_dance/petal_dance_3.png" id="113_k62he"]
+[ext_resource type="Texture2D" uid="uid://cbv077w3u7nuc" path="res://Ruby/images/spritesheets/petal_dance/petal_dance_4.png" id="114_2ikca"]
+[ext_resource type="Texture2D" uid="uid://c88gy75plj0av" path="res://Ruby/images/spritesheets/petal_dance/petal_dance_5.png" id="115_uvbw7"]
+[ext_resource type="Texture2D" uid="uid://dn1xxvm1dxlrh" path="res://Ruby/images/spritesheets/petal_dance/petal_dance_6.png" id="116_iwunv"]
+[ext_resource type="Texture2D" uid="uid://dtaegq040rsvo" path="res://Ruby/images/spritesheets/petal_dance/petal_dance_7.png" id="117_euqu5"]
+[ext_resource type="Texture2D" uid="uid://c1umtili5m4tv" path="res://Ruby/images/spritesheets/petal_dance/petal_dance_8.png" id="118_jo8wy"]
+[ext_resource type="Texture2D" uid="uid://fkqvvjg42ms" path="res://Ruby/images/spritesheets/petal_dance/petal_dance_9.png" id="119_oes3c"]
+[ext_resource type="Texture2D" uid="uid://dkxdlwokru0ng" path="res://Ruby/images/spritesheets/petal_dance/petal_dance_10.png" id="120_2p3mh"]
+[ext_resource type="Texture2D" uid="uid://b18ink8aqggrk" path="res://Ruby/images/spritesheets/petal_dance/petal_dance_11.png" id="121_qsw3f"]
+[ext_resource type="Texture2D" uid="uid://bhaj7u2wjgwfb" path="res://Ruby/images/spritesheets/petal_dance/petal_dance_12.png" id="122_eglyx"]
+[ext_resource type="Texture2D" uid="uid://8os6va58rwkf" path="res://Ruby/images/spritesheets/petal_dance/petal_dance_13.png" id="123_y1koa"]
+[ext_resource type="Texture2D" uid="uid://bqnjn3qlcajv5" path="res://Ruby/images/spritesheets/petal_dance/petal_dance_14.png" id="124_ftblk"]
+[ext_resource type="Texture2D" uid="uid://bjam8aa3excp6" path="res://Ruby/images/spritesheets/petal_dance/petal_dance_15.png" id="125_y43ur"]
+[ext_resource type="Texture2D" uid="uid://egnmquik27lr" path="res://Ruby/images/spritesheets/petal_dance/petal_dance_16.png" id="126_8iqej"]
+[ext_resource type="Texture2D" uid="uid://db1dgrwufnpay" path="res://Ruby/images/spritesheets/petal_dance/petal_dance_17.png" id="127_u8r4w"]
+[ext_resource type="Texture2D" uid="uid://bq8sl1nbg1fh6" path="res://Ruby/images/spritesheets/petal_dance/petal_dance_18.png" id="128_pn3i5"]
+[ext_resource type="Texture2D" uid="uid://capjfessmevha" path="res://Ruby/images/spritesheets/petal_dance/petal_dance_19.png" id="129_6k3a0"]
+[ext_resource type="Texture2D" uid="uid://5rfivo00yy6b" path="res://Ruby/images/spritesheets/petal_dance/petal_dance_20.png" id="130_hj6n6"]
+[ext_resource type="Texture2D" uid="uid://6bicw5gn6mxj" path="res://Ruby/images/spritesheets/petal_dance/petal_dance_21.png" id="131_lxkm1"]
+[ext_resource type="Texture2D" uid="uid://bxggsoummkcqr" path="res://Ruby/images/spritesheets/petal_dance/petal_dance_22.png" id="132_sstmk"]
+[ext_resource type="Texture2D" uid="uid://cjgvimi8ddu8r" path="res://Ruby/images/spritesheets/petal_dance/petal_dance_23.png" id="133_3bslw"]
+[ext_resource type="Texture2D" uid="uid://cvkalgk78oyl8" path="res://Ruby/images/spritesheets/petal_dance/petal_dance_24.png" id="134_ingwx"]
+[ext_resource type="Texture2D" uid="uid://kn8mb0cbr0sp" path="res://Ruby/images/spritesheets/petal_dance/petal_dance_25.png" id="135_5tpno"]
+[ext_resource type="Texture2D" uid="uid://c16g1n80f4b86" path="res://Ruby/images/spritesheets/petal_dance/petal_dance_26.png" id="136_oxb23"]
+[ext_resource type="Texture2D" uid="uid://dbtnn81nobana" path="res://Ruby/images/spritesheets/petal_dance/petal_dance_27.png" id="137_3eo56"]
+[ext_resource type="Texture2D" uid="uid://cikcpc1geoh6n" path="res://Ruby/images/spritesheets/petal_dance/petal_dance_28.png" id="138_eoaue"]
+[ext_resource type="Texture2D" uid="uid://c8mfaocj7m2d3" path="res://Ruby/images/spritesheets/petal_dance/petal_dance_29.png" id="139_0m1xi"]
+[ext_resource type="Texture2D" uid="uid://brel1d3oebta3" path="res://Ruby/images/spritesheets/petal_dance/petal_dance_30.png" id="140_y5ijo"]
+[ext_resource type="Texture2D" uid="uid://ulqt32r0r0wy" path="res://Ruby/images/spritesheets/petal_dance/petal_dance_31.png" id="141_vppvq"]
+[ext_resource type="Texture2D" uid="uid://c7wxbylbj4s7w" path="res://Ruby/images/spritesheets/petal_dance/petal_dance_32.png" id="142_18rgx"]
+[ext_resource type="Texture2D" uid="uid://d1c7a3msf0gta" path="res://Ruby/images/spritesheets/vfx/slash/slash (3).png" id="143_3fdn7"]
+[ext_resource type="Texture2D" uid="uid://ennkpdb1f7e5" path="res://Ruby/images/spritesheets/vfx/slash/slash (6).png" id="144_tcx7p"]
+[ext_resource type="Texture2D" uid="uid://chg38trqdxsys" path="res://Ruby/images/spritesheets/vfx/slash/slash (4).png" id="145_a7tqq"]
+[ext_resource type="Texture2D" uid="uid://dw5wctt30e2r5" path="res://Ruby/images/spritesheets/vfx/slash/slash (7).png" id="146_21xgi"]
 
 [sub_resource type="Animation" id="Animation_0vvep"]
 length = 0.001
@@ -336,6 +401,30 @@ tracks/20/keys = {
 "update": 1,
 "values": [0]
 }
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("Visuals/vfx2:texture")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [null]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("Visuals/vfx2:position")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
 
 [sub_resource type="Animation" id="Animation_d5fec"]
 resource_name = "attack_2"
@@ -581,21 +670,6 @@ tracks/19/keys = {
 "update": 1,
 "values": [0.0, -0.008726646]
 }
-tracks/20/type = "audio"
-tracks/20/imported = false
-tracks/20/enabled = true
-tracks/20/path = NodePath("AudioStreamPlayer2D")
-tracks/20/interp = 1
-tracks/20/loop_wrap = true
-tracks/20/keys = {
-"clips": [{
-"end_offset": 0.0,
-"start_offset": 0.0,
-"stream": ExtResource("9_le1an")
-}],
-"times": PackedFloat32Array(0.2)
-}
-tracks/20/use_blend = true
 
 [sub_resource type="Animation" id="Animation_70chn"]
 resource_name = "attack_3"
@@ -608,7 +682,7 @@ tracks/0/path = NodePath("Visuals/ruby:texture")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.26666665, 0.33333337, 0.39999998, 0.4666667),
+"times": PackedFloat32Array(0, 0.06666667, 0.13333334, 0.2, 0.25, 0.28333333, 0.31666666, 0.45, 0.5166667),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [ExtResource("33_bu43s"), ExtResource("34_v2fxk"), ExtResource("35_xalf1"), ExtResource("36_ykiqo"), ExtResource("37_eugiq"), ExtResource("38_pfo3s"), ExtResource("39_how11"), ExtResource("40_442ox"), ExtResource("41_cxcod")]
@@ -656,7 +730,7 @@ tracks/4/path = NodePath("Visuals/ruby:position")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.26666665, 0.33333337, 0.39999998, 0.4666667),
+"times": PackedFloat32Array(0, 0.06666667, 0.13333334, 0.2, 0.25, 0.28333333, 0.31666666, 0.45, 0.5166667),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [Vector2(12, -170), Vector2(47, -162), Vector2(46, -162), Vector2(128, -173), Vector2(113, -292), Vector2(95.00001, -297), Vector2(34, -286), Vector2(-19, -268), Vector2(-42, -190)]
@@ -692,7 +766,7 @@ tracks/7/path = NodePath("Visuals/shadow:position")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.33333337, 0.39999998, 0.4666667),
+"times": PackedFloat32Array(0, 0.25, 0.31666666, 0.45, 0.5166667),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 1,
 "values": [Vector2(-9.500009, -12.5), Vector2(50.500008, -11.175527), Vector2(38.500008, -11.175527), Vector2(10.500006, -11.175527), Vector2(-0.4999857, -11.175527)]
@@ -752,7 +826,7 @@ tracks/12/path = NodePath("Visuals/vfx1:visible")
 tracks/12/interp = 1
 tracks/12/loop_wrap = true
 tracks/12/keys = {
-"times": PackedFloat32Array(1.4901161e-08, 0.2, 0.45000005),
+"times": PackedFloat32Array(1.4901161e-08, 0.25, 0.50000006),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [false, true, false]
@@ -776,7 +850,7 @@ tracks/14/path = NodePath("Visuals/vfx1:position")
 tracks/14/interp = 1
 tracks/14/loop_wrap = true
 tracks/14/keys = {
-"times": PackedFloat32Array(0, 0.2),
+"times": PackedFloat32Array(0, 0.25),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [Vector2(36, -203.00002), Vector2(101, -212.99998)]
@@ -788,7 +862,7 @@ tracks/15/path = NodePath("Visuals/vfx1:scale")
 tracks/15/interp = 1
 tracks/15/loop_wrap = true
 tracks/15/keys = {
-"times": PackedFloat32Array(0, 0.2),
+"times": PackedFloat32Array(0, 0.25),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [Vector2(0.476877, 0.49804688), Vector2(-0.50165755, 0.45194364)]
@@ -800,7 +874,7 @@ tracks/16/path = NodePath("Visuals/vfx1:modulate")
 tracks/16/interp = 1
 tracks/16/loop_wrap = true
 tracks/16/keys = {
-"times": PackedFloat32Array(1.4901161e-08, 0.2, 0.45000005),
+"times": PackedFloat32Array(1.4901161e-08, 0.25, 0.50000006),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
@@ -812,7 +886,7 @@ tracks/17/path = NodePath("Visuals/shadow:scale")
 tracks/17/interp = 1
 tracks/17/loop_wrap = true
 tracks/17/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.33333337, 0.39999998, 0.4666667),
+"times": PackedFloat32Array(0, 0.25, 0.31666666, 0.45, 0.5166667),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 1,
 "values": [Vector2(1.8232272, 1.075), Vector2(2.3687499, 1.075), Vector2(2.2187498, 1.075), Vector2(1.8687497, 1.075), Vector2(1.7312498, 1.075)]
@@ -824,7 +898,7 @@ tracks/18/path = NodePath("Visuals/vfx1:rotation")
 tracks/18/interp = 1
 tracks/18/loop_wrap = true
 tracks/18/keys = {
-"times": PackedFloat32Array(0, 0.2),
+"times": PackedFloat32Array(0, 0.25),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [0.0, -0.7853982]
@@ -836,7 +910,7 @@ tracks/19/path = NodePath("Visuals/vfx1:skew")
 tracks/19/interp = 1
 tracks/19/loop_wrap = true
 tracks/19/keys = {
-"times": PackedFloat32Array(0, 0.2),
+"times": PackedFloat32Array(0, 0.25),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [0.0, 0.0]
@@ -1085,36 +1159,179 @@ tracks/18/keys = {
 "update": 0,
 "values": [0.0]
 }
-tracks/19/type = "audio"
-tracks/19/imported = false
-tracks/19/enabled = true
-tracks/19/path = NodePath("AudioStreamPlayer2D")
-tracks/19/interp = 1
-tracks/19/loop_wrap = true
-tracks/19/keys = {
-"clips": [{
-"end_offset": 0.0,
-"start_offset": 0.0,
-"stream": ExtResource("9_le1an")
-}],
-"times": PackedFloat32Array(0.2)
+
+[sub_resource type="Animation" id="Animation_v00on"]
+resource_name = "block"
+length = 0.3
+step = 0.016666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visuals/ruby:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [ExtResource("79_hccs2"), ExtResource("80_bcmyl"), ExtResource("81_lt122")]
 }
-tracks/19/use_blend = true
-tracks/20/type = "audio"
-tracks/20/imported = false
-tracks/20/enabled = true
-tracks/20/path = NodePath("AudioStreamPlayer2D")
-tracks/20/interp = 1
-tracks/20/loop_wrap = true
-tracks/20/keys = {
-"clips": [{
-"end_offset": 0.0,
-"start_offset": 0.0,
-"stream": ExtResource("10_agu1o")
-}],
-"times": PackedFloat32Array(0.25)
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visuals/ruby:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
 }
-tracks/20/use_blend = true
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Visuals/ruby:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Visuals/ruby:z_index")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Visuals/ruby:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [Vector2(-47, -195), Vector2(-48.5, -195), Vector2(-47.5, -195.00002)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Visuals/ruby:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-0.6, 0.6)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Visuals/shadow:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Visuals/shadow:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-9.500009, -12.5)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Visuals/shadow:texture")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("12_ajbe7")]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Visuals:modulate")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.886004, 0.8808251, 0.9260749, 1)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Visuals/ruby2:visible")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Visuals/vfx1:visible")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Visuals/vfx2:visible")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Visuals/shadow:scale")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1.8709886, 1.075)]
+}
 
 [sub_resource type="Animation" id="Animation_ykiqo"]
 resource_name = "combo"
@@ -1374,7 +1591,7 @@ tracks/20/use_blend = true
 
 [sub_resource type="Animation" id="Animation_gnchq"]
 resource_name = "combo_2"
-length = 1.4
+length = 1.2
 step = 0.016666668
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -1383,7 +1600,7 @@ tracks/0/path = NodePath("Visuals/ruby:texture")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2, 0.25, 0.4, 0.45, 0.5, 0.55, 0.6, 0.75, 0.81666666, 0.85, 0.8833333, 0.9166667, 0.95, 1.0166667, 1.0833334, 1.15, 1.2166667),
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.25, 0.4, 0.45, 0.5, 0.55, 0.6, 0.75, 0.81666666, 0.85, 0.8833333, 0.9166667, 0.95, 0.98333335, 1.0166667, 1.0833333, 1.15),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [ExtResource("13_1lso0"), ExtResource("14_ihfnf"), ExtResource("15_le1an"), ExtResource("16_agu1o"), ExtResource("20_lh45v"), ExtResource("21_ebx64"), ExtResource("22_h7avx"), ExtResource("23_v810a"), ExtResource("24_drdah"), ExtResource("32_70chn"), ExtResource("33_bu43s"), ExtResource("34_v2fxk"), ExtResource("35_xalf1"), ExtResource("36_ykiqo"), ExtResource("37_eugiq"), ExtResource("38_pfo3s"), ExtResource("39_how11"), ExtResource("40_442ox"), ExtResource("41_cxcod")]
@@ -1431,7 +1648,7 @@ tracks/4/path = NodePath("Visuals/ruby:position")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.4, 0.45, 0.5, 0.55, 0.6, 0.75, 0.81666666, 0.85, 0.8833333, 0.9166667, 0.95, 1.0166667, 1.0833334, 1.15, 1.2166667),
+"times": PackedFloat32Array(0, 0.4, 0.45, 0.5, 0.55, 0.6, 0.75, 0.81666666, 0.85, 0.8833333, 0.9166667, 0.95, 0.98333335, 1.0166667, 1.0833333, 1.15),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [Vector2(-8, -194), Vector2(-13, -176), Vector2(6, -209.00002), Vector2(55, -216.00002), Vector2(140, -203), Vector2(-60, -154), Vector2(-48.000004, -152), Vector2(12, -170), Vector2(47, -162), Vector2(46, -162), Vector2(128, -173), Vector2(113, -292), Vector2(95.00001, -297), Vector2(34, -286), Vector2(-19, -268), Vector2(-42, -190)]
@@ -1467,7 +1684,7 @@ tracks/7/path = NodePath("Visuals/shadow:position")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.25, 0.4, 0.5, 0.6, 0.75, 0.95, 1.0833334, 1.15, 1.2166667),
+"times": PackedFloat32Array(0, 0.2, 0.25, 0.4, 0.5, 0.6, 0.75, 0.95, 1.0166667, 1.0833333, 1.15),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [Vector2(-9.500009, -12.5), Vector2(5.999998, -12.5), Vector2(11.000001, -11.175527), Vector2(2.999999, -11.175527), Vector2(47.49999, -11.175527), Vector2(55, -11.175527), Vector2(12.500002, -11.175527), Vector2(50.500008, -11.175527), Vector2(38.500008, -11.175527), Vector2(10.500006, -11.175527), Vector2(-0.4999857, -11.175527)]
@@ -1587,7 +1804,7 @@ tracks/17/path = NodePath("Visuals/shadow:scale")
 tracks/17/interp = 1
 tracks/17/loop_wrap = true
 tracks/17/keys = {
-"times": PackedFloat32Array(0, 0.25, 0.5, 0.6, 0.75, 0.95, 1.0833334, 1.15, 1.2166667),
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.6, 0.75, 0.95, 1.0166667, 1.0833333, 1.15),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [Vector2(1.8232272, 1.075), Vector2(1.9411113, 1.075), Vector2(2.3312497, 1.075), Vector2(2.425, 1.075), Vector2(1.8937498, 1.075), Vector2(2.3687499, 1.075), Vector2(2.2187498, 1.075), Vector2(1.8687497, 1.075), Vector2(1.7312498, 1.075)]
@@ -2395,6 +2612,179 @@ tracks/21/keys = {
 "values": [0]
 }
 
+[sub_resource type="Animation" id="Animation_bcmyl"]
+resource_name = "hurt"
+length = 0.3
+step = 0.016666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visuals/ruby:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("99_4n5jn")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visuals/ruby:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Visuals/ruby:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Visuals/ruby:z_index")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Visuals/ruby:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-53, -157)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Visuals/ruby:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-0.6, 0.6)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Visuals/shadow:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Visuals/shadow:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-9.500009, -12.5)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Visuals/shadow:texture")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("12_ajbe7")]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Visuals:modulate")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.886004, 0.8808251, 0.9260749, 1)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Visuals/ruby2:visible")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Visuals/vfx1:visible")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Visuals/vfx2:visible")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Visuals/shadow:scale")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1.8709886, 1.075)]
+}
+
 [sub_resource type="Animation" id="Animation_1jquc"]
 resource_name = "idle"
 loop_mode = 1
@@ -2566,6 +2956,263 @@ tracks/13/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(1.8709886, 1.075)]
+}
+
+[sub_resource type="Animation" id="Animation_co3fx"]
+resource_name = "red_reaper"
+length = 1.5
+step = 0.016666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visuals/ruby:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.73333335, 0.8833333, 1.0333333, 1.1833333, 1.3333333, 1.4833332),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("77_ph6vt"), ExtResource("78_4kdww"), ExtResource("79_y4ymx"), ExtResource("80_aonuf"), ExtResource("81_g7ve5"), ExtResource("82_c2bbx"), ExtResource("83_w17bm"), ExtResource("84_vvyno"), ExtResource("85_sb6gg"), ExtResource("86_x66iw"), ExtResource("87_xmhcj"), ExtResource("88_p5113"), ExtResource("89_xamak"), ExtResource("87_xmhcj"), ExtResource("88_p5113"), ExtResource("89_xamak")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visuals/ruby:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Visuals/ruby:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Visuals/ruby:z_index")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Visuals/ruby:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.35, 0.4, 0.45, 0.5, 0.55, 0.73333335, 0.8833333, 1.1833333, 1.3333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(53, -144), Vector2(109, -270), Vector2(112, -279), Vector2(197, -284), Vector2(144, -321), Vector2(109, -353), Vector2(93, -361), Vector2(72, -334), Vector2(60, -334), Vector2(72, -334), Vector2(60, -334)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Visuals/ruby:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-0.6, 0.6)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Visuals/shadow:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Visuals/shadow:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(-9.500009, -12.5)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Visuals/shadow:texture")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("12_ajbe7")]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Visuals:modulate")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.886004, 0.8808251, 0.9260749, 1)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Visuals/ruby2:visible")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Visuals/vfx2:visible")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Visuals/vfx1:visible")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.73333335, 1.1666666),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [true, false, true, false]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Visuals/vfx1:texture")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.1, 0.13333334, 0.73333335, 0.76666665, 0.8, 0.8333333, 0.8666667, 0.93333334, 0.96666664, 1, 1.0333333, 1.0666667, 1.1, 1.1333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("90_1cbqw"), ExtResource("91_4sr5y"), ExtResource("92_wi4yu"), ExtResource("93_x2q72"), ExtResource("94_qq7ji"), ExtResource("95_xamak"), ExtResource("96_1cbqw"), ExtResource("97_4sr5y"), ExtResource("98_wi4yu"), ExtResource("99_x2q72"), ExtResource("100_qq7ji"), ExtResource("101_4ayrt"), ExtResource("102_7iuvc"), ExtResource("103_fjf7k"), ExtResource("104_4n5jn"), ExtResource("105_co3fx"), ExtResource("106_bbtql")]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Visuals/vfx1:position")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.1, 0.13333334, 0.73333335),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(-59.999992, -97.00001), Vector2(-109, -97.00001), Vector2(-144, -97.00001), Vector2(-172, -120), Vector2(-198, -133), Vector2(34, -93.99999)]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Visuals/vfx1:scale")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 0.73333335),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Vector2(-0.4, 0.4), Vector2(-1.5, 1.5)]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Visuals/vfx1:modulate")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Visuals/shadow:scale")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(1.8232272, 1.075)]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("Visuals/vfx1:rotation")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0, 0.73333335),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0.0, -0.28797933]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("Visuals/vfx1:skew")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("Visuals/vfx1:z_index")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0, 0.73333335),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
 }
 
 [sub_resource type="Animation" id="Animation_hccs2"]
@@ -3088,9 +3735,9 @@ tracks/13/keys = {
 "values": [Vector2(1.8709886, 1.075), Vector2(1.6417443, 1.075), Vector2(1.9604943, 1.075), Vector2(1.7979941, 1.075), Vector2(1.5729942, 1.075)]
 }
 
-[sub_resource type="Animation" id="Animation_v00on"]
-resource_name = "retreat_2"
-length = 0.3
+[sub_resource type="Animation" id="Animation_aney0"]
+resource_name = "petal_dance"
+length = 2.6
 step = 0.016666668
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -3099,10 +3746,10 @@ tracks/0/path = NodePath("Visuals/ruby:texture")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.6, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2, 1.25, 1.3000001, 1.35, 1.4, 1.4666667, 1.5333333, 1.6, 1.6666666, 1.7333333, 1.8, 1.8666667, 1.9333333, 2.1, 2.2666667, 2.4166665),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [ExtResource("79_hccs2"), ExtResource("80_bcmyl"), ExtResource("81_lt122")]
+"values": [ExtResource("111_t51o2"), ExtResource("112_ry3wa"), ExtResource("113_k62he"), ExtResource("114_2ikca"), ExtResource("115_uvbw7"), ExtResource("116_iwunv"), ExtResource("117_euqu5"), ExtResource("118_jo8wy"), ExtResource("119_oes3c"), ExtResource("120_2p3mh"), ExtResource("121_qsw3f"), ExtResource("122_eglyx"), ExtResource("123_y1koa"), ExtResource("124_ftblk"), ExtResource("125_y43ur"), ExtResource("126_8iqej"), ExtResource("127_u8r4w"), ExtResource("128_pn3i5"), ExtResource("129_6k3a0"), ExtResource("130_hj6n6"), ExtResource("124_ftblk"), ExtResource("125_y43ur"), ExtResource("126_8iqej"), ExtResource("127_u8r4w"), ExtResource("128_pn3i5"), ExtResource("129_6k3a0"), ExtResource("131_lxkm1"), ExtResource("132_sstmk"), ExtResource("133_3bslw"), ExtResource("134_ingwx"), ExtResource("135_5tpno"), ExtResource("136_oxb23"), ExtResource("137_3eo56"), ExtResource("138_eoaue"), ExtResource("139_0m1xi"), ExtResource("140_y5ijo"), ExtResource("141_vppvq"), ExtResource("142_18rgx")]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -3125,7 +3772,7 @@ tracks/2/loop_wrap = true
 tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 1,
+"update": 0,
 "values": [Color(1, 1, 1, 1)]
 }
 tracks/3/type = "value"
@@ -3138,7 +3785,7 @@ tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [0]
+"values": [1]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
@@ -3147,10 +3794,10 @@ tracks/4/path = NodePath("Visuals/ruby:position")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 0.05, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.6, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2, 1.25, 1.3000001, 1.35, 1.4, 1.4666667, 1.5333333, 1.6, 1.6666666, 1.7333333, 1.8, 1.8666667, 1.9333333, 2.4166665),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [Vector2(-47, -195), Vector2(-48.5, -195), Vector2(-47.5, -195.00002)]
+"values": [Vector2(-5, -151), Vector2(4, -195), Vector2(23, -198.00002), Vector2(0, -182.00002), Vector2(-18, -204), Vector2(138, -215), Vector2(133, -223), Vector2(86, -227), Vector2(41, -192), Vector2(135, -214.00002), Vector2(70, -244.00002), Vector2(217.00002, -284), Vector2(70, -186), Vector2(82, -186), Vector2(136, -239), Vector2(93, -209), Vector2(88, -180), Vector2(86, -186), Vector2(173, -267), Vector2(70, -186), Vector2(82, -186), Vector2(136, -239), Vector2(93, -209), Vector2(88, -180), Vector2(86, -186), Vector2(46, -165), Vector2(1, -166), Vector2(13, -154), Vector2(228, -143), Vector2(167.00002, -244), Vector2(194, -234.00002), Vector2(220.00002, -223.00002), Vector2(209, -221), Vector2(54, -172), Vector2(86, -152)]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
@@ -3183,10 +3830,10 @@ tracks/7/path = NodePath("Visuals/shadow:position")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(-9.500009, -12.5)]
+"times": PackedFloat32Array(0, 0.083333336, 0.25, 0.3, 0.5, 0.75, 1.4666667, 1.6, 1.6666666, 2.4166665),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(-9.500009, -12.5), Vector2(28, -12.5), Vector2(1, -12.5), Vector2(56, -12.5), Vector2(89, -12.5), Vector2(147, -12.5), Vector2(77, -12.5), Vector2(149, -12.5), Vector2(83.500015, -12.5), Vector2(55.999992, -12.5)]
 }
 tracks/8/type = "value"
 tracks/8/imported = false
@@ -3227,7 +3874,7 @@ tracks/10/keys = {
 tracks/11/type = "value"
 tracks/11/imported = false
 tracks/11/enabled = true
-tracks/11/path = NodePath("Visuals/vfx1:visible")
+tracks/11/path = NodePath("Visuals/vfx2:visible")
 tracks/11/interp = 1
 tracks/11/loop_wrap = true
 tracks/11/keys = {
@@ -3239,26 +3886,134 @@ tracks/11/keys = {
 tracks/12/type = "value"
 tracks/12/imported = false
 tracks/12/enabled = true
-tracks/12/path = NodePath("Visuals/vfx2:visible")
+tracks/12/path = NodePath("Visuals/vfx1:visible")
 tracks/12/interp = 1
 tracks/12/loop_wrap = true
 tracks/12/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.3, 0.46666667, 0.5, 0.7, 0.75, 1.4, 1.9333333, 2.5666666),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [false]
+"values": [false, true, false, true, false, true, false, true, false]
 }
 tracks/13/type = "value"
 tracks/13/imported = false
 tracks/13/enabled = true
-tracks/13/path = NodePath("Visuals/shadow:scale")
+tracks/13/path = NodePath("Visuals/vfx1:texture")
 tracks/13/interp = 1
 tracks/13/loop_wrap = true
 tracks/13/keys = {
+"times": PackedFloat32Array(0, 0.46666667, 0.75, 0.8, 0.85, 0.9, 0.95, 1.05, 1.1, 1.15, 1.2, 1.25, 1.3, 1.9333333, 1.9833333, 2.0333333, 2.0833333, 2.1333334, 2.2166667, 2.2666667, 2.3166666, 2.3666668, 2.4166667, 2.4666667, 2.5166667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("143_3fdn7"), ExtResource("144_tcx7p"), ExtResource("145_a7tqq"), ExtResource("42_ywkrh"), ExtResource("146_21xgi"), ExtResource("145_a7tqq"), ExtResource("42_ywkrh"), ExtResource("146_21xgi"), ExtResource("145_a7tqq"), ExtResource("42_ywkrh"), ExtResource("146_21xgi"), ExtResource("145_a7tqq"), ExtResource("42_ywkrh"), ExtResource("95_xamak"), ExtResource("96_1cbqw"), ExtResource("97_4sr5y"), ExtResource("98_wi4yu"), ExtResource("99_x2q72"), ExtResource("100_qq7ji"), ExtResource("101_4ayrt"), ExtResource("102_7iuvc"), ExtResource("103_fjf7k"), ExtResource("104_4n5jn"), ExtResource("105_co3fx"), ExtResource("106_bbtql")]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Visuals/vfx1:position")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.5, 0.75, 0.8, 0.85, 0.9, 0.95, 1.05, 1.1, 1.15, 1.2, 1.25, 1.3, 1.9333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(-59.999992, -97.00001), Vector2(142, -277), Vector2(123, -222), Vector2(194.5, -266.99997), Vector2(183.83002, -178.79), Vector2(67.20305, -237.32727), Vector2(194.5, -266.99997), Vector2(127.000015, -165), Vector2(88.550766, -254), Vector2(194.5, -266.99997), Vector2(183.83002, -178.79), Vector2(67.20305, -237.32727), Vector2(194.5, -266.99997), Vector2(127.000015, -165), Vector2(281, -279)]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Visuals/vfx1:scale")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 0.75, 0.8, 0.85, 0.9, 0.95, 1.05, 1.1, 1.15, 1.2, 1.25, 1.3, 1.9333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0.4, 0.4), Vector2(0.4563802, 0.52148443), Vector2(0.36486745, 0.40059182), Vector2(0.3929747, 0.3624053), Vector2(0.4563802, 0.52148443), Vector2(0.36486745, 0.40059182), Vector2(0.47763819, 0.40516102), Vector2(0.4563802, 0.52148443), Vector2(0.36486745, 0.40059182), Vector2(0.3929747, 0.3624053), Vector2(0.4563802, 0.52148443), Vector2(0.36486745, 0.40059182), Vector2(1.5, 1.5)]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Visuals/vfx1:modulate")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.35, 0.46666667, 0.5, 0.7, 0.75, 1.25, 1.4, 1.9333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Visuals/shadow:scale")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0, 1.6666666, 2.4166665),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [Vector2(1.8232272, 1.075), Vector2(2.8437505, 1.075), Vector2(2.3999999, 1.075)]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("Visuals/vfx1:rotation")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0, 0.8, 0.85, 1.15, 1.2, 1.9333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0.0, -0.36651915, 0.0, -0.36651915, 0.0, -0.3403392]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("Visuals/vfx1:skew")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0.0, 0.36651915, 0.0]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("Visuals/vfx1:z_index")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0, 0.7, 0.9, 1.1037734, 1.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [1, 0, 1, 0, 1]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("Visuals/vfx2:texture")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [null]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("Visuals/vfx2:position")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(1.8709886, 1.075)]
+"values": [Vector2(0, 0)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_5l5gv"]
@@ -3267,24 +4022,28 @@ _data = {
 &"attack_2": SubResource("Animation_d5fec"),
 &"attack_3": SubResource("Animation_70chn"),
 &"attack_ruby": SubResource("Animation_ajbe7"),
+&"block": SubResource("Animation_v00on"),
 &"combo": SubResource("Animation_ykiqo"),
 &"combo_2": SubResource("Animation_gnchq"),
 &"gun_end": SubResource("Animation_lbj7b"),
 &"gun_prepare": SubResource("Animation_i0qwc"),
 &"gun_shoot": SubResource("Animation_xgrot"),
+&"hurt": SubResource("Animation_bcmyl"),
 &"idle": SubResource("Animation_1jquc"),
+&"petal_dance": SubResource("Animation_aney0"),
+&"red_reaper": SubResource("Animation_co3fx"),
 &"retreat": SubResource("Animation_hccs2"),
-&"retreat_2": SubResource("Animation_v00on"),
 &"victory": SubResource("Animation_xsdfy"),
 &"victory_before": SubResource("Animation_kobo1")
 }
 
 [node name="Ruby" type="Node2D"]
-metadata/_edit_horizontal_guides_ = [-299.0, -3.0, -247.0]
-metadata/_edit_vertical_guides_ = [92.0, -116.0]
+metadata/_edit_horizontal_guides_ = [-299.0, -3.0, -247.0, -64.0]
+metadata/_edit_vertical_guides_ = [92.0, -116.0, -76.0]
 
 [node name="Visuals" type="Node2D" parent="."]
 modulate = Color(0.8823829, 0.91775256, 0.8756056, 1)
+position = Vector2(0, 10)
 
 [node name="shadow" type="Sprite2D" parent="Visuals"]
 position = Vector2(-9.500009, -12.5)
@@ -3319,6 +4078,6 @@ anchors_preset = 0
 offset_left = -147.0
 offset_top = -321.0
 offset_right = 135.0
-offset_bottom = 13.0
+offset_bottom = 23.0
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]

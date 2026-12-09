@@ -34,7 +34,7 @@ public partial class CriticalDisplay : Control
         new(-45f, 70f);
 
     private static readonly Vector2 LabelPositionOffset =
-        new(1f, 11f);
+        new(1f, 12f);
 
     private static readonly Vector2 HoverTipOffset =
         new(0f, -450f);

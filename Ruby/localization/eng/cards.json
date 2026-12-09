@@ -78,5 +78,11 @@
   "RUBY-BALLISTIC_RECOIL.description": "Your next Attack has 100% [gold]Critical Chance[/gold].",
 
   "RUBY-HYPER_BALLISTIC.title": "Hyperballistic",
-  "RUBY-HYPER_BALLISTIC.description": "[gold]Sniper[/gold] cards gain [gold]Retain[/gold].\n[gold]Enhanced[/gold] [gold]Sniper[/gold] Attacks grant 3 additional [gold]Mastery[/gold]."
+  "RUBY-HYPER_BALLISTIC.description": "[gold]Sniper[/gold] cards gain [gold]Retain[/gold].\n[gold]Enhanced[/gold] [gold]Sniper[/gold] Attacks grant 3 additional [gold]Mastery[/gold].",
+
+  "RUBY-RED_REAPER.title": "Red Reaper",
+  "RUBY-RED_REAPER.description": "Deal {Damage:diff()} damage. \nDeals 50% additional [gold]Critical[/gold] damage.\n{HunterIcon}: This Attack has +50% [gold]Critical Chance[/gold].",
+
+  "RUBY-PETAL_DANCE.title": "Petal Dance",
+  "RUBY-PETAL_DANCE.description": "Deal {Damage:diff()} damage.\nCosts 1 less {energyPrefix:energyIcons(1)} each time you play an [gold]Enhanced[/gold] Attack or land a [gold]Critical[/gold] hit this combat."
 }

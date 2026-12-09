@@ -14,7 +14,9 @@ using MegaCrit.Sts2.Core.ValueProps;
 using MegaCrit.Sts2.Core.Random;
 using MegaCrit.Sts2.Core.Commands.Builders;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using Ruby.RubyCode.Cards.Ancient;
 using Ruby.RubyCode.Cards.Basic;
+using Ruby.RubyCode.Cards.Rare;
 using Ruby.RubyCode.Cards.Uncommon;
 using Ruby.RubyCode.Extensions;
 
@@ -82,7 +84,15 @@ public abstract class RubyRelicBase : RubyRelic
     public bool HasEnhancedThisTurn => EnhancementsThisTurn > 0;
     public bool HasEnhancedThisCombat => EnhancementsThisCombat > 0;
     
-
+    private void ReducePetalDanceCosts()
+    {
+        foreach (var card in
+                 Owner.PlayerCombatState.AllCards.OfType<PetalDance>())
+        {
+            card.ReduceCost();
+        }
+    }
+    
     private static async Task InvokeAsync(
         Func<PlayerChoiceContext, Task>? handlers,
         PlayerChoiceContext choiceContext)
@@ -221,17 +231,31 @@ public abstract class RubyRelicBase : RubyRelic
     }
 
 
-    public override Task BeforeAttack(AttackCommand command)
+    public override Task BeforeAttack(
+        AttackCommand command)
     {
         if (command.Attacker != Owner.Creature)
             return Task.CompletedTask;
 
-        Rng rng = Owner.RunState.Rng.CombatTargets;
+        Rng rng =
+            Owner.RunState.Rng.CombatTargets;
+
+        int critChance =
+            CurrentCritChance;
+
+        if (command.CardPlay?.Card is RedReaper redReaper &&
+            RubyEnhancementManager.IsEnhanced(redReaper))
+        {
+            critChance += 50;
+        }
+
+        critChance =
+            Math.Clamp(critChance, 0, 100);
 
         _CritActivated =
             Owner.Creature.HasPower<CriticalPower>() ||
             Owner.Creature.HasPower<DuskfallPower>() ||
-            rng.NextInt(1, 101) <= CurrentCritChance;
+            rng.NextInt(1, 101) <= critChance;
 
         return Task.CompletedTask;
     }
@@ -245,7 +269,7 @@ public abstract class RubyRelicBase : RubyRelic
         {
             CriticalHitsThisTurn++;
             CriticalHitsThisCombat++;
-
+            ReducePetalDanceCosts();
             ResetCritical();
 
             GainMastery(MasteryPerCrit);
@@ -311,6 +335,9 @@ public abstract class RubyRelicBase : RubyRelic
         
         if (cardSource is LunarEdge && (dealer.HasPower<HunterPower>() || dealer.GetPowerAmount<CrescentMasteryPower>() >= 5))
             critMultiplier += 0.25m;
+
+        if (cardSource is RedReaper)
+            critMultiplier += 0.5m;
         
         if (dealer.GetPowerAmount<CrescentMasteryPower>() >= 4)
             critMultiplier += 0.25m;
@@ -449,16 +476,48 @@ public abstract class RubyRelicBase : RubyRelic
         {
             EnhancementsThisTurn++;
             EnhancementsThisCombat++;
+            ReducePetalDanceCosts();
 
-            var teamPlayer = Owner.Creature.GetPower<TeamPlayerPower>();
+            // =============================================================
+            // TEAM PLAYER
+            // =============================================================
+
+            var teamPlayer =
+                Owner.Creature.GetPower<TeamPlayerPower>();
 
             if (teamPlayer != null)
-                await teamPlayer.OnEnhancedAttackPlayed(choiceContext);
+            {
+                await teamPlayer.OnEnhancedAttackPlayed(
+                    choiceContext);
+            }
 
-            var dustToDust = Owner.Creature.GetPower<DustToDustPower>();
+            // =============================================================
+            // DUST TO DUST
+            // =============================================================
+
+            var dustToDust =
+                Owner.Creature.GetPower<DustToDustPower>();
 
             if (dustToDust != null)
-                await dustToDust.OnEnhancedAttackPlayed(choiceContext);
+            {
+                await dustToDust.OnEnhancedAttackPlayed(
+                    choiceContext);
+            }
+
+            // =============================================================
+            // RELIC OF DESTRUCTION
+            // =============================================================
+
+            var relicOfDestruction =
+                Owner.GetRelic<RelicOfDestruction>();
+
+            if (relicOfDestruction != null)
+            {
+                await relicOfDestruction.OnEnhancedAttackPlayed(
+                    choiceContext,
+                    isHunterCard,
+                    isSniperCard);
+            }
         }
 
 

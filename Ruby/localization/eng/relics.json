@@ -19,11 +19,15 @@
   "RUBY-RELIC_OF_CHOICE.flavor": "The power to choose, and the burden of what follows.",
   "RUBY-RELIC_OF_CHOICE.title": "Relic of Choice",
 
-  "RUBY-RELIC_OF_CREATION.description": "At the start of your turn, add a random [gold]Hunter[/gold] card to your hand. It costs 0 this turn.",
+  "RUBY-RELIC_OF_CREATION.description": "At the start of combat, add a random [gold]Hunter[/gold] card to your hand. It costs 0 this turn.",
   "RUBY-RELIC_OF_CREATION.flavor": "The power to create something from nothing.",
   "RUBY-RELIC_OF_CREATION.title": "Relic of Creation",
 
   "RUBY-PENNYS_SWORD.description": "Increase [gold]Critical[/gold] damage multiplier by 25%.",
   "RUBY-PENNYS_SWORD.flavor": "A piece of her will always remain.",
-  "RUBY-PENNYS_SWORD.title": "Penny's Sword"
+  "RUBY-PENNYS_SWORD.title": "Penny's Sword",
+
+  "RUBY-RELIC_OF_DESTRUCTION.title": "Relic of Destruction",
+  "RUBY-RELIC_OF_DESTRUCTION.description": "The first time each turn you play both an [gold]Enhanced[/gold] [gold]Hunter[/gold] and [gold]Sniper[/gold] Attack, gain 1 [gold]Strength[/gold].",
+  "RUBY-RELIC_OF_DESTRUCTION.flavor": "The power to destroy anything."
 }

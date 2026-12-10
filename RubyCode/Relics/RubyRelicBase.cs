@@ -110,6 +110,7 @@ public abstract class RubyRelicBase : RubyRelic
     public int CurrentCritChance =>
         Math.Clamp(
             BaseCritChance +
+            (Owner.GetRelic<RedCrescent>() != null ? 10 : 0) +
             Owner.Creature.GetPowerAmount<CriticalMasteryPower>() +
             CritChancePerStack * _CritStacks +
             _BonusCritical,

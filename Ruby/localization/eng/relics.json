@@ -3,7 +3,7 @@
   "RUBY-CRESCENT_ROSE.flavor": "It's also a gun.",
   "RUBY-CRESCENT_ROSE.title": "Crescent Rose",
 
-  "RUBY-RED_CRESCENT.description": "Increase maximum [gold]Track[/gold] by 1 and increase [gold]Critical[/gold] damage by 25%.",
+  "RUBY-RED_CRESCENT.description": "Increase maximum [gold]Track[/gold] by 1 and increase base [gold]Critical[/gold] chance by 10%.",
   "RUBY-RED_CRESCENT.flavor": "Keep moving forward.",
   "RUBY-RED_CRESCENT.title": "Red Crescent",
   
@@ -29,5 +29,13 @@
 
   "RUBY-RELIC_OF_DESTRUCTION.title": "Relic of Destruction",
   "RUBY-RELIC_OF_DESTRUCTION.description": "The first time each turn you play both an [gold]Enhanced[/gold] [gold]Hunter[/gold] and [gold]Sniper[/gold] Attack, gain 1 [gold]Strength[/gold].",
-  "RUBY-RELIC_OF_DESTRUCTION.flavor": "The power to destroy anything."
+  "RUBY-RELIC_OF_DESTRUCTION.flavor": "The power to destroy anything.",
+
+  "RUBY-RELIC_OF_KNOWLEDGE.title": "Relic of Knowledge",
+  "RUBY-RELIC_OF_KNOWLEDGE.description": "Start each combat with 1 [gold]Crescent Mastery Level[/gold].",
+  "RUBY-RELIC_OF_KNOWLEDGE.flavor": "The power to understand the world.",
+
+  "RUBY-ROSE_BROOCH.title": "Rose Brooch",
+  "RUBY-ROSE_BROOCH.description": "[gold]Enhanced[/gold] Attacks deal 2 additional damage.",
+  "RUBY-ROSE_BROOCH.flavor": "A small reminder of the bonds that endure."
 }

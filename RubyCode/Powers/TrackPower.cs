@@ -25,7 +25,7 @@ public sealed class TrackPower : RubyPower
         if (command.TargetSide != Owner.Side || command.Attacker?.Side == Owner.Side)
             return;
 
-        var finalThreshold = TrackThreshold + Owner.GetPowerAmount<CrescendoPower>();
+        var finalThreshold = TrackThreshold + Owner.GetPowerAmount<CrescendoPower>() + (Owner.Player.GetRelic<RedCrescent>() != null ? 1 : 0);;
 
         if (Amount < finalThreshold)
         {
@@ -57,7 +57,7 @@ public sealed class TrackPower : RubyPower
 
         var finalThreshold =
             TrackThreshold +
-            Owner.GetPowerAmount<CrescendoPower>();
+            Owner.GetPowerAmount<CrescendoPower>() + (Owner.Player.GetRelic<RedCrescent>() != null ? 1 : 0);;
 
         // Killer Instinct doubles Track's damage bonus.
         decimal trackBonus =

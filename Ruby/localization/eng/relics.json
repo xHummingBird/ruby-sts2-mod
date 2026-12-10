@@ -15,7 +15,7 @@
   "RUBY-SUNDERED_ROSE.flavor": "A reminder of what was lost, and what remains.",
   "RUBY-SUNDERED_ROSE.title": "Sundered Rose",
 
-  "RUBY-RELIC_OF_CHOICE.description": "At the start of combat, choose 1 of 3 random cards to add to your hand.",
+  "RUBY-RELIC_OF_CHOICE.description": "At the start of combat, choose 1 of 3 random cards to add to your hand. It gains [gold]Retain[/gold].",
   "RUBY-RELIC_OF_CHOICE.flavor": "The power to choose, and the burden of what follows.",
   "RUBY-RELIC_OF_CHOICE.title": "Relic of Choice",
 

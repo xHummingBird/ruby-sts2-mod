@@ -65,6 +65,29 @@
 
   "RUBY-HYPER_BALLISTIC_POWER.title": "Hyperballistic",
   "RUBY-HYPER_BALLISTIC_POWER.description": "[gold]Sniper[/gold] cards gain [gold]Retain[/gold].\n[gold]Enhanced[/gold] [gold]Sniper[/gold] Attacks grant 3 additional [gold]Mastery[/gold].",
-  "RUBY-HYPER_BALLISTIC_POWER.smartDescription": "[gold]Sniper[/gold] cards gain [gold]Retain[/gold].\n[gold]Enhanced[/gold] [gold]Sniper[/gold] Attacks grant {Amount} additional [gold]Mastery[/gold]."
+  "RUBY-HYPER_BALLISTIC_POWER.smartDescription": "[gold]Sniper[/gold] cards gain [gold]Retain[/gold].\n[gold]Enhanced[/gold] [gold]Sniper[/gold] Attacks grant {Amount} additional [gold]Mastery[/gold].",
 
+  "RUBY-ECLIPSE_POWER.title": "Eclipse",
+  "RUBY-ECLIPSE_POWER.description": "[gold]Enhanced[/gold] [gold]Hunter[/gold] Attacks deal additional damage.",
+  "RUBY-ECLIPSE_POWER.smartDescription": "[gold]Enhanced[/gold] [gold]Hunter[/gold] Attacks deal {Amount} additional damage.",
+
+  "RUBY-MARKSMANSHIP_POWER.title": "Marksmanship",
+  "RUBY-MARKSMANSHIP_POWER.description": "[gold]Enhanced[/gold] [gold]Sniper[/gold] Attacks deal additional damage.",
+  "RUBY-MARKSMANSHIP_POWER.smartDescription": "[gold]Enhanced[/gold] [gold]Sniper[/gold] Attacks deal {Amount} additional damage.",
+
+  "RUBY-TACTITIAN_POWER.title": "Tactitian",
+  "RUBY-TACTITIAN_POWER.description": "At the start of each turn, gain [gold]Crescent Mastery[/gold].",
+  "RUBY-TACTITIAN_POWER.smartDescription": "At the start of each turn, gain {Amount} [gold]Crescent Mastery[/gold].",
+
+  "RUBY-HYBRID_WEAPONRY_POWER.title": "Hybrid Weaponry",
+  "RUBY-HYBRID_WEAPONRY_POWER.description": "At the start of each turn, add random [gold]Hunter[/gold] or [gold]Sniper[/gold] cards to your hand. They gain [gold]Ethereal[/gold].",
+  "RUBY-HYBRID_WEAPONRY_POWER.smartDescription": "At the start of each turn, add {Amount} random [gold]Hunter[/gold] or [gold]Sniper[/gold] {Amount:plural:card|cards} to your hand. They gain [gold]Ethereal[/gold].",
+
+  "RUBY-EXTRASENSORY_PERCEPTION_POWER.title": "Extrasensory Perception",
+  "RUBY-EXTRASENSORY_PERCEPTION_POWER.description": "Whenever you play an [gold]Enhanced[/gold] [gold]Hunter[/gold] Attack, draw cards.",
+  "RUBY-EXTRASENSORY_PERCEPTION_POWER.smartDescription": "Whenever you play an [gold]Enhanced[/gold] [gold]Hunter[/gold] Attack, draw {Amount} {Amount:plural:card|cards}.",
+
+  "RUBY-RED_RIDING_HOOD_POWER.title": "Red Riding Hood",
+  "RUBY-RED_RIDING_HOOD_POWER.description": "[gold]Track[/gold] cannot be consumed.",
+  "RUBY-RED_RIDING_HOOD_POWER.smartDescription": "[gold]Track[/gold] cannot be consumed for {Amount} {Amount:plural:turn|turns}."
 }

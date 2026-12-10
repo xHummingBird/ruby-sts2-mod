@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://bp2tj66ociqw0"]
+[gd_scene load_steps=31 format=3 uid="uid://bp2tj66ociqw0"]
 
 [ext_resource type="Texture2D" uid="uid://mriwv8d4bh7n" path="res://Ruby/images/spritesheets/vfx/scythe_hit/scythe_hit_1.png" id="1_pd7yj"]
 [ext_resource type="Texture2D" uid="uid://btgj8efd81dn2" path="res://Ruby/images/spritesheets/vfx/scythe_hit/scythe_hit_2.png" id="2_be36p"]
@@ -12,6 +12,16 @@
 [ext_resource type="Texture2D" uid="uid://cjro30adxigf4" path="res://Ruby/images/spritesheets/vfx/gun_hit/gun_hit_3.png" id="10_to14h"]
 [ext_resource type="Texture2D" uid="uid://bnblohnytcyit" path="res://Ruby/images/spritesheets/vfx/gun_hit/gun_hit_4.png" id="11_emnmy"]
 [ext_resource type="Texture2D" uid="uid://ck10so68ldija" path="res://Ruby/images/spritesheets/vfx/gun_hit/gun_hit_5.png" id="12_dbgqu"]
+[ext_resource type="Texture2D" uid="uid://fa6j126dqh8s" path="res://Ruby/images/spritesheets/vfx/ice/00_magic.png" id="13_dbgqu"]
+[ext_resource type="Texture2D" uid="uid://nta6vk6j6g71" path="res://Ruby/images/spritesheets/vfx/ice/01_magic.png" id="14_3yuap"]
+[ext_resource type="Texture2D" uid="uid://cei76rhtjakyf" path="res://Ruby/images/spritesheets/vfx/ice/02_magic.png" id="15_28bpx"]
+[ext_resource type="Texture2D" uid="uid://dd02n8lgt272u" path="res://Ruby/images/spritesheets/vfx/ice/03_magic.png" id="16_i53jx"]
+[ext_resource type="Texture2D" uid="uid://deu1ylqgsuimh" path="res://Ruby/images/spritesheets/vfx/fire/02_vfx.png" id="17_8wq0j"]
+[ext_resource type="Texture2D" uid="uid://bper0j8r8tuya" path="res://Ruby/images/spritesheets/vfx/fire/03_vfx.png" id="18_rbwgq"]
+[ext_resource type="Texture2D" uid="uid://bh8imecpqs2xg" path="res://Ruby/images/spritesheets/vfx/fire/04_vfx.png" id="19_80o63"]
+[ext_resource type="Texture2D" uid="uid://dt6b4rwo0fo7o" path="res://Ruby/images/spritesheets/vfx/fire/05_vfx.png" id="20_g26m0"]
+[ext_resource type="Texture2D" uid="uid://1hai4lks7thf" path="res://Ruby/images/spritesheets/vfx/fire/06_vfx.png" id="21_h17cr"]
+[ext_resource type="Texture2D" uid="uid://27gifkoyfp30" path="res://Ruby/images/spritesheets/vfx/fire/07_vfx.png" id="22_7gcel"]
 
 [sub_resource type="Animation" id="Animation_683oa"]
 length = 0.001
@@ -124,7 +134,7 @@ tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.06666667, 0.13333334, 0.2, 0.26666668),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 0,
+"update": 1,
 "values": [ExtResource("8_82cp5"), ExtResource("9_qgxym"), ExtResource("10_to14h"), ExtResource("11_emnmy"), ExtResource("12_dbgqu")]
 }
 tracks/2/type = "value"
@@ -136,7 +146,7 @@ tracks/2/loop_wrap = true
 tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
+"update": 1,
 "values": [0.0]
 }
 tracks/3/type = "value"
@@ -148,7 +158,7 @@ tracks/3/loop_wrap = true
 tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
+"update": 1,
 "values": [Color(1, 1, 1, 1)]
 }
 tracks/4/type = "value"
@@ -160,7 +170,7 @@ tracks/4/loop_wrap = true
 tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
+"update": 1,
 "values": [Vector2(-1.5, 1.5)]
 }
 tracks/5/type = "value"
@@ -172,7 +182,7 @@ tracks/5/loop_wrap = true
 tracks/5/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
+"update": 1,
 "values": [Vector2(52, -88)]
 }
 tracks/6/type = "value"
@@ -184,7 +194,7 @@ tracks/6/loop_wrap = true
 tracks/6/keys = {
 "times": PackedFloat32Array(0, 0.33333334),
 "transitions": PackedFloat32Array(1, 1),
-"update": 0,
+"update": 1,
 "values": [true, false]
 }
 
@@ -212,7 +222,7 @@ tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.06666667, 0.13333334),
 "transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
+"update": 1,
 "values": [ExtResource("5_rqcee"), ExtResource("6_yidyb"), ExtResource("7_683oa")]
 }
 tracks/2/type = "value"
@@ -224,7 +234,7 @@ tracks/2/loop_wrap = true
 tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
+"update": 1,
 "values": [0.0]
 }
 tracks/3/type = "value"
@@ -236,7 +246,7 @@ tracks/3/loop_wrap = true
 tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
+"update": 1,
 "values": [Color(1, 1, 1, 1)]
 }
 tracks/4/type = "value"
@@ -248,7 +258,7 @@ tracks/4/loop_wrap = true
 tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
+"update": 1,
 "values": [Vector2(-1.5, 2.5)]
 }
 tracks/5/type = "value"
@@ -260,7 +270,7 @@ tracks/5/loop_wrap = true
 tracks/5/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
+"update": 1,
 "values": [Vector2(10, -246)]
 }
 tracks/6/type = "value"
@@ -272,7 +282,7 @@ tracks/6/loop_wrap = true
 tracks/6/keys = {
 "times": PackedFloat32Array(0, 0.2),
 "transitions": PackedFloat32Array(1, 1),
-"update": 0,
+"update": 1,
 "values": [true, false]
 }
 
@@ -300,7 +310,7 @@ tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 0,
+"update": 1,
 "values": [ExtResource("1_pd7yj"), ExtResource("2_be36p"), ExtResource("3_om43i"), ExtResource("4_rqcee")]
 }
 tracks/2/type = "value"
@@ -312,7 +322,7 @@ tracks/2/loop_wrap = true
 tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
+"update": 1,
 "values": [0.0]
 }
 tracks/3/type = "value"
@@ -324,7 +334,7 @@ tracks/3/loop_wrap = true
 tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
+"update": 1,
 "values": [Color(1, 1, 1, 1)]
 }
 tracks/4/type = "value"
@@ -336,7 +346,7 @@ tracks/4/loop_wrap = true
 tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
+"update": 1,
 "values": [Vector2(1.5, 1.5)]
 }
 tracks/5/type = "value"
@@ -348,7 +358,7 @@ tracks/5/loop_wrap = true
 tracks/5/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
+"update": 1,
 "values": [Vector2(10, -71)]
 }
 tracks/6/type = "value"
@@ -360,15 +370,282 @@ tracks/6/loop_wrap = true
 tracks/6/keys = {
 "times": PackedFloat32Array(0, 0.4),
 "transitions": PackedFloat32Array(1, 1),
-"update": 0,
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_0efkl"]
+resource_name = "ice_hit"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("vfx2:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("vfx1:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("13_dbgqu"), ExtResource("14_3yuap"), ExtResource("15_28bpx"), ExtResource("16_i53jx")]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("vfx1:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("vfx1:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("vfx1:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(0.7, 0.7)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("vfx1:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(-6, -108.99999)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("vfx1:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_p07u5"]
+resource_name = "fire_hit"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("vfx2:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("vfx1:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.10000001, 0.2, 0.3, 0.40000004, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("17_8wq0j"), ExtResource("18_rbwgq"), ExtResource("19_80o63"), ExtResource("20_g26m0"), ExtResource("21_h17cr"), ExtResource("22_7gcel")]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("vfx1:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("vfx1:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("vfx1:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(0.5, 0.5)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("vfx1:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(-3, -191)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("vfx1:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_8wq0j"]
+resource_name = "electric_hit"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("vfx2:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("vfx1:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.06666667, 0.13333334, 0.2, 0.26666668),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("8_82cp5"), ExtResource("9_qgxym"), ExtResource("10_to14h"), ExtResource("11_emnmy"), ExtResource("12_dbgqu")]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("vfx1:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("vfx1:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(1, 1, 0, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("vfx1:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(-1.5, 1.5)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("vfx1:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(52, -88)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("vfx1:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.33333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
 "values": [true, false]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_8t7yc"]
 _data = {
 &"RESET": SubResource("Animation_683oa"),
+&"electric_hit": SubResource("Animation_8wq0j"),
+&"fire_hit": SubResource("Animation_p07u5"),
 &"gun_hit": SubResource("Animation_3yuap"),
 &"gun_projectile": SubResource("Animation_8t7yc"),
+&"ice_hit": SubResource("Animation_0efkl"),
 &"scythe_hit": SubResource("Animation_yidyb")
 }
 

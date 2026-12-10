@@ -16,6 +16,7 @@ using MegaCrit.Sts2.Core.Commands.Builders;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using Ruby.RubyCode.Cards.Ancient;
 using Ruby.RubyCode.Cards.Basic;
+using Ruby.RubyCode.Cards.Common;
 using Ruby.RubyCode.Cards.Rare;
 using Ruby.RubyCode.Cards.Uncommon;
 using Ruby.RubyCode.Extensions;
@@ -248,11 +249,18 @@ public abstract class RubyRelicBase : RubyRelic
         {
             critChance += 50;
         }
+        
+        
 
         critChance =
             Math.Clamp(critChance, 0, 100);
 
+        bool guaranteedSubito =
+            command.CardPlay?.Card is Subito subito &&
+            RubyEnhancementManager.IsEnhanced(subito);
+
         _CritActivated =
+            guaranteedSubito ||
             Owner.Creature.HasPower<CriticalPower>() ||
             Owner.Creature.HasPower<DuskfallPower>() ||
             rng.NextInt(1, 101) <= critChance;
@@ -270,7 +278,15 @@ public abstract class RubyRelicBase : RubyRelic
             CriticalHitsThisTurn++;
             CriticalHitsThisCombat++;
             ReducePetalDanceCosts();
-            ResetCritical();
+                
+            bool preserveCritical =
+                command.CardPlay?.Card is SlidingSlash slidingSlash &&
+                RubyEnhancementManager.IsEnhanced(slidingSlash);
+
+            if (!preserveCritical)
+            {
+                ResetCritical();
+            }
 
             GainMastery(MasteryPerCrit);
 
@@ -517,6 +533,18 @@ public abstract class RubyRelicBase : RubyRelic
                     choiceContext,
                     isHunterCard,
                     isSniperCard);
+            }
+            
+            if (hunterEnhanced)
+            {
+                var extrasensory =
+                    Owner.Creature.GetPower<ExtrasensoryPerceptionPower>();
+
+                if (extrasensory != null)
+                {
+                    await extrasensory.OnEnhancedHunterPlayed(
+                        choiceContext);
+                }
             }
         }
 

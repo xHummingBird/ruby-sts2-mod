@@ -26,15 +26,26 @@ public class Intimidation() : RubyCard(
         HoverTipFactory.FromPower<StrengthPower>()
     ];
 
-	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
-	{   
-        int currentLevel = Owner.Creature.GetPowerAmount<CrescentMasteryPower>();
+    protected override async Task OnPlay(
+        PlayerChoiceContext choiceContext,
+        CardPlay cardPlay)
+    {
+        int currentLevel =
+            Owner.Creature.GetPowerAmount<CrescentMasteryPower>();
+
+        if (currentLevel <= 0)
+            return;
+
         foreach (Creature enemy in CombatState.HittableEnemies)
         {
-            await PowerCmd.Apply<StrengthPower>(choiceContext, enemy, currentLevel, Owner.Creature, this);
+            await PowerCmd.Apply<IntimidationPower>(
+                choiceContext,
+                enemy,
+                currentLevel,
+                Owner.Creature,
+                this);
         }
-
-	}
+    }
     protected override void OnUpgrade()
     {
         EnergyCost.UpgradeBy(-1);

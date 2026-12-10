@@ -5,8 +5,8 @@
   "RUBY-DUST_ROUND.title": "Dust Round",
   "RUBY-DUST_ROUND.description": "[gold]Sniper[/gold]\nDeal {Damage:diff()} damage. \n{SniperIcon}: Apply [gold]Track[/gold].",
 
-  "RUBY-LUNAR_EDGE.description": "[gold]Hunter[/gold]\nDeal {Damage:diff()} damage. \n{HunterIcon}: Deals 25% more [gold]Critical[/gold] damage.",
   "RUBY-LUNAR_EDGE.title": "Lunar Edge",
+  "RUBY-LUNAR_EDGE.description": "[gold]Hunter[/gold]\nDeal {Damage:diff()} damage.\n{HunterIcon}: This Attack deals 25% additional [gold]Critical[/gold] damage.",
   
   "RUBY-STRIKE_GUN.description": "[gold]Sniper[/gold]\nDeal {CalculatedDamage:diff()} damage. \n{SniperIcon}: Deal 2 additional damage.",
   "RUBY-STRIKE_GUN.title": "Strike - Gun",
@@ -21,7 +21,7 @@
   "RUBY-INTIMIDATION.description": "This turn, all enemies lose [gold]Strength[/gold] equal to your [gold]Crescent Mastery[/gold] level.",
   
   "RUBY-QUICK_RELOAD.title": "Quick Reload",
-  "RUBY-QUICK_RELOAD.description": "Gain {energyPrefix:energyIcons(1)}. Gain an additional {energyPrefix:energyIcons(1)} if this is the first card you play this turn.",
+  "RUBY-QUICK_RELOAD.description": "Gain {energyPrefix:energyIcons(1)}. Gain another {energyPrefix:energyIcons(1)} if this is the first card you play this turn.",
 
   "RUBY-WEAPON_ADDICT.title": "Weapon Addict",
   "RUBY-WEAPON_ADDICT.description": "Gain {Mastery:diff()} [gold]Crescent Mastery[/gold].",
@@ -81,8 +81,149 @@
   "RUBY-HYPER_BALLISTIC.description": "[gold]Sniper[/gold] cards gain [gold]Retain[/gold].\n[gold]Enhanced[/gold] [gold]Sniper[/gold] Attacks grant 3 additional [gold]Mastery[/gold].",
 
   "RUBY-RED_REAPER.title": "Red Reaper",
-  "RUBY-RED_REAPER.description": "Deal {Damage:diff()} damage. \nDeals 50% additional [gold]Critical[/gold] damage.\n{HunterIcon}: This Attack has +50% [gold]Critical Chance[/gold].",
+  "RUBY-RED_REAPER.description": "[gold]Hunter[/gold]\nDeal {Damage:diff()} damage. \nDeals 50% additional [gold]Critical[/gold] damage.\n{HunterIcon}: This Attack has +50% [gold]Critical Chance[/gold].",
 
   "RUBY-PETAL_DANCE.title": "Petal Dance",
-  "RUBY-PETAL_DANCE.description": "Deal {Damage:diff()} damage.\nCosts 1 less {energyPrefix:energyIcons(1)} each time you play an [gold]Enhanced[/gold] Attack or land a [gold]Critical[/gold] hit this combat."
+  "RUBY-PETAL_DANCE.description": "Deal {Damage:diff()} damage.\nCosts 1 less {energyPrefix:energyIcons(1)} each time you play an [gold]Enhanced[/gold] Attack or land a [gold]Critical[/gold] hit this combat.",
+
+  "RUBY-RINFORZANDO.title": "Rinforzando",
+  "RUBY-RINFORZANDO.description": "Deal {Damage:diff()} damage.\nCosts 1 less {energyPrefix:energyIcons(1)} for each card played this turn.",
+
+  "RUBY-ROUNDHOUSE_SWING.title": "Roundhouse Swing",
+  "RUBY-ROUNDHOUSE_SWING.description": "Deal {Damage:diff()} damage.\nNext turn, gain {Energy:energyIcons()}.",
+
+  "RUBY-SLIDING_SLASH.title": "Sliding Slash",
+  "RUBY-SLIDING_SLASH.description": "[gold]Hunter[/gold]\nDeal {Damage:diff()} damage.\n{HunterIcon}: This Attack does not reset [gold]Critical Chance[/gold] on a [gold]Critical[/gold] hit.",
+
+  "RUBY-RIFLE_SHOT.title": "Rifle Shot",
+  "RUBY-RIFLE_SHOT.description": "[gold]Sniper[/gold]\nDeal {Damage:diff()} damage.\n{SniperIcon}: Costs 0 {energyPrefix:energyIcons(1)}.",
+
+  "RUBY-GRAVITY_DUST_BLAST.title": "Gravity Dust Blast",
+  "RUBY-GRAVITY_DUST_BLAST.description": "[gold]Sniper[/gold]\nDeal {Damage:diff()} damage.\n{SniperIcon}: Draw {Cards:diff()} {Cards:plural:card|cards}.",
+
+  "RUBY-BUZZSAW_BLAST.title": "Buzzsaw Blast",
+  "RUBY-BUZZSAW_BLAST.description": "[gold]Sniper[/gold]\nDeal {Damage:diff()} damage to ALL enemies.\n{SniperIcon}: Double the damage bonus from [gold]Track[/gold].",
+
+  "RUBY-REAP.title": "Reap",
+  "RUBY-REAP.description": "[gold]Hunter[/gold]\nDeal {Damage:diff()} damage 2 times.\n{HunterIcon}: Play a random {IfUpgraded:show:[gold]Upgraded[/gold]|} Attack from your [gold]Draw Pile[/gold].",
+
+  "RUBY-GRIM_REAPER.title": "Grim Reaper",
+  "RUBY-GRIM_REAPER.description": "[gold]Hunter[/gold]\nDeal {Damage:diff()} damage 2 times.\n{HunterIcon}: Hit an additional time.",
+
+  "RUBY-SIDEWINDER.title": "Sidewinder",
+  "RUBY-SIDEWINDER.description": "[gold]Hunter[/gold]\nDeal {Damage:diff()} damage.\n{HunterIcon}: Your next Attack costs 0 {energyPrefix:energyIcons(1)}.",
+  
+  "RUBY-CULLING_BLADE.title": "Culling Blade",
+  "RUBY-CULLING_BLADE.description": "Deal {Damage:diff()} damage.\nNext turn, draw {Cards:diff()} {Cards:plural:card|cards}.",
+
+  "RUBY-SLICE_RUBY.title": "Slice",
+  "RUBY-SLICE_RUBY.description": "Deal {Damage:diff()} damage.\nReduce this card's cost to 0 {energyPrefix:energyIcons(1)}.",
+
+  "RUBY-ECHO_SLICE.title": "Echo Slice",
+  "RUBY-ECHO_SLICE.description": "Deal {Damage:diff()} damage.\nCosts 0 {energyPrefix:energyIcons(1)} if you've played a [gold]Hunter[/gold] card this turn.",
+
+  "RUBY-SONIC_RUSH.title": "Sonic Rush",
+  "RUBY-SONIC_RUSH.description": "Deal {Damage:diff()} damage to ALL enemies.\n[gold]Retain[/gold] your hand this turn.",
+
+  "RUBY-CRIMSON_ROSE.title": "Crimson Rose",
+  "RUBY-CRIMSON_ROSE.description": "Deal {Damage:diff()} damage.\nYour next Attack has 100% [gold]Critical Chance[/gold].",
+
+  "RUBY-SUBITO.title": "Subito",
+  "RUBY-SUBITO.description": "[gold]Hunter[/gold]\nDeal {Damage:diff()} damage.\n{HunterIcon}: This Attack has 100% [gold]Critical[/gold] chance.",
+
+  "RUBY-GUILLOTINE.title": "Guillotine",
+  "RUBY-GUILLOTINE.description": "[gold]Hunter[/gold]\nDeal {Damage:diff()} damage.\n{HunterIcon}: If the enemy has less than 50% HP, hit 2 additional times.",
+
+  "RUBY-VITAL_SLICE.title": "Vital Slice",
+  "RUBY-VITAL_SLICE.description": "[gold]Hunter[/gold]\nDeal {Damage:diff()} damage.\n{HunterIcon}: Apply {VulnerablePower:diff()} [gold]Vulnerable[/gold].",
+
+  "RUBY-MOLTO.title": "Molto",
+  "RUBY-MOLTO.description": "Deal {Damage:diff()} damage {HitCount:diff()} times.\nApply [gold]Track[/gold].",
+
+  "RUBY-CYPOD_SHOT.title": "Cypod Shot",
+  "RUBY-CYPOD_SHOT.description": "[gold]Sniper[/gold]\nDeal {Damage:diff()} damage X times to a random enemy.\n{SniperIcon}: Increase X by 1.",
+  
+  "RUBY-SNIPER_SHOT.title": "Sniper Shot",
+  "RUBY-SNIPER_SHOT.description": "[gold]Sniper[/gold]\nDeal {Damage:diff()} damage.\n{SniperIcon}: Your next Skill costs 0 {energyPrefix:energyIcons(1)}.",
+
+  "RUBY-TRACKING_SHOT.title": "Tracking Shot",
+  "RUBY-TRACKING_SHOT.description": "Deal {Damage:diff()} damage to ALL enemies.\nApply [gold]Track[/gold] to ALL enemies.",
+
+  "RUBY-MAGNETIC_BLAST.title": "Magnetic Blast",
+  "RUBY-MAGNETIC_BLAST.description": "[gold]Sniper[/gold]\nDeal {Damage:diff()} damage to ALL enemies.\n{SniperIcon}: Deal {IfUpgraded:show:66|50}% more damage if there is only 1 enemy.",
+  
+  "RUBY-ELECTRIC_BLAST.title": "Electric Blast",
+  "RUBY-ELECTRIC_BLAST.description": "[gold]Sniper[/gold]\nDeal {Damage:diff()} damage.\n{SniperIcon}: Apply {WeakPower:diff()} [gold]Weak[/gold].",
+
+  "RUBY-ICE_BLAST.title": "Ice Blast",
+  "RUBY-ICE_BLAST.description": "[gold]Sniper[/gold]\nDeal {Damage:diff()} damage. \nGain {Block:diff()} [gold]Block[/gold].\n{SniperIcon}: Gain [gold]Block[/gold] another time.",
+
+  "RUBY-FIRE_BLAST.title": "Fire Blast",
+  "RUBY-FIRE_BLAST.description": "[gold]Sniper[/gold]\nDeal {Damage:diff()} damage.\n{SniperIcon}: Apply {VulnerablePower:diff()} [gold]Vulnerable[/gold].",
+
+  "RUBY-ECLIPSE.title": "Eclipse",
+  "RUBY-ECLIPSE.description": "[gold]Enhanced[/gold] [gold]Hunter[/gold] Attacks deal {EclipsePower:diff()} additional damage.",
+
+  "RUBY-MARKSMANSHIP.title": "Marksmanship",
+  "RUBY-MARKSMANSHIP.description": "[gold]Enhanced[/gold] [gold]Sniper[/gold] Attacks deal {MarksmanshipPower:diff()} additional damage.",
+
+  "RUBY-CRITICAL_MASTERY.title": "Critical Mastery",
+  "RUBY-CRITICAL_MASTERY.description": "Increase base [gold]Critical Chance[/gold] by 10%.",
+
+  "RUBY-TACTITIAN.title": "Tactitian",
+  "RUBY-TACTITIAN.description": "At the start of each turn, gain {TactitianPower:diff()} [gold]Crescent Mastery[/gold].",
+
+  "RUBY-HYBRID_WEAPONRY.title": "Hybrid Weaponry",
+  "RUBY-HYBRID_WEAPONRY.description": "At the start of each turn, add a random [gold]Hunter[/gold] or [gold]Sniper[/gold] card to your hand. It gains [gold]Ethereal[/gold].",
+
+  "RUBY-POWDERED_DUST.title": "Powdered Dust",
+  "RUBY-POWDERED_DUST.description": "Gain 2 [gold]Strength[/gold].\nGain additional [gold]Strength[/gold] equal to your current [gold]Crescent Mastery Level[/gold].",
+
+  "RUBY-EXTRASENSORY_PERCEPTION.title": "Extrasensory Perception",
+  "RUBY-EXTRASENSORY_PERCEPTION.description": "Whenever you play an [gold]Enhanced[/gold] [gold]Hunter[/gold] Attack, draw 1 card.",
+  
+  "RUBY-ITS_ALSO_A_GUN.title": "It's Also a Gun",
+  "RUBY-ITS_ALSO_A_GUN.description": "Gain {VigorPower:diff()} [gold]Vigor[/gold]. Your next [gold]Sniper[/gold] Attack is [gold]Enhanced[/gold].\nCosts 0 {energyPrefix:energyIcons(1)} if you've played a [gold]Hunter[/gold] Attack this turn.",
+
+  "RUBY-AURA_REGENERATION.title": "Aura Regeneration",
+  "RUBY-AURA_REGENERATION.description": "Gain {Mastery:diff()} [gold]Crescent Mastery[/gold].\nDraw {Cards:diff()} {Cards:plural:card|cards}.",
+
+  "RUBY-SPEED_DASH.title": "Speed Dash",
+  "RUBY-SPEED_DASH.description": "Gain {Energy:energyIcons()}.\nDraw {Cards:diff()} {Cards:plural:card|cards}.",
+
+  "RUBY-SILVER_EYES.title": "Silver Eyes",
+  "RUBY-SILVER_EYES.description": "[gold]Stun[/gold] and apply [gold]Track[/gold] to {IfUpgraded:show:ALL enemies|an enemy}.\nYour next Attack is [gold]Enhanced[/gold].",
+
+  "RUBY-INFINITE_BULLET.title": "Infinite Bullet",
+  "RUBY-INFINITE_BULLET.description": "Draw cards until you draw a non-Attack card.",
+
+  "RUBY-RED_RIDING_HOOD.title": "Red Riding Hood",
+  "RUBY-RED_RIDING_HOOD.description": "Apply [gold]Track[/gold] to ALL enemies.\nTheir [gold]Track[/gold] cannot be removed for {RedRidingHoodPower:diff()} {RedRidingHoodPower:plural:turn|turns}.",
+
+  "RUBY-RED_DIVIDE.title": "Red Divide",
+  "RUBY-RED_DIVIDE.description": "[gold]Critical[/gold] hits deal {RedDividePower:diff()}% additional damage.",
+  
+  "RUBY-ROSE_THORN.title": "Rose Thorn",
+  "RUBY-ROSE_THORN.description": "Gain {Block:diff()} [gold]Block[/gold].\nGain {RoseThornPower:diff()} [gold]Thorns[/gold] this turn.",
+
+  "RUBY-BEACON_EMBLEM.title": "Beacon Emblem",
+  "RUBY-BEACON_EMBLEM.description": "Gain {Block:diff()} [gold]Block[/gold].\nApply {WeakPower:diff()} [gold]Weak[/gold].",
+
+  "RUBY-WIND_WALK.title": "Wind Walk",
+  "RUBY-WIND_WALK.description": "Gain {Block:diff()} [gold]Block[/gold].\nIf any enemy has [gold]Track[/gold], gain [gold]Block[/gold] again.",
+
+  "RUBY-KEEP_MOVING_FORWARD.title": "Keep Moving Forward",
+  "RUBY-KEEP_MOVING_FORWARD.description": "Gain {Block:diff()} [gold]Block[/gold].\nCosts 0 {energyPrefix:energyIcons(1)} if you've landed a [gold]Critical[/gold] hit this turn.",
+
+  "RUBY-BARRIER.title": "Barrier",
+  "RUBY-BARRIER.description": "Gain {Block:diff()} [gold]Block[/gold].\nGain {Mastery:diff()} [gold]Crescent Mastery[/gold].",
+
+  "RUBY-HARD_LIGHT_DUST.title": "Hard-Light Dust",
+  "RUBY-HARD_LIGHT_DUST.description": "Gain {Block:diff()} [gold]Block[/gold] for each Attack played this turn.",
+
+  "RUBY-AURA_BARRIER.title": "Aura Barrier",
+  "RUBY-AURA_BARRIER.description": "Gain {Block:diff()} [gold]Block[/gold].\n[gold]Block[/gold] is not removed at the start of your next turn.",
+
+  "RUBY-TRI_BLAST.title": "Tri-Blast",
+  "RUBY-TRI_BLAST.description": "[gold]Sniper[/gold]\nDeal {Damage:diff()} damage {HitCount:diff()} times to ALL enemies.\nApply [gold]Track[/gold] to ALL enemies.\n{SniperIcon}: Double the effectiveness of [gold]Track[/gold] for {KillerInstinctPower:diff()} {KillerInstinctPower:plural:turn|turns}."
 }

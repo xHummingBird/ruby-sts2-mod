@@ -3,6 +3,7 @@ using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
+using Ruby.RubyCode.Cards.Common;
 using Ruby.RubyCode.Mechanics;
 
 namespace Ruby.RubyCode.Powers;
@@ -49,5 +50,25 @@ public sealed class CrescentMasteryPower : RubyPower
         }
 
         return bonus;
+    }
+    
+    public override bool TryModifyEnergyCostInCombatLate(
+        CardModel card,
+        decimal originalCost,
+        out decimal modifiedCost)
+    {
+        modifiedCost = originalCost;
+
+        if (card.Owner?.Creature != Owner)
+            return false;
+
+        if (card is not RifleShot rifleShot)
+            return false;
+
+        if (!RubyEnhancementManager.IsEnhanced(rifleShot))
+            return false;
+
+        modifiedCost = 0m;
+        return true;
     }
 }

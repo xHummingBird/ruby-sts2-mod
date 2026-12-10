@@ -28,12 +28,31 @@ public class DustCrystal() : RubyCard(
         HoverTipFactory.FromPower<CrescentMasteryPower>()
     ];
 
-	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
-	{   
-        int currentLevel = Owner.Creature.GetPowerAmount<CrescentMasteryPower>();
-        await PowerCmd.Apply<StrengthPower>(choiceContext, Owner.Creature, currentLevel, Owner.Creature, this);
-        await PowerCmd.Apply<DexterityPower>(choiceContext, Owner.Creature, currentLevel, Owner.Creature, this);
-	}
+    protected override async Task OnPlay(
+        PlayerChoiceContext choiceContext,
+        CardPlay cardPlay)
+    {
+        int currentLevel =
+            Owner.Creature.GetPowerAmount<CrescentMasteryPower>();
+
+        if (currentLevel <= 0)
+            return;
+
+        await PowerCmd.Apply<DustCrystalStrengthPower>(
+            choiceContext,
+            Owner.Creature,
+            currentLevel,
+            Owner.Creature,
+            this);
+
+        await PowerCmd.Apply<DustCrystalDexterityPower>(
+            choiceContext,
+            Owner.Creature,
+            currentLevel,
+            Owner.Creature,
+            this);
+    }
+
     protected override void OnUpgrade()
     {
         EnergyCost.UpgradeBy(-1);

@@ -23,6 +23,11 @@ public class QuickReload() : RubyCard(
     TargetType.Self
 )
 {
+    protected override bool ShouldGlowGoldInternal =>
+        CombatManager.Instance.History.CardPlaysStarted
+            .Count(e =>
+                e.HappenedThisTurn(CombatState) &&
+                e.CardPlay.Player == Owner) == 0;
     protected override IEnumerable<DynamicVar> CanonicalVars => [new EnergyVar(1)];
 
     public override IEnumerable<CardKeyword> CanonicalKeywords => 

@@ -8,6 +8,7 @@ using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
+using Ruby.RubyCode.Cards.Rare;
 
 namespace Ruby.RubyCode.Powers;
 
@@ -32,8 +33,12 @@ public sealed class TrackPower : RubyPower
             return;
         }
 
-        if (Amount >= finalThreshold && !(command.CardPlay?.Card is ISniperCard))
+        if (Amount >= finalThreshold &&
+            !(command.CardPlay?.Card is ISniperCard) &&
+            !Owner.HasPower<RedRidingHoodPower>())
+        {
             await PowerCmd.Remove(this);
+        }
     }
 
     public override decimal ModifyDamageMultiplicative(
@@ -54,11 +59,17 @@ public sealed class TrackPower : RubyPower
             TrackThreshold +
             Owner.GetPowerAmount<CrescendoPower>();
 
+        // Killer Instinct doubles Track's damage bonus.
         decimal trackBonus =
             0.1m * Math.Min(Amount, finalThreshold);
 
-        // Killer Instinct doubles Track's damage bonus.
         if (dealer?.HasPower<KillerInstinctPower>() == true)
+        {
+            trackBonus *= 2m;
+        }
+
+        if (cardSource is BuzzsawBlast buzzsaw &&
+            RubyEnhancementManager.IsEnhanced(buzzsaw))
         {
             trackBonus *= 2m;
         }

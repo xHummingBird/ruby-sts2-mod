@@ -21,7 +21,7 @@ public sealed class RubyConfig : SimpleModConfig
 
     public static bool EnableCustomVictoryMusic { get; set; } = true;
 
-    public static bool EnableCustomGameOverMusic { get; set; } = true;
+    public static bool EnableVoice { get; set; } = true;
     
     [ConfigSection("OST")]
     public static OstLanguage Ost { get; set; } = OstLanguage.English;

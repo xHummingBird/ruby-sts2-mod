@@ -189,20 +189,26 @@ public static class AudioHelper
 
     private static void PlayRandom(string[] pool)
     {
+        if (!RubyConfig.EnableVoice)
+            return;
+        
         if (pool.Length == 0)
             return;
-
+        
         string fileName =
             pool[rng.Next(pool.Length)];
 
         string path =
             $"res://Ruby/sounds/{GetLanguageFolder()}/{fileName}";
 
-        SfxCmd.Play(path, 0.6f);
+        SfxCmd.Play(path, 0.4f);
     }
     
-    public static void PlayCustom(string fileName, float volume = 0.6f)
+    public static void PlayCustom(string fileName, float volume = 0.4f)
     {
+        if (!RubyConfig.EnableVoice)
+            return;
+        
         string path =
             $"res://Ruby/sounds/{GetLanguageFolder()}/{fileName}";
 

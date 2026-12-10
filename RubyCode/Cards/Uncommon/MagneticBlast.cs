@@ -103,7 +103,7 @@ public class MagneticBlast() : RubyCard(
             }
 
             await DamageCmd.Attack(
-                    DynamicVars.Damage.BaseValue)
+                    DynamicVars.CalculatedDamage.BaseValue)
                 .FromCard(this, play)
                 .TargetingAllOpponents(CombatState)
                 .WithNoAttackerAnim()
@@ -123,7 +123,7 @@ public class MagneticBlast() : RubyCard(
         else
         {
             await DamageCmd.Attack(
-                    DynamicVars.Damage.BaseValue)
+                    DynamicVars.CalculatedDamage.BaseValue)
                 .FromCard(this, play)
                 .TargetingAllOpponents(CombatState)
                 .Execute(choiceContext);

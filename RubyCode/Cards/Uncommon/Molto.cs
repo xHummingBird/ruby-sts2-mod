@@ -26,8 +26,8 @@ public class Molto() : RubyCard(
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new DamageVar(3m, ValueProp.Move),
-        new HitCountVar(4)
+        new DamageVar(6m, ValueProp.Move),
+        new HitCountVar(2)
     ];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
@@ -235,6 +235,6 @@ public class Molto() : RubyCard(
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(1m);
+        DynamicVars.Damage.UpgradeValueBy(2m);
     }
 }

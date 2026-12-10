@@ -5,7 +5,7 @@ using Ruby.RubyCode.Relics;
 
 namespace Ruby.RubyCode.Powers;
 
-public class TactitianPower : RubyPower
+public class TacticianPower : RubyPower
 {
     public override PowerType Type => PowerType.Buff;
 

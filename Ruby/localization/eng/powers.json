@@ -75,9 +75,9 @@
   "RUBY-MARKSMANSHIP_POWER.description": "[gold]Enhanced[/gold] [gold]Sniper[/gold] Attacks deal additional damage.",
   "RUBY-MARKSMANSHIP_POWER.smartDescription": "[gold]Enhanced[/gold] [gold]Sniper[/gold] Attacks deal {Amount} additional damage.",
 
-  "RUBY-TACTITIAN_POWER.title": "Tactitian",
-  "RUBY-TACTITIAN_POWER.description": "At the start of each turn, gain [gold]Crescent Mastery[/gold].",
-  "RUBY-TACTITIAN_POWER.smartDescription": "At the start of each turn, gain {Amount} [gold]Crescent Mastery[/gold].",
+  "RUBY-TACTICIAN_POWER.title": "Tactician",
+  "RUBY-TACTICIAN_POWER.description": "At the start of each turn, gain [gold]Crescent Mastery[/gold].",
+  "RUBY-TACTICIAN_POWER.smartDescription": "At the start of each turn, gain {Amount} [gold]Crescent Mastery[/gold].",
 
   "RUBY-HYBRID_WEAPONRY_POWER.title": "Hybrid Weaponry",
   "RUBY-HYBRID_WEAPONRY_POWER.description": "At the start of each turn, add random [gold]Hunter[/gold] or [gold]Sniper[/gold] cards to your hand. They gain [gold]Ethereal[/gold].",

@@ -7,7 +7,7 @@ using Ruby.RubyCode.Powers;
 
 namespace Ruby.RubyCode.Cards.Uncommon;
 
-public class Tactitian() : RubyCard(
+public class Tactician() : RubyCard(
     1,
     CardType.Power,
     CardRarity.Uncommon,
@@ -15,14 +15,14 @@ public class Tactitian() : RubyCard(
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new PowerVar<TactitianPower>(5)
+        new PowerVar<TacticianPower>(5)
     ];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay cardPlay)
     {
-        await PowerCmd.Apply<TactitianPower>(
+        await PowerCmd.Apply<TacticianPower>(
             choiceContext,
             Owner.Creature,
             DynamicVars["TactitianPower"].BaseValue,

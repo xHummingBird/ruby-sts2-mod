@@ -54,10 +54,10 @@ tracks/1/path = NodePath(".:frame")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [0, 1, 2, 3]
+"values": [0]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_qe8jq"]
@@ -71,13 +71,13 @@ script = ExtResource("1_s1ocr")
 metadata/_edit_horizontal_guides_ = [-254.0, 95.0, -356.0, 140.0]
 
 [node name="Shadow" type="Sprite2D" parent="."]
-position = Vector2(-11.029353, 137.36363)
+position = Vector2(-11.029353, 73.36363)
 rotation = -3.1415925
 scale = Vector2(2.1074963, -1.7833107)
 texture = ExtResource("2_8umlt")
 
 [node name="Visuals" type="Sprite2D" parent="."]
-position = Vector2(-35, -103)
+position = Vector2(-35, -167)
 scale = Vector2(-1, 1)
 texture = ExtResource("2_gqyvu")
 

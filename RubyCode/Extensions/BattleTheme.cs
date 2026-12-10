@@ -21,8 +21,8 @@ public static class BattleTheme
     // ============================================================
 
     private const float EnglishMusicVolume = -10f;
-    private const float JapaneseMusicVolume = -8f;
-    private const float FanfareVolume = -10f;
+    private const float JapaneseMusicVolume = -9f;
+    private const float FanfareVolume = -11f;
 
     private static bool _vanillaMusicMuted;
     private static float _savedMusicBusVolume = 1f;

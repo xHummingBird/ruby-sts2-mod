@@ -198,10 +198,10 @@ public static class AudioHelper
         string path =
             $"res://Ruby/sounds/{GetLanguageFolder()}/{fileName}";
 
-        SfxCmd.Play(path, 0.7f);
+        SfxCmd.Play(path, 0.6f);
     }
     
-    public static void PlayCustom(string fileName, float volume = 0.7f)
+    public static void PlayCustom(string fileName, float volume = 0.6f)
     {
         string path =
             $"res://Ruby/sounds/{GetLanguageFolder()}/{fileName}";

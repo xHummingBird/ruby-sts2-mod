@@ -150,7 +150,7 @@
   "RUBY-TRACKING_SHOT.description": "Deal {Damage:diff()} damage to ALL enemies.\nApply [gold]Track[/gold] to ALL enemies.",
 
   "RUBY-MAGNETIC_BLAST.title": "Magnetic Blast",
-  "RUBY-MAGNETIC_BLAST.description": "[gold]Sniper[/gold]\nDeal {Damage:diff()} damage to ALL enemies.\n{SniperIcon}: Deal {IfUpgraded:show:66|50}% more damage if there is only 1 enemy.",
+  "RUBY-MAGNETIC_BLAST.description": "[gold]Sniper[/gold]\nDeal {CalculatedDamage:diff()} damage to ALL enemies.\n{SniperIcon}: Deal {IfUpgraded:show:66|50}% more damage if there is only 1 enemy.",
   
   "RUBY-ELECTRIC_BLAST.title": "Electric Blast",
   "RUBY-ELECTRIC_BLAST.description": "[gold]Sniper[/gold]\nDeal {Damage:diff()} damage.\n{SniperIcon}: Apply {WeakPower:diff()} [gold]Weak[/gold].",
@@ -206,7 +206,7 @@
   "RUBY-ROSE_THORN.title": "Rose Thorn",
   "RUBY-ROSE_THORN.description": "Gain {Block:diff()} [gold]Block[/gold].\nGain {RoseThornPower:diff()} [gold]Thorns[/gold] this turn.",
 
-  "RUBY-BEACON_EMBLEM.title": "Beacon Emblem",
+  "RUBY-BEACON_EMBLEM.title": "Riposte",
   "RUBY-BEACON_EMBLEM.description": "Gain {Block:diff()} [gold]Block[/gold].\nApply {WeakPower:diff()} [gold]Weak[/gold].",
 
   "RUBY-WIND_WALK.title": "Wind Walk",
@@ -225,5 +225,11 @@
   "RUBY-AURA_BARRIER.description": "Gain {Block:diff()} [gold]Block[/gold].\n[gold]Block[/gold] is not removed at the start of your next turn.",
 
   "RUBY-TRI_BLAST.title": "Tri-Blast",
-  "RUBY-TRI_BLAST.description": "[gold]Sniper[/gold]\nDeal {Damage:diff()} damage {HitCount:diff()} times to ALL enemies.\nApply [gold]Track[/gold] to ALL enemies.\n{SniperIcon}: Double the effectiveness of [gold]Track[/gold] for {KillerInstinctPower:diff()} {KillerInstinctPower:plural:turn|turns}."
+  "RUBY-TRI_BLAST.description": "[gold]Sniper[/gold]\nDeal {Damage:diff()} damage {HitCount:diff()} times to ALL enemies.\nApply [gold]Track[/gold] to ALL enemies.\n{SniperIcon}: Double the effectiveness of [gold]Track[/gold] for {KillerInstinctPower:diff()} {KillerInstinctPower:plural:turn|turns}.",
+
+  "RUBY-CORKSCREW_SLICE.title": "Corkscrew Slice",
+  "RUBY-CORKSCREW_SLICE.description": "[gold]Hunter[/gold]\nDeal {Damage:diff()} damage.\n{HunterIcon}: If this Attack lands a [gold]Critical[/gold] hit, gain {Energy:energyIcons()}.",
+
+  "RUBY-PETAL_BURST.title": "Petal Burst",
+  "RUBY-PETAL_BURST.description": "Deal {CalculatedDamage:diff()} damage.\nDeal {ExtraDamage:diff()} additional damage for each [gold]Hunter[/gold] Attack played this combat."
 }

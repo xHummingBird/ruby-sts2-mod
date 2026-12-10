@@ -13,27 +13,14 @@ public static class RubyEnhancementManager
         if (creature == null)
             return false;
 
-        // Charged Blossom enhances all Attacks.
-        if (card.Type == CardType.Attack &&
-            creature.HasPower<ChargedBlossomPower>())
-            return true;
-
-        // Crescent Mastery Level 5 enhances both archetypes.
-        if (creature.GetPower<CrescentMasteryPower>()
-            is { Amount: >= 5 })
-        {
-            return card is IHunterCard ||
-                   card is ISniperCard;
-        }
-
-        // Hunter enhancement.
         if (card is IHunterCard &&
-            creature.HasPower<HunterPower>())
+            (creature.HasPower<HunterPower>() ||
+             creature.HasPower<ChargedBlossomPower>()))
             return true;
 
-        // Sniper enhancement.
         if (card is ISniperCard &&
-            creature.HasPower<SniperPower>())
+            (creature.HasPower<SniperPower>() ||
+             creature.HasPower<ChargedBlossomPower>()))
             return true;
 
         return false;

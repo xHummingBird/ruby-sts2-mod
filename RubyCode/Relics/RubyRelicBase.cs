@@ -218,7 +218,7 @@ public abstract class RubyRelicBase : RubyRelic
         CriticalHitsThisTurn = 0;
         EnhancementsThisTurn = 0;
 
-        if (!Owner.Creature.HasPower<HunterPower>() && Owner.Creature.GetPowerAmount<CrescentMasteryPower>() < 5)
+        if (!Owner.Creature.HasPower<HunterPower>())
         {
             await PowerCmd.Apply<HunterPower>(
                 new ThrowingPlayerChoiceContext(),
@@ -350,8 +350,11 @@ public abstract class RubyRelicBase : RubyRelic
         if (!props.IsPoweredAttack())
             return 1m;
         
-        if (cardSource is LunarEdge && (dealer.HasPower<HunterPower>() || dealer.GetPowerAmount<CrescentMasteryPower>() >= 5))
+        if (cardSource is LunarEdge lunarEdge &&
+            RubyEnhancementManager.IsEnhanced(lunarEdge))
+        {
             critMultiplier += 0.25m;
+        }
 
         if (cardSource is RedReaper)
             critMultiplier += 0.5m;
@@ -455,16 +458,13 @@ public abstract class RubyRelicBase : RubyRelic
         bool hasChargedBlossom =
             Owner.Creature.HasPower<ChargedBlossomPower>();
 
-        bool alwaysEnhanced =
-            Owner.Creature.GetPowerAmount<CrescentMasteryPower>() >= 5;
-
         bool hunterEnhanced =
             isHunterCard &&
-            (hasHunter || hasChargedBlossom || alwaysEnhanced);
+            (hasHunter || hasChargedBlossom);
 
         bool sniperEnhanced =
             isSniperCard &&
-            (hasSniper || hasChargedBlossom || alwaysEnhanced);
+            (hasSniper || hasChargedBlossom);
 
         bool wasEnhanced =
             hunterEnhanced || sniperEnhanced;
@@ -573,7 +573,7 @@ public abstract class RubyRelicBase : RubyRelic
                 await PowerCmd.Remove(sniper);
         }
         
-        else if (!hasSniper && isSniperCard && !alwaysEnhanced)
+        else if (!hasSniper && isSniperCard)
             await PowerCmd.Apply<SniperPower>(choiceContext, Owner.Creature, 1, Owner.Creature, cardPlay.Card, true);
     }
 }

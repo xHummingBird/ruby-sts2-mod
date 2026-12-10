@@ -3,6 +3,7 @@ using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
+using Ruby.RubyCode.Cards;
 using Ruby.RubyCode.Cards.Common;
 using Ruby.RubyCode.Mechanics;
 
@@ -12,7 +13,8 @@ public sealed class CrescentMasteryPower : RubyPower
 {
     public override PowerType Type => PowerType.Buff;
 
-    public override PowerStackType StackType => PowerStackType.Counter;
+    public override PowerStackType StackType =>
+        PowerStackType.Counter;
 
     public override decimal ModifyDamageAdditive(
         Creature? target,
@@ -22,32 +24,32 @@ public sealed class CrescentMasteryPower : RubyPower
         CardModel? cardSource,
         CardPlay? cardPlay)
     {
-        if (base.Owner != dealer)
+        if (Owner != dealer)
             return 0m;
 
         if (!props.IsPoweredAttack())
             return 0m;
 
+        if (cardSource?.Type != CardType.Attack)
+            return 0m;
+
         decimal bonus = 0m;
 
-        // Level 1: All Attack cards deal +1 damage.
-        if (Amount >= 1 && cardSource?.Type == CardType.Attack)
+        bool enhanced =
+            cardSource is RubyCard rubyCard &&
+            RubyEnhancementManager.IsEnhanced(rubyCard);
+
+        // Level 1: Enhanced Attacks deal +1 damage.
+        if (Amount >= 1 && enhanced)
             bonus += 1m;
 
-        // Level 2: Enhanced Hunter/Sniper cards deal +2 damage.
-        if (Amount >= 2 && cardSource != null)
-        {
-            bool hunterEnhanced =
-                cardSource is IHunterCard &&
-                (base.Owner.HasPower<HunterPower>() || Amount >= 5);
+        // Level 2: All Attacks deal +1 damage.
+        if (Amount >= 2)
+            bonus += 1m;
 
-            bool sniperEnhanced =
-                cardSource is ISniperCard &&
-                (base.Owner.HasPower<SniperPower>() || Amount >= 5);
-
-            if (hunterEnhanced || sniperEnhanced)
-                bonus += 2m;
-        }
+        // Level 5: Enhanced Attacks deal +2 additional damage.
+        if (Amount >= 5 && enhanced)
+            bonus += 2m;
 
         return bonus;
     }

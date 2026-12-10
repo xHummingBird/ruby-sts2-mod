@@ -1,0 +1,89 @@
+[gd_scene load_steps=7 format=3 uid="uid://6d8u4vco08ol"]
+
+[ext_resource type="Script" uid="uid://pheg6jd0hmcd" path="res://RubyCode/Nodes/RubyNMerchantCharacter.cs" id="1_s1ocr"]
+[ext_resource type="Texture2D" uid="uid://ecw07bijf5pp" path="res://Ruby/images/spritesheets/shadow.png" id="2_8umlt"]
+[ext_resource type="Texture2D" uid="uid://diiquw0qoxgn7" path="res://Ruby/images/spritesheets/shop.png" id="2_gqyvu"]
+
+[sub_resource type="Animation" id="Animation_ebjc6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_gqyvu")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_xu5ug"]
+resource_name = "merchant"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_gqyvu")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qe8jq"]
+_data = {
+&"RESET": SubResource("Animation_ebjc6"),
+&"merchant": SubResource("Animation_xu5ug")
+}
+
+[node name="RubyMerchant" type="Node2D"]
+script = ExtResource("1_s1ocr")
+metadata/_edit_horizontal_guides_ = [-254.0, 95.0, -356.0, 140.0]
+
+[node name="Shadow" type="Sprite2D" parent="."]
+position = Vector2(-11.029353, 137.36363)
+rotation = -3.1415925
+scale = Vector2(2.1074963, -1.7833107)
+texture = ExtResource("2_8umlt")
+
+[node name="Visuals" type="Sprite2D" parent="."]
+position = Vector2(-35, -103)
+scale = Vector2(-1, 1)
+texture = ExtResource("2_gqyvu")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("../Visuals")
+libraries = {
+&"": SubResource("AnimationLibrary_qe8jq")
+}
+autoplay = "merchant"

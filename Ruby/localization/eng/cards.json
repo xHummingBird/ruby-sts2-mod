@@ -77,8 +77,8 @@
   "RUBY-BALLISTIC_RECOIL.title": "Ballistic Recoil",
   "RUBY-BALLISTIC_RECOIL.description": "Your next Attack has 100% [gold]Critical Chance[/gold].",
 
-  "RUBY-HYPER_BALLISTIC.title": "Hyperballistic",
-  "RUBY-HYPER_BALLISTIC.description": "[gold]Sniper[/gold] cards gain [gold]Retain[/gold].\n[gold]Enhanced[/gold] [gold]Sniper[/gold] Attacks grant 3 additional [gold]Mastery[/gold].",
+  "RUBY-HYPERBALLISTIC.title": "Hyperballistic",
+  "RUBY-HYPERBALLISTIC.description": "[gold]Enhanced[/gold] [gold]Sniper[/gold] Attacks grant 3 additional [gold]Mastery[/gold].",
 
   "RUBY-RED_REAPER.title": "Red Reaper",
   "RUBY-RED_REAPER.description": "[gold]Hunter[/gold]\nDeal {Damage:diff()} damage. \nDeals 50% additional [gold]Critical[/gold] damage.\n{HunterIcon}: This Attack has +50% [gold]Critical Chance[/gold].",

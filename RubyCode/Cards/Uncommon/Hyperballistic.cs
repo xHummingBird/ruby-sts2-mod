@@ -8,7 +8,7 @@ using Ruby.RubyCode.Powers;
 
 namespace Ruby.RubyCode.Cards.Uncommon;
 
-public class HyperBallistic() : RubyCard(
+public class Hyperballistic() : RubyCard(
     2,
     CardType.Power,
     CardRarity.Uncommon,
@@ -23,7 +23,7 @@ public class HyperBallistic() : RubyCard(
         PlayerChoiceContext choiceContext,
         CardPlay cardPlay)
     {
-        await PowerCmd.Apply<HyperBallisticPower>(
+        await PowerCmd.Apply<HyperballisticPower>(
             choiceContext,
             Owner.Creature,
             3,

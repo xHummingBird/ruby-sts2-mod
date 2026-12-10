@@ -63,9 +63,9 @@
   "RUBY-KILLER_INSTINCT_POWER.description": "Doubles the effectiveness of [gold]Track[/gold].",
   "RUBY-KILLER_INSTINCT_POWER.smartDescription": "Double the effectiveness of [gold]Track[/gold] for {Amount} {Amount:plural:turn|turns}.",
 
-  "RUBY-HYPER_BALLISTIC_POWER.title": "Hyperballistic",
-  "RUBY-HYPER_BALLISTIC_POWER.description": "[gold]Sniper[/gold] cards gain [gold]Retain[/gold].\n[gold]Enhanced[/gold] [gold]Sniper[/gold] Attacks grant 3 additional [gold]Mastery[/gold].",
-  "RUBY-HYPER_BALLISTIC_POWER.smartDescription": "[gold]Sniper[/gold] cards gain [gold]Retain[/gold].\n[gold]Enhanced[/gold] [gold]Sniper[/gold] Attacks grant {Amount} additional [gold]Mastery[/gold].",
+  "RUBY-HYPERBALLISTIC_POWER.title": "Hyperballistic",
+  "RUBY-HYPERBALLISTIC_POWER.description": "[gold]Enhanced[/gold] [gold]Sniper[/gold] Attacks grant 3 additional [gold]Mastery[/gold].",
+  "RUBY-HYPERBALLISTIC_POWER.smartDescription": "[gold]Enhanced[/gold] [gold]Sniper[/gold] Attacks grant {Amount} additional [gold]Mastery[/gold].",
 
   "RUBY-ECLIPSE_POWER.title": "Eclipse",
   "RUBY-ECLIPSE_POWER.description": "[gold]Enhanced[/gold] [gold]Hunter[/gold] Attacks deal additional damage.",

@@ -37,7 +37,7 @@ public partial class CriticalDisplay : Control
         new(1f, 12f);
 
     private static readonly Vector2 HoverTipOffset =
-        new(0f, -450f);
+        new(-10f, -370f);
 
     // =========================================================================
     // TEXTURE

@@ -116,6 +116,11 @@ public class Ruby : PlaceholderCharacterModel
 
     public override string CustomMapMarkerPath =>
         "map_marker_ruby.png".CharacterUiPath();
+    
+    public override string CustomRestSiteAnimPath =>
+        "res://Ruby/scenes/ruby_rest_site.tscn";
+    public override string CustomMerchantAnimPath =>
+        "res://Ruby/scenes/ruby_merchant.tscn";
 
     public override string CharacterSelectSfx =>
         RubyConfig.Voice switch
@@ -577,7 +582,9 @@ public class Ruby : PlaceholderCharacterModel
             {
                 return;
             }
-
+            
+            BattleTheme.Stop();
+            
             var animation =
                 character.PlayAnimation(
                     __instance.Entity,

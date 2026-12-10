@@ -59,6 +59,6 @@ protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay
     
     protected override void OnUpgrade()
     {
-        DynamicVars.CalculationBase.UpgradeValueBy(3m);
+        DynamicVars.Damage.UpgradeValueBy(3m);
     }
 }

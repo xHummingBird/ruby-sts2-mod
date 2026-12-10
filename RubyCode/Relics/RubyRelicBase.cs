@@ -60,7 +60,7 @@ public abstract class RubyRelicBase : RubyRelic
         new DynamicVar("MasteryPerCrit", MasteryPerCrit)
     ];
 
-    private const decimal CriticalDamageMultiplier = 1.5m;
+    private const decimal CriticalDamageMultiplier = 1.25m;
     private const int BaseCritChance = 10;
     private const int CritChancePerStack = 10;
 
@@ -484,7 +484,7 @@ public abstract class RubyRelicBase : RubyRelic
 
         if (isSniperCard && sniperEnhanced)
         {  
-            var bonusMastery = Owner.Creature.GetPowerAmount<HyperBallisticPower>();
+            var bonusMastery = Owner.Creature.GetPowerAmount<HyperballisticPower>();
             masteryGain += MasteryPerAttack;
             masteryGain += bonusMastery;
         }

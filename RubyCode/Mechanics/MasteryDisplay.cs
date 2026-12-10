@@ -36,7 +36,7 @@ public partial class MasteryDisplay : Control
         new(1f, 10f);
 
     private static readonly Vector2 HoverTipOffset =
-        new(0f, -450f);
+        new(-10f, -550f);
 
     // =========================================================================
     // TEXTURE

@@ -25,7 +25,7 @@ public sealed class TrackPower : RubyPower
         if (command.TargetSide != Owner.Side || command.Attacker?.Side == Owner.Side)
             return;
 
-        var finalThreshold = TrackThreshold + Owner.GetPowerAmount<CrescendoPower>() + (Owner.Player.GetRelic<RedCrescent>() != null ? 1 : 0);;
+        var finalThreshold = TrackThreshold + command.Attacker.GetPowerAmount<CrescendoPower>() + (command.Attacker.Player.GetRelic<RedCrescent>() != null ? 1 : 0);
 
         if (Amount < finalThreshold)
         {
@@ -49,25 +49,27 @@ public sealed class TrackPower : RubyPower
         CardModel? cardSource,
         CardPlay? cardPlay)
     {
-        if (target != Owner)
+        if (Owner == null || target == null || target != Owner)
             return 1m;
 
-        if (!props.IsPoweredAttack())
+        if (dealer == null || !props.IsPoweredAttack())
             return 1m;
 
         var finalThreshold =
             TrackThreshold +
-            Owner.GetPowerAmount<CrescendoPower>() + (Owner.Player.GetRelic<RedCrescent>() != null ? 1 : 0);;
+            dealer.GetPowerAmount<CrescendoPower>() +
+            (dealer.Player?.GetRelic<RedCrescent>() != null ? 1 : 0);
 
-        // Killer Instinct doubles Track's damage bonus.
         decimal trackBonus =
             0.1m * Math.Min(Amount, finalThreshold);
 
-        if (dealer?.HasPower<KillerInstinctPower>() == true)
+        // Killer Instinct doubles Track's damage bonus.
+        if (dealer.HasPower<KillerInstinctPower>())
         {
             trackBonus *= 2m;
         }
 
+        // Enhanced Buzzsaw Blast doubles it again.
         if (cardSource is BuzzsawBlast buzzsaw &&
             RubyEnhancementManager.IsEnhanced(buzzsaw))
         {

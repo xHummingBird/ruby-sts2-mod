@@ -583,8 +583,6 @@ public class Ruby : PlaceholderCharacterModel
                 return;
             }
             
-            BattleTheme.Stop();
-            
             var animation =
                 character.PlayAnimation(
                     __instance.Entity,

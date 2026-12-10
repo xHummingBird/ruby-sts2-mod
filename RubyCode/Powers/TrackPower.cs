@@ -22,6 +22,9 @@ public sealed class TrackPower : RubyPower
 
     public override async Task AfterAttack(PlayerChoiceContext choiceContext, AttackCommand command)
     {
+        if (command.CardPlay?.Target != Owner)
+            return;
+        
         if (command.TargetSide != Owner.Side || command.Attacker?.Side == Owner.Side)
             return;
 

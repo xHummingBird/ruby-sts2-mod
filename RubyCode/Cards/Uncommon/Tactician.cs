@@ -25,7 +25,7 @@ public class Tactician() : RubyCard(
         await PowerCmd.Apply<TacticianPower>(
             choiceContext,
             Owner.Creature,
-            DynamicVars["TactitianPower"].BaseValue,
+            DynamicVars["TacticianPower"].BaseValue,
             Owner.Creature,
             this);
     }

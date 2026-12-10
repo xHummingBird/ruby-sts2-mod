@@ -171,7 +171,7 @@
   "RUBY-CRITICAL_MASTERY.description": "Increase base [gold]Critical Chance[/gold] by 10%.",
 
   "RUBY-TACTICIAN.title": "Tactician",
-  "RUBY-TACTICIAN.description": "At the start of each turn, gain {TactitianPower:diff()} [gold]Crescent Mastery[/gold].",
+  "RUBY-TACTICIAN.description": "At the start of each turn, gain {TacticianPower:diff()} [gold]Crescent Mastery[/gold].",
 
   "RUBY-HYBRID_WEAPONRY.title": "Hybrid Weaponry",
   "RUBY-HYBRID_WEAPONRY.description": "At the start of each turn, add a random [gold]Hunter[/gold] or [gold]Sniper[/gold] card to your hand. It gains [gold]Ethereal[/gold].",

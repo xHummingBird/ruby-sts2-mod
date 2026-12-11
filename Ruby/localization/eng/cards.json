@@ -48,13 +48,13 @@
   "RUBY-DUSKFALL.description": "Next turn, all your Attacks have 100% [gold]Critical Chance[/gold].",
 
   "RUBY-HUNTERS_EYE.title": "Hunter's Eye",
-  "RUBY-HUNTERS_EYE.description": "Apply 1 [gold]Track[/gold] to ALL enemies.",
+  "RUBY-HUNTERS_EYE.description": "Apply [gold]Track[/gold] to ALL enemies.",
 
   "RUBY-RECOVERY.title": "Recovery",
   "RUBY-RECOVERY.description": "Gain {Block:diff()} [gold]Block[/gold].\nIf you played a [gold]Sniper[/gold] card this turn, gain {Block:diff()} [gold]Block[/gold] next turn.",
 
   "RUBY-QUICK_WITTED.title": "Quick-witted",
-  "RUBY-QUICK_WITTED.description": "Gain {Block:diff()} [gold]Block[/gold].\nApply 1 [gold]Track[/gold] to an enemy.",
+  "RUBY-QUICK_WITTED.description": "Gain {Block:diff()} [gold]Block[/gold].\nApply [gold]Track[/gold] to an enemy.",
 
   "RUBY-DECISIVE_LEADERSHIP.title": "Decisive Leadership",
   "RUBY-DECISIVE_LEADERSHIP.description": "Gain {Block:diff()} [gold]Block[/gold].\nDraw {Cards:diff()} {Cards:plural:card|cards}.",

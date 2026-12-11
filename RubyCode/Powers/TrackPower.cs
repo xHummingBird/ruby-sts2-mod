@@ -20,24 +20,43 @@ public sealed class TrackPower : RubyPower
 
     public override PowerStackType StackType => PowerStackType.Counter;
 
-    public override async Task AfterAttack(PlayerChoiceContext choiceContext, AttackCommand command)
+    public override async Task AfterAttack(
+        PlayerChoiceContext choiceContext,
+        AttackCommand command)
     {
-        if (command.CardPlay?.Target != Owner)
-            return;
-        
-        if (command.TargetSide != Owner.Side || command.Attacker?.Side == Owner.Side)
+        if (command.Attacker == null ||
+            command.TargetSide != Owner.Side ||
+            command.Attacker.Side == Owner.Side)
             return;
 
-        var finalThreshold = TrackThreshold + command.Attacker.GetPowerAmount<CrescendoPower>() + (command.Attacker.Player.GetRelic<RedCrescent>() != null ? 1 : 0);
+        CardModel? card = command.CardPlay?.Card;
+
+        bool targetsAll =
+            card?.TargetType == TargetType.AllEnemies;
+
+        if (!targetsAll && command.CardPlay?.Target != Owner)
+            return;
+
+        var attacker = command.Attacker;
+
+        int finalThreshold =
+            TrackThreshold +
+            attacker.GetPowerAmount<CrescendoPower>() +
+            (attacker.Player?.GetRelic<RedCrescent>() != null ? 1 : 0);
 
         if (Amount < finalThreshold)
         {
-            await PowerCmd.ModifyAmount(choiceContext, this, 1, command.Attacker, command.CardPlay?.Card);
+            await PowerCmd.ModifyAmount(
+                choiceContext,
+                this,
+                1,
+                attacker,
+                card);
+
             return;
         }
 
-        if (Amount >= finalThreshold &&
-            !(command.CardPlay?.Card is ISniperCard) &&
+        if (card is not ISniperCard &&
             !Owner.HasPower<RedRidingHoodPower>())
         {
             await PowerCmd.Remove(this);

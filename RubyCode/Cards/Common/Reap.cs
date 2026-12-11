@@ -203,7 +203,11 @@ public class Reap() : RubyCard(
         {
             CardCmd.Upgrade(randomAttack);
         }
-
+        
+        if (Owner.Creature.HasPower<SniperPower>())
+            await PowerCmd.Remove<SniperPower>(Owner.Creature);
+        if (Owner.Creature.HasPower<HunterPower>())
+            await PowerCmd.Remove<HunterPower>(Owner.Creature);
         await CardCmd.AutoPlay(
             choiceContext,
             randomAttack,

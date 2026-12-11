@@ -28,6 +28,8 @@ public abstract class RubyRelicBase : RubyRelic
     [SavedProperty]
     public int StoredMastery { get; internal set; }
     
+    private readonly Dictionary<CardPlay, bool> _reapEnhancements = new();
+    
     public event Action? MasteryChanged;
     public event Action? CriticalChanged;
 
@@ -251,8 +253,6 @@ public abstract class RubyRelicBase : RubyRelic
             critChance += 50;
         }
         
-        
-
         critChance =
             Math.Clamp(critChance, 0, 100);
 
@@ -332,6 +332,34 @@ public abstract class RubyRelicBase : RubyRelic
         }
 
         _CritActivated = false;
+    }
+    
+    public override Task AfterDamageReceived(
+        PlayerChoiceContext choiceContext,
+        Creature target,
+        DamageResult result,
+        ValueProp props,
+        Creature? dealer,
+        CardModel? cardSource)
+    {
+        if (!_CritActivated)
+            return Task.CompletedTask;
+
+        if (dealer != Owner.Creature)
+            return Task.CompletedTask;
+
+        if (!props.IsPoweredAttack())
+            return Task.CompletedTask;
+
+        if (Owner.Character is not Character.Ruby ruby)
+            return Task.CompletedTask;
+
+        ruby.PlayVfxOnTarget(
+            target,
+            "res://Ruby/scenes/vfx.tscn",
+            "critical_hit");
+
+        return Task.CompletedTask;
     }
 
     public override decimal ModifyDamageMultiplicative(
@@ -430,6 +458,20 @@ public abstract class RubyRelicBase : RubyRelic
                 null);
         }
     }
+
+    public override Task BeforeCardPlayed(CardPlay cardPlay)
+    {
+        if (cardPlay.Card.Owner != Owner)
+            return Task.CompletedTask;
+
+        if (cardPlay.Card is not Reap reap)
+            return Task.CompletedTask;
+
+        _reapEnhancements[cardPlay] =
+            RubyEnhancementManager.IsEnhanced(reap);
+
+        return Task.CompletedTask;
+    }
     
     public override async Task AfterCardPlayed(
         PlayerChoiceContext choiceContext,
@@ -459,8 +501,12 @@ public abstract class RubyRelicBase : RubyRelic
             Owner.Creature.HasPower<ChargedBlossomPower>();
 
         bool hunterEnhanced =
-            isHunterCard &&
-            (hasHunter || hasChargedBlossom);
+            card is Reap
+                ? _reapEnhancements.TryGetValue(
+                    cardPlay, out bool reapEnhanced) && reapEnhanced
+                : isHunterCard &&
+                  (hasHunter || hasChargedBlossom);
+
 
         bool sniperEnhanced =
             isSniperCard &&
@@ -557,23 +603,28 @@ public abstract class RubyRelicBase : RubyRelic
         
         await SyncCrescentMasteryPower(choiceContext);
         // Every Attack consumes both enhancements.
-        if (hasHunter)
+        if (card is not Reap)
         {
-            var hunter = Owner.Creature.GetPower<HunterPower>();
+            if (hasHunter)
+            {
+                var hunter = Owner.Creature.GetPower<HunterPower>();
 
-            if (hunter != null)
-                await PowerCmd.Remove(hunter);
+                if (hunter != null)
+                    await PowerCmd.Remove(hunter);
+            }
+
+            if (hasSniper)
+            {
+                var sniper = Owner.Creature.GetPower<SniperPower>();
+
+                if (sniper != null)
+                    await PowerCmd.Remove(sniper);
+            }
+
+            else if (!hasSniper && isSniperCard)
+                await PowerCmd.Apply<SniperPower>(choiceContext, Owner.Creature, 1, Owner.Creature, cardPlay.Card,
+                    true);
         }
-
-        if (hasSniper)
-        {
-            var sniper = Owner.Creature.GetPower<SniperPower>();
-
-            if (sniper != null)
-                await PowerCmd.Remove(sniper);
-        }
-        
-        else if (!hasSniper && isSniperCard)
-            await PowerCmd.Apply<SniperPower>(choiceContext, Owner.Creature, 1, Owner.Creature, cardPlay.Card, true);
+        _reapEnhancements.Remove(cardPlay);
     }
 }

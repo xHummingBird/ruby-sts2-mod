@@ -1,7 +1,7 @@
 {
   "RUBY-TRACK_POWER.title": "Track",
-  "RUBY-TRACK_POWER.description": "Increases damage taken by 10% per stack, up to 3 stacks.\nAttacks increase [gold]Track[/gold] by 1 until maximum stacks. At maximum stacks, the next non-[gold]Sniper[/gold] Attack consumes all [gold]Track[/gold].",
-  "RUBY-TRACK_POWER.smartDescription": "Takes {Amount}0% more damage.\nAttacks increase [gold]Track[/gold] by 1 until maximum stacks. At maximum stacks, the next non-[gold]Sniper[/gold] Attack consumes all [gold]Track[/gold].",
+  "RUBY-TRACK_POWER.description": "Increases damage taken by 10% per stack, up to 3 stacks.\nAttacks increase [gold]Track[/gold] by 1. [gold]Track[/gold] cannot be reapplied to increase its stacks.\nAt maximum stacks, the next non-[gold]Sniper[/gold] Attack consumes all [gold]Track[/gold].",
+  "RUBY-TRACK_POWER.smartDescription": "Takes {Amount}0% more damage.\nAttacks increase [gold]Track[/gold] by 1. [gold]Track[/gold] cannot be reapplied to increase its stacks.\nAt maximum stacks, the next non-[gold]Sniper[/gold] Attack consumes all [gold]Track[/gold].",
 
   "RUBY-SNIPER_POWER.title": "Sniper",
   "RUBY-SNIPER_POWER.description": "Playing an unenhanced [gold]Sniper[/gold] Attack makes the next one [gold]Enhanced[/gold]. Playing an [gold]Enhanced[/gold] Sniper Attack or a non-[gold]Sniper[/gold] Attack resets the sequence. This card does not remove [gold]Track[/gold].",

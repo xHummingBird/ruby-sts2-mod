@@ -19,7 +19,7 @@ public class CypodShot() : RubyCard(
     0,
     CardType.Attack,
     CardRarity.Uncommon,
-    TargetType.AllEnemies), ISniperCard
+    TargetType.RandomEnemy), ISniperCard
 {
     protected override bool HasEnergyCostX => true;
 

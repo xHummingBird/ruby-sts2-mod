@@ -16,7 +16,7 @@ public class RoundhouseSwing() : RubyCard(
     2,
     CardType.Attack,
     CardRarity.Common,
-    TargetType.AnyEnemy), IHunterCard
+    TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [

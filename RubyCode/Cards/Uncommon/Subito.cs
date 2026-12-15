@@ -82,6 +82,8 @@ public class Subito() : RubyCard(
                     "res://Ruby/sfx/slash_1.wav")
                 .Execute(choiceContext);
         }
+        CenterCardCinematic.End(
+            RunManager.Instance.NetService.NetId);
     }
 
     protected override void OnUpgrade()

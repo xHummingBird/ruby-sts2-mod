@@ -63,7 +63,7 @@ public abstract class RubyRelicBase : RubyRelic
     ];
 
     private const decimal CriticalDamageMultiplier = 1.25m;
-    private const int BaseCritChance = 10;
+    private const int BaseCritChance = 20;
     private const int CritChancePerStack = 10;
 
     private bool _CritActivated;

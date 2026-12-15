@@ -26,7 +26,7 @@ public class TriBlast() : RubyCard(
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new DamageVar(6m, ValueProp.Move),
+        new DamageVar(7m, ValueProp.Move),
         new HitCountVar(3),
         new PowerVar<KillerInstinctPower>(2)
     ];

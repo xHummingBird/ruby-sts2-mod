@@ -1,0 +1,6 @@
+{
+  "RUBY_CRESCENT_MASTERY.description": "打出[gold]猎手[/gold]或[gold]狙击[/gold]攻击牌、触发其[gold]强化[/gold]效果以及造成[gold]暴击[/gold]时，均可获得 3 点[gold]新月精通[/gold]。\n每 20 点[gold]新月精通[/gold]提供 1 级[gold]精通等级[/gold]。\n[gold]1 级：[/gold]所有攻击牌额外造成 1 点伤害\n[gold]2 级：[/gold][gold]强化[/gold]攻击牌额外造成 2 点伤害。。\n[gold]3 级：[/gold][gold]追踪[/gold]的最大层数上限提高 1 层。\n[gold]4 级：[/gold][gold]暴击[/gold]伤害倍率提高 25%。\n[gold]5 级：[/gold][gold]强化[/gold]攻击牌额外造成 2 点伤害。",
+  "RUBY_CRESCENT_MASTERY.title": "新月精通",
+  "RUBY_CRITICAL.description": "[gold]暴击[/gold]造成 [gold]125%[/gold] 伤害。\n每次未触发[gold]暴击[/gold]都会使[gold]暴击几率[/gold]提高 10%。成功触发[gold]暴击[/gold]后，几率会重置为基础值。",
+  "RUBY_CRITICAL.title": "暴击"
+}

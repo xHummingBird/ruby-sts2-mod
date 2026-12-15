@@ -42,7 +42,8 @@ public sealed class TrackPower : RubyPower
         int finalThreshold =
             TrackThreshold +
             attacker.GetPowerAmount<CrescendoPower>() +
-            (attacker.Player?.GetRelic<RedCrescent>() != null ? 1 : 0);
+            (attacker.Player?.GetRelic<RedCrescent>() != null ? 1 : 0) +
+            (attacker.GetPowerAmount<CrescentMasteryPower>() >= 3 ? 1 : 0);
 
         if (Amount < finalThreshold)
         {

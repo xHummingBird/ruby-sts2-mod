@@ -22,7 +22,7 @@ protected override bool ShouldGlowGoldInternal => RubyEnhancementManager.IsEnhan
 
 protected override IEnumerable<DynamicVar> CanonicalVars =>
 [
-    new DamageVar(20m, ValueProp.Move)
+    new DamageVar(22m, ValueProp.Move)
 ];
 
 protected override IEnumerable<IHoverTip> ExtraHoverTips =>

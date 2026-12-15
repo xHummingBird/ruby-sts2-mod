@@ -39,12 +39,12 @@ public sealed class CrescentMasteryPower : RubyPower
             cardSource is RubyCard rubyCard &&
             RubyEnhancementManager.IsEnhanced(rubyCard);
 
-        // Level 1: Enhanced Attacks deal +1 damage.
-        if (Amount >= 1 && enhanced)
-            bonus += 1m;
+        // Level 2: Enhanced Attacks deal +2 damage.
+        if (Amount >= 2 && enhanced)
+            bonus += 2m;
 
         // Level 2: All Attacks deal +1 damage.
-        if (Amount >= 2)
+        if (Amount >= 1)
             bonus += 1m;
 
         // Level 5: Enhanced Attacks deal +2 additional damage.
@@ -53,7 +53,7 @@ public sealed class CrescentMasteryPower : RubyPower
 
         return bonus;
     }
-    
+
     public override bool TryModifyEnergyCostInCombatLate(
         CardModel card,
         decimal originalCost,

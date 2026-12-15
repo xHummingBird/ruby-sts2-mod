@@ -19,7 +19,7 @@ public class CullingBlade() : RubyCard(
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new DamageVar(15m, ValueProp.Move),
+        new DamageVar(16m, ValueProp.Move),
         new CardsVar(2)
     ];
 
@@ -92,6 +92,6 @@ public class CullingBlade() : RubyCard(
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(3m);
+        DynamicVars.Damage.UpgradeValueBy(4m);
     }
 }

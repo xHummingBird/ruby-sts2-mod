@@ -25,6 +25,7 @@ public static class BattleTheme
     private const float FanfareVolume = -11f;
 
     private static bool _vanillaMusicMuted;
+    private static bool _vanillaStoppedByRuby;
     private static float _savedMusicBusVolume = 1f;
 
     private static AudioStreamPlayer? _battlePlayer;
@@ -196,10 +197,16 @@ public static class BattleTheme
             .GetValue(controller) as Node;
 
         proxy?.Call("stop_music");
+        _vanillaStoppedByRuby = true;
     }
 
     public static void ResumeVanillaMusic()
     {
+        if (!_vanillaStoppedByRuby)
+            return;
+
+        _vanillaStoppedByRuby = false;
+
         var controller = NRunMusicController.Instance;
 
         if (controller == null)

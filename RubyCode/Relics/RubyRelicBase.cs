@@ -528,15 +528,11 @@ public abstract class RubyRelicBase : RubyRelic
         if (isHunterCard && hunterEnhanced)
             masteryGain += MasteryPerAttack;
 
-        if (isSniperCard && sniperEnhanced)
-        {  
+        if (wasEnhanced)
+        {
             var bonusMastery = Owner.Creature.GetPowerAmount<HyperballisticPower>();
             masteryGain += MasteryPerAttack;
             masteryGain += bonusMastery;
-        }
-
-        if (wasEnhanced)
-        {
             EnhancementsThisTurn++;
             EnhancementsThisCombat++;
             ReducePetalDanceCosts();

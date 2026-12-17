@@ -129,6 +129,6 @@ public class Rinforzando() : RubyCard(
 
     protected override void OnUpgrade()
     {
-        EnergyCost.UpgradeBy(-2);
+        DynamicVars.Damage.UpgradeValueBy(4m);
     }
 }

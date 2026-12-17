@@ -9,7 +9,7 @@ using Ruby.RubyCode.Powers;
 namespace Ruby.RubyCode.Cards.Uncommon;
 
 public class BallisticRecoil() : RubyCard(
-    1,
+    0,
     CardType.Skill,
     CardRarity.Uncommon,
     TargetType.Self)

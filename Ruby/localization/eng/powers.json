@@ -64,8 +64,8 @@
   "RUBY-KILLER_INSTINCT_POWER.smartDescription": "Double the effectiveness of [gold]Track[/gold] for {Amount} {Amount:plural:turn|turns}.",
 
   "RUBY-HYPERBALLISTIC_POWER.title": "Hyperballistic",
-  "RUBY-HYPERBALLISTIC_POWER.description": "[gold]Enhanced[/gold] [gold]Sniper[/gold] Attacks grant 3 additional [gold]Mastery[/gold].",
-  "RUBY-HYPERBALLISTIC_POWER.smartDescription": "[gold]Enhanced[/gold] [gold]Sniper[/gold] Attacks grant {Amount} additional [gold]Mastery[/gold].",
+  "RUBY-HYPERBALLISTIC_POWER.description": "[gold]Enhanced[/gold] Attacks grant 3 additional [gold]Mastery[/gold].",
+  "RUBY-HYPERBALLISTIC_POWER.smartDescription": "[gold]Enhanced[/gold] Attacks grant {Amount} additional [gold]Mastery[/gold].",
 
   "RUBY-ECLIPSE_POWER.title": "Eclipse",
   "RUBY-ECLIPSE_POWER.description": "[gold]Enhanced[/gold] [gold]Hunter[/gold] Attacks deal additional damage.",

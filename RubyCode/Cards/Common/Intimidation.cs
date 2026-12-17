@@ -15,7 +15,7 @@ using MegaCrit.Sts2.Core.Models.Powers;
 namespace Ruby.RubyCode.Cards.Common;
 
 public class Intimidation() : RubyCard(
-    1,
+    0,
     CardType.Skill,
     CardRarity.Common,
     TargetType.AllEnemies
@@ -48,6 +48,6 @@ public class Intimidation() : RubyCard(
     }
     protected override void OnUpgrade()
     {
-        EnergyCost.UpgradeBy(-1);
+        AddKeyword(CardKeyword.Retain);
     }
 }

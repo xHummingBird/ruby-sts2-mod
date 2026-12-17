@@ -493,9 +493,12 @@ public static class BattleTheme
     {
         StopBattleMusic();
         StopFanfare();
-
-        ResumeVanillaMusic();
-
+        
+        if (_vanillaMusicMuted)
+        {
+            ResumeVanillaMusic();
+        }
+        
         GD.Print("Stopped all Ruby music");
     }
 

@@ -3,6 +3,7 @@ using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Relics;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Models.Relics;
 using Ruby.RubyCode.Powers;
@@ -43,7 +44,7 @@ public class HuntressLicense : RubyRelic
         Flash();
 
         await PowerCmd.Apply<TrackPower>(
-            null,
+            new ThrowingPlayerChoiceContext(),
             target,
             1m,
             Owner.Creature,
